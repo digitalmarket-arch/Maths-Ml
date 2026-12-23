@@ -57,6 +57,13 @@ export async function codeOf(page) {
   return path ? import(new URL(path, ROOT)) : {};
 }
 
+// The computed numbers in the text of each step of a page: [['7'], ['7', '6.1', …], …]
+export function stepNumbers(path) {
+  const [list] = findAll(parse(read(path)), (e) => hasClass(e, 'step-texts'));
+  return list.children.filter((child) => child.tag === 'li')
+    .map((step) => findAll(step, (e) => 'data-n' in e.attrs).map((e) => tidy(textOf(e))));
+}
+
 const BLOCKS = new Set(['p', 'li', 'h1', 'h2', 'h3', 'td', 'th', 'dt', 'dd', 'button', 'summary', 'figcaption', 'label', 'title', 'a']);
 const HINDI = /[\u0900-\u097F]/;
 

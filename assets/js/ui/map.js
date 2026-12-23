@@ -32,9 +32,11 @@ function stop(lesson, ticks) {
 
 // Draws the whole map. ticks: what progress.js tells about every lesson.
 export function drawMap(element, ticks) {
-  element.replaceChildren(...PARTS.map(({ number }) => {
+  element.replaceChildren(...PARTS.map(({ number, note }) => {
     const stops = LESSONS.filter((lesson) => lesson.part === number).map((lesson) => stop(lesson, ticks[lesson.id]));
-    const part = make('div', 'map-part', make('h3', '', partName(number)), make('ol', 'road', ...stops));
+    const part = make('div', 'map-part', make('h3', '', partName(number)));
+    if (note) part.append(make('p', 'root-word small', note));
+    part.append(make('ol', 'road', ...stops));
     part.id = partPlace(number);
     return part;
   }));

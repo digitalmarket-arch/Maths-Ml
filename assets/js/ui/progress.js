@@ -12,6 +12,22 @@ const FRESH = { lab: [false, false, false], hand: null, quiz: [false, false, fal
 
 /* ---------- pure part: progress in, progress out ---------- */
 
+// Whatever the browser had stored, made into good progress: what can be read stays, the rest is left out.
+export function mended(data) {
+  const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
+  const isLesson = (id) => LESSONS.some((lesson) => lesson.id === id);
+  const three = (list) => [0, 1, 2].map((i) => Array.isArray(list) && list[i] === true);
+  const text = (value) => (typeof value === 'string' ? value : null);
+  if (!isObject(data)) return EMPTY;
+  const lessons = {};
+  for (const [id, saved] of Object.entries(isObject(data.lessons) ? data.lessons : {})) {
+    if (!isLesson(id) || !isObject(saved)) continue;
+    lessons[id] = { lab: three(saved.lab), hand: text(saved.hand), quiz: three(saved.quiz), guess: text(saved.guess), at: text(saved.at) };
+  }
+  const isPlace = isObject(data.last) && isLesson(data.last.lesson) && text(data.last.piece);
+  return { lessons, last: isPlace ? { lesson: data.last.lesson, piece: data.last.piece } : null };
+}
+
 // Progress with one more thing marked.
 // piece: 'lab' or 'quiz' with value 0, 1 or 2; 'hand' with 'done' or 'seen'; 'guess' with the guess; 'last' with a section id.
 export function marked(progress, lessonId, piece, value, today) {
@@ -139,9 +155,9 @@ function readStore() {
 // The saved progress, or an empty one.
 export function load() {
   const text = readStore();
-  if (text === null) return memory;
+  if (text === null || !stored) return memory;
   try {
-    return { ...EMPTY, ...JSON.parse(text) };
+    return mended(JSON.parse(text));
   } catch {
     return EMPTY;
   }

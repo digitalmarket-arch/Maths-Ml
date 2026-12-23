@@ -76,7 +76,9 @@ function hindiSound() {
   return ['आवाज़ हिंदी में: ', icon('gear'), ' ', icon('arrow'), ' ऑडियो ट्रैक ', icon('arrow'), ' हिंदी'];
 }
 
-// Fills every video box inside `root`.
-export function initVideos(root = document) {
-  for (const box of root.querySelectorAll('.video[data-video]')) fillBox(box);
+// Fills every video box of the page. Under the last one stands a line for readers who cannot watch.
+export function initVideos() {
+  const boxes = [...document.querySelectorAll('.video[data-video]')];
+  boxes.forEach(fillBox);
+  boxes.at(-1)?.closest('.piece').append(make('p', 'small', WORDS.withoutVideos));
 }

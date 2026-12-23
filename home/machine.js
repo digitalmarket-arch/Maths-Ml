@@ -22,9 +22,10 @@ export const BEST = bestLine(HOME.map(([x]) => x), HOME.map(([, y]) => y));
 
 /* ---------- the machine ---------- */
 
-// w, b: the line y = w·x + b; trail: its error at the start and after every press
+// w, b: the line y = w·x + b; trail: its error at the start and after every step of the machine;
+// presses: how many of these steps the reader asked for with «एक कदम सुधारिए»
 function lineAt(w, b) {
-  return { w, b, trail: [lineError(HOME, w, b)] };
+  return { w, b, presses: 0, trail: [lineError(HOME, w, b)] };
 }
 
 export const START = lineAt(0, 0);
@@ -39,19 +40,19 @@ export function moved(state, patch) {
   return lineAt(next.w, next.b);
 }
 
-// The state after one press of «एक कदम सुधारिए».
-export function pressed({ w, b, trail }) {
+// The state after one step: the reader pressed «एक कदम सुधारिए», or the machine runs by itself.
+export function pressed({ w, b, presses, trail }, { byItself = false } = {}) {
   const next = lineStep(HOME, w, b, GIVEN.rate);
-  return { ...next, trail: [...trail, lineError(HOME, next.w, next.b)] };
+  return { ...next, presses: presses + (byItself ? 0 : 1), trail: [...trail, lineError(HOME, next.w, next.b)] };
 }
 
 // Everything else that the page shows.
 export function derive({ w, b, trail }) {
   return {
     error: trail.at(-1),
-    presses: trail.length - 1,
+    steps: trail.length - 1,
     slopes: lineSlopes(HOME, w, b),
-    next: lineStep(HOME, w, b, GIVEN.rate), // where the next press will put the line
+    next: lineStep(HOME, w, b, GIVEN.rate), // where the next step will put the line
   };
 }
 
@@ -60,9 +61,10 @@ export function settled({ w, b }) {
   return close(w, BEST.w, 0.005) && close(b, BEST.b, 0.005);
 }
 
+// Tasks 2 and 3 count only when the line was not good before: on the best line the error cannot fall.
 export const TASKS = [
-  { id: 'by-hand', done: (state, { presses, error }) => presses === 0 && error <= GIVEN.goodByHand },
-  { id: 'steps', done: (state, { presses }) => presses >= GIVEN.few },
+  { id: 'by-hand', done: (state, { steps, error }) => steps === 0 && error <= GIVEN.goodByHand },
+  { id: 'steps', done: ({ trail, presses }) => trail[0] > GIVEN.goodByMachine && presses >= GIVEN.few },
   { id: 'run', done: ({ trail }, { error }) => trail[0] > GIVEN.goodByMachine && error <= GIVEN.goodByMachine },
 ];
 

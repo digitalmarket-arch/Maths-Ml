@@ -25,7 +25,7 @@ test('one press gives w 0.9, b 2.8 and the error 133.055', () => {
 
 test('the trail holds the error of the start and of every press', () => {
   nearly(after(3).trail, [210.5, 133.055, 84.523, 53.9685], 5e-4);
-  assert.equal(derive(after(3)).presses, 3);
+  assert.equal(derive(after(3)).steps, 3);
 });
 
 test('press 19 is the first with an error of at most 1.05, and there the third task is noticed', () => {
@@ -53,7 +53,7 @@ test('by hand: w in steps of 0.5 from −2 to 6, b in steps of 1 from 0 to 24', 
 test('moving one number by hand keeps the other one, and a new trail begins', () => {
   const state = moved(after(5), { w: 3 });
   nearly([state.w, state.b], [3, after(5).b]);
-  assert.equal(derive(state).presses, 0);
+  assert.equal(derive(state).steps, 0);
   assert.equal(state.trail.length, 1);
 });
 
@@ -69,6 +69,18 @@ test('task 1 is noticed when both numbers are well placed by hand', () => {
 
 test('task 2 is noticed at the third press', () => {
   assert.deepEqual([2, 3].map((n) => isDone(1, after(n))), [false, true]);
+});
+
+test('task 2 counts the presses of the reader, not the steps that the machine takes by itself', () => {
+  let state = START;
+  for (let i = 0; i < 25; i++) state = pressed(state, { byItself: true });
+  assert.equal(isDone(1, state), false);
+  assert.equal(isDone(2, state), true, 'running by itself is task 3');
+});
+
+test('task 2: on the best line the error does not fall, so the presses do not count', () => {
+  const best = moved(moved(START, { b: 14 }), { w: 3 });
+  assert.equal(isDone(1, after(3, best)), false);
 });
 
 test('task 3: a line that was already good before the machine started does not count', () => {

@@ -290,7 +290,7 @@ q = \operatorname{round}\!\left(\dfrac{\prm{w}}{s}\right) \qquad \prm{w} \approx
 > भार 0.80 है, सबसे बड़ा भार 1 है, 4 बिट हैं। (क) कोड q कितना है? (ख) पढ़ने पर कौन-सा मान मिलेगा?
 
 (क) right: {p=6}. Mistake 5 → «5.6 के सबसे पास 6 है, 5 नहीं।»
-(ख) right: {pv=0.8571} (accept ±0.001). Mistakes: {pw=0.7143} → «यह कोड 5 का मान है।» · 0.8 → «0.8 फ़ाइल में रखा ही नहीं गया। केवल कोड रखा गया है।» · else → «कोड को 7 से भाग दीजिए।»
+(ख) right: {pv=0.8571} (accept ±0.001: this question brings its own check, because `sameAnswer` would also take 0.9). Mistakes: {pw=0.7143} → «यह कोड 5 का मान है।» · 0.8 → «0.8 फ़ाइल में रखा ही नहीं गया। केवल कोड रखा गया है।» · else → «कोड को 7 से भाग दीजिए।»
 Solution: > 0.80 × 7 = {r8=5.6} है, इसलिए q = 6 और मान 6 ÷ 7 = 0.8571 है। अंतर {pe=0.0571} है।
 
 ### 6. Where in AI

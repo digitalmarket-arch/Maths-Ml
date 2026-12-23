@@ -234,7 +234,6 @@ section.piece > h2::before {
   content: counter(piece); flex: none; display: grid; place-items: center; width: 28px; height: 28px;
   border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 var(--small)/1 var(--text);
 }
-h2 .aside { margin-left: auto; font: 400 var(--small)/1.4 var(--text); color: var(--muted); }
 
 .guess-question > * + * { margin-top: 8px; }
 .guess-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -259,8 +258,9 @@ h2 .aside { margin-left: auto; font: 400 var(--small)/1.4 var(--text); color: va
 .two-graphs { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 0fr); transition: grid-template-rows 0.4s; }
 .two-graphs.is-open { grid-template-rows: minmax(0, 62fr) minmax(0, 38fr); }
 
-/* Shown only when the scripts of the page did not start. */
-.stage-wait { position: absolute; inset: 0; margin: auto; height: fit-content; padding: 16px; visibility: hidden; animation: show 0s 5s forwards; }
+/* Shown only when the scripts of the page did not start: soon after everything is loaded, or after half a minute. */
+.stage-wait { position: absolute; inset: 0; margin: auto; height: fit-content; padding: 16px; visibility: hidden; animation: show 0s 30s forwards; }
+[data-loaded] .stage-wait { animation-delay: 1s; }
 @keyframes show { to { visibility: visible; } }
 
 /* A low screen, or an open keyboard: the picture scrolls away like everything else. */
@@ -268,7 +268,7 @@ h2 .aside { margin-left: auto; font: 400 var(--small)/1.4 var(--text); color: va
   .dock { position: static; }
   .stage { height: clamp(200px, 76svh, 340px); }
 }
-.lab:has([inputmode]:focus) .dock { position: static; }
+.lab:has([inputmode]:focus) .dock, .dock.is-tall { position: static; } /* is-tall: very large text */
 
 @media (min-width: 900px) {
   main { padding-top: 16px; }
@@ -325,7 +325,7 @@ h2 .aside { margin-left: auto; font: 400 var(--small)/1.4 var(--text); color: va
 .stair { fill: none; stroke: var(--c-slope); stroke-width: 2; }
 .stair path:first-child { stroke-dasharray: 6 4; }
 .error-bar { fill: none; stroke: var(--c-error); stroke-width: 2.5; stroke-linecap: round; }
-.error-bar line { stroke-dasharray: 0 5; }
+.error-bar line { stroke-dasharray: 0.01 5; } /* round dots; some browsers draw nothing for a length of 0 */
 .error-bar path { stroke-width: 2; }
 
 .handle { cursor: grab; outline: 0; }
@@ -356,6 +356,7 @@ h2 .aside { margin-left: auto; font: 400 var(--small)/1.4 var(--text); color: va
 .done-line { border-left-color: var(--s-ok); }
 /* These lines wait until the page opens them. */
 .hint-line:not(.is-open), .is-done > .hint-line, .done-line:not(.is-open), .option:not([aria-pressed="true"]) + .why { display: none; }
+.is-shown .as-chosen { display: none; } /* «दिखाइए» made the choice, not the reader */
 
 .stepper > * + * { margin-top: 12px; }
 .step-row { justify-content: space-between; }
@@ -437,9 +438,12 @@ details > * + * { margin-top: 8px; }
 .remind .with-drawing { display: flex; gap: 16px; align-items: center; }
 .remind svg.drawing { flex: none; width: 96px; height: 124px; }
 
-[data-term] { font-weight: 600; text-decoration: underline dotted var(--line) 2px; text-underline-offset: 0.25em; cursor: help; }
+[data-term] {
+  font-weight: 600; cursor: help; text-underline-offset: 0.25em;
+  text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: var(--line); text-decoration-thickness: 2px;
+}
 .term-box {
-  position: absolute; z-index: 6; width: min(340px, calc(100vw - 16px)); padding: 12px 16px;
+  position: absolute; z-index: 6; width: min(340px, calc(100vw - 16px)); margin: 0 !important; padding: 12px 16px;
   background: var(--raised); border: 1.5px solid var(--line); border-radius: 6px;
 }
 .term-name { font-weight: 600; line-height: 1.5; }
@@ -475,7 +479,7 @@ details > * + * { margin-top: 8px; }
 .home .remind { max-width: none; }
 
 /* One line under the live numbers: what the error is, later its value after every press. */
-.trail { display: flex; align-items: center; gap: 4px; min-height: 1.6em; padding: 0 var(--side) 4px; font-size: var(--small); line-height: 1.6; color: var(--c-error-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.trail { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; min-height: 1.6em; padding: 0 var(--side) 4px; font-size: var(--small); line-height: 1.6; color: var(--c-error-ink); font-variant-numeric: tabular-nums; }
 .trail .icon { width: 14px; height: 14px; }
 .saved.is-lit { background: var(--c-param-soft); box-shadow: 0 0 0 4px var(--c-param-soft); }
 .home .axis.upright { stroke-dasharray: 4 5; } /* the average day */
@@ -521,7 +525,7 @@ details > * + * { margin-top: 8px; }
 .stop:not(.is-built) .stop-name { font-weight: 400; }
 .stop-notes { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-size: var(--small); line-height: 1.5; color: var(--muted); }
 
-.code { font-variant-numeric: tabular-nums; user-select: all; }
+.code { font-variant-numeric: tabular-nums; -webkit-user-select: all; user-select: all; }
 .code-reply { scroll-margin: 12px; }
 .code-box input { width: 17em; max-width: 100%; text-transform: uppercase; }
 
@@ -553,7 +557,7 @@ details > * + * { margin-top: 8px; }
 .whole-formula { padding: 12px 0 20px; }
 .whole-formula > * + * { margin-top: 8px; }
 .whole-formula + .whole-formula { border-top: 1px solid var(--grid-strong); }
-.glossary > section { scroll-margin-top: 60px; }
+.glossary > section, .glossary li a { scroll-margin-top: 72px; } /* never behind the search field */
 
 @media (min-width: 900px) {
   .search { margin-inline: 0; padding-inline: 0; }

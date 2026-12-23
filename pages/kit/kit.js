@@ -78,7 +78,7 @@ const tasks = initTasks(document.querySelector('.tasks'), { tasks: TASKS, witnes
 makeStepper(document.querySelector('.stepper'), {
   steps: STEPS,
   onStep(step) {
-    set(step.state);
+    tasks.quietly(() => set(step.state));
     st.light(step.light);
   },
 });

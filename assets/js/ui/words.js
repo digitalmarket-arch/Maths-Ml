@@ -49,6 +49,7 @@ export const WORDS = {
   language: 'भाषा',
   lookFor: 'इसमें क्या देखना है',
   openOnYoutube: 'YouTube पर खोलिए',
+  withoutVideos: 'पाठ वीडियो के बिना भी पूरा है। वीडियो वही बात दूसरे ढंग से दिखाते हैं।',
 
   // The three ticks of a lesson.
   lab: 'प्रयोग',

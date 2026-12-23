@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LESSONS } from '../../data/lessons.js';
-import { EMPTY, fromCode, mark, marked, merged, summarise, summary, toCode } from './progress.js';
+import { EMPTY, fromCode, mark, marked, merged, mended, summarise, summary, toCode } from './progress.js';
 
 // Ticks everything of one lesson on one day.
 function finish(progress, id, day) {
@@ -88,6 +88,18 @@ test('a code adds ticks and never takes one away', () => {
   assert.equal(s.lessons['1-1'].hand, 'done');
   assert.deepEqual(both.lessons['1-1'].lab, [true, false, false]);
   assert.equal(both.lessons['2-1'].at, '2026-12-01');
+});
+
+test('damaged progress is mended: what can be read stays, the rest is left out', () => {
+  const good = marked(finish(EMPTY, '2-1', '2026-12-01'), '2-1', 'last', 'sutra');
+  assert.deepEqual(mended(good), good);
+  for (const bad of [null, 5, 'x', [], {}, { lessons: null }, { lessons: 7, last: 3 }]) assert.deepEqual(mended(bad), EMPTY);
+  assert.deepEqual(mended({ lessons: { '2-1': {} } }).lessons['2-1'], { lab: [false, false, false], hand: null, quiz: [false, false, false], guess: null, at: null });
+  assert.deepEqual(mended({ lessons: { '2-1': { lab: [true], quiz: 'x', hand: 4 }, '9-9': {}, '1-1': null } }).lessons,
+    { '2-1': { lab: [true, false, false], hand: null, quiz: [false, false, false], guess: null, at: null } });
+  assert.equal(mended({ lessons: {}, last: { lesson: '9-9', piece: 'sutra' } }).last, null, 'a lesson that does not exist');
+  assert.equal(mended({ lessons: {}, last: { lesson: '2-1' } }).last, null, 'no piece');
+  summarise(mended({ lessons: { '2-1': { lab: [true, true, true], quiz: [true, true, true], hand: 'done' } } }), '2026-12-23'); // must not stop
 });
 
 test('without a browser store the site still works from memory', () => {

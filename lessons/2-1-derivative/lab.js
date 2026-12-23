@@ -68,7 +68,7 @@ makeStepper(document.querySelector('.stepper'), {
     byHand();
     named = step.line ?? null;
     stripWanted ||= Boolean(step.light?.includes('strip'));
-    set(step.state);
+    tasks.quietly(() => set(step.state));
     light(step.light);
   },
 });

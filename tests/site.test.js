@@ -6,10 +6,14 @@ import { LESSONS, PAGES } from '../assets/data/lessons.js';
 import { termByKey } from '../assets/data/glossary.js';
 import { SOURCES } from '../assets/data/sources.js';
 import { videoById } from '../assets/data/videos.js';
+import { formatShort } from '../assets/js/maths/numbers.js';
 import { writeGiven } from '../assets/js/ui/practice.js';
 import { PIECES } from '../assets/js/ui/words.js';
 import { findAll, hasClass, textOf, tidy } from './html.js';
-import { ROOT, allPages, codeOf, filesIn, modulesOf, pathOf } from './pages.js';
+import { ROOT, allPages, codeOf, filesIn, modulesOf, pathOf, read } from './pages.js';
+
+// The script that draws a page: lab.js of a lesson or of the home page, or the only script of another page.
+const labOf = (page) => pathOf(page, findAll(page.tree, (e) => e.tag === 'script' && e.attrs.type === 'module')[0].attrs.src);
 
 const OUTSIDE = ['https://www.youtube.com/', ...SOURCES.map((s) => s.address)];
 
@@ -69,6 +73,41 @@ for (const page of pages) {
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], 'an id stands twice');
   });
 
+  test(`${page.path}: replies, predictions and steps fit to the code`, async () => {
+    const code = await codeOf(page);
+    const keysOf = (place, name) => withData(place, name).map((e) => e.attrs[name]);
+
+    // Practice: every known mistake has its reply, and no reply waits for a mistake that does not exist.
+    for (const box of withData(page.tree, 'data-part').filter((e) => code.PRACTICE && !e.attrs['data-part'].match(/^\d/))) {
+      const name = box.attrs['data-part'];
+      const known = new Set([1, 2, 3].flatMap((seed) => (code.PRACTICE.make(seed).parts[name].mistakes ?? []).map((m) => m.reply)));
+      const written = keysOf(box, 'data-reply').filter((key) => key !== 'other');
+      assert.deepEqual([...written].sort(), [...known].sort(), `the replies of part ${name}`);
+    }
+    // A task with a prediction has one line for each choice.
+    for (const [i, row] of withData(page.tree, 'data-task').entries()) {
+      const choices = withData(row, 'data-predict').flatMap((e) => findAll(e, (x) => x.tag === 'input').map((x) => x.attrs.value));
+      assert.deepEqual(keysOf(row, 'data-when').sort(), choices.sort(), `the lines of task ${i + 1}`);
+    }
+    // The step player: one step for each text, one line for each guess, and only parts of the picture that exist.
+    const texts = findAll(page.tree, (e) => hasClass(e, 'step-texts')).flatMap((list) => list.children.filter((c) => c.tag === 'li'));
+    if (!texts.length) return;
+    assert.equal(code.STEPS.length, texts.length);
+    const guesses = findAll(page.tree, (e) => hasClass(e, 'guess-buttons')).flatMap((e) => findAll(e, (x) => x.tag === 'button').map((x) => x.attrs.value));
+    const layers = new Set(['handles', ...[...read(labOf(page)).matchAll(/\.layer\('([a-z-]+)'/g)].map((m) => m[1])]);
+    texts.forEach((text, i) => {
+      const keys = keysOf(text, 'data-when');
+      if (keys.length) assert.deepEqual(keys.sort(), [...guesses, 'none'].sort(), `the lines of step ${i + 1}`);
+      const { light = [], ask } = code.STEPS[i];
+      for (const name of light) assert.ok(layers.has(name), `step ${i + 1} lights «${name}», which no picture has`);
+      if (ask) {
+        const after = findAll(text, (e) => hasClass(e, 'after-answer'))[0];
+        const told = withData(after, 'data-n').map((e) => tidy(textOf(e)));
+        assert.ok(told.includes(formatShort(ask.answer, ask.places)), `step ${i + 1} asks for ${ask.answer}, but its text says ${told}`);
+      }
+    });
+  });
+
   test(`${page.path}: the browser is told early about every module (node tools/write-preloads.mjs)`, () => {
     const told = findAll(page.tree, (e) => e.tag === 'link' && e.attrs.rel === 'modulepreload').map((e) => pathOf(page, e.attrs.href));
     assert.deepEqual(told.sort(), modulesOf(page));
@@ -118,6 +157,19 @@ test('the shared files are light enough', () => {
   const fonts = filesIn('assets/fonts/').filter((p) => p.endsWith('.woff2'));
   assert.equal(fonts.length, 4);
   assert.ok(fonts.reduce((sum, p) => sum + size(p), 0) <= 300 * 1024);
+});
+
+test('the doors of the home page light only parts that its picture has', async () => {
+  const { LIGHTS } = await import('../home/machine.js');
+  const layers = [...read('home/lab.js').matchAll(/\.layer\('([a-z-]+)'/g)].map((m) => m[1]);
+  for (const name of Object.values(LIGHTS).flat()) assert.ok(['numbers', 'handles', ...layers].includes(name), name);
+});
+
+test('the style sheet uses nothing that an iPhone of 2023 drops', () => {
+  const css = read('assets/css/site.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  // Safari before 26.2 drops the whole line when a line, a style, a colour and a width stand in one «text-decoration».
+  for (const [line, value] of css.matchAll(/[^-]text-decoration:\s*([^;}]+)/g)) assert.ok(!value.trim().includes(' '), line.trim());
+  for (const [rule] of css.matchAll(/[^{}]+\{[^{}]*[^-]user-select:[^}]*\}/g)) assert.match(rule, /-webkit-user-select:/);
 });
 
 test('every built lesson has a page and every page is built', () => {

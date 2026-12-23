@@ -78,5 +78,10 @@ export function closeTermsFromOutside() {
   document.addEventListener('pointerdown', (event) => {
     if (box && !box.contains(event.target) && !opener.contains(event.target)) close();
   });
-  addEventListener('resize', () => close());
+  let width = innerWidth;
+  addEventListener('resize', () => { // a phone also changes the height when its address bar comes or goes
+    if (innerWidth !== width) close();
+    else if (box) place();
+    width = innerWidth;
+  });
 }

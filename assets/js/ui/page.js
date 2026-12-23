@@ -1,6 +1,6 @@
 // The page shell: everything that every page of the site has.
 import { LESSONS, PAGES, lessonById } from '../../data/lessons.js';
-import { make, makeButton } from './html.js';
+import { make, makeButton, prepareVoice } from './html.js';
 import { fillLinks, lessonAddress, mapAddress, pageAddress, siteAddress } from './link.js';
 import { lessMotion } from './motion.js';
 import { canStore, mark, summary } from './progress.js';
@@ -105,14 +105,23 @@ function drawHead(lessonId) {
   }
   menu.append(motionSwitch());
 
-  const opener = makeButton('head-button menu-button', WORDS.menu, () => {
-    const open = opener.getAttribute('aria-expanded') !== 'true';
+  const isOpen = () => menu.classList.contains('is-open');
+  function setMenu(open) {
     opener.setAttribute('aria-expanded', String(open));
     menu.classList.toggle('is-open', open);
-  }, 'menu');
-  opener.setAttribute('aria-expanded', 'false');
+  }
+  const opener = makeButton('head-button menu-button', WORDS.menu, () => setMenu(!isOpen()), 'menu');
   opener.setAttribute('aria-controls', menu.id);
-  map.addEventListener('click', () => { if (opener.getAttribute('aria-expanded') === 'true') opener.click(); });
+  setMenu(false);
+  map.addEventListener('click', () => setMenu(false));
+  document.addEventListener('pointerdown', (event) => {
+    if (isOpen() && !menu.contains(event.target) && !opener.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    setMenu(false);
+    opener.focus();
+  });
   head.append(themeButton(), opener, menu);
 }
 
@@ -126,7 +135,9 @@ function drawFoot() {
   });
   const home = make('a', '', WORDS.home);
   home.href = siteAddress('index.html');
-  foot.append(make('nav', 'foot-links', home, ...links));
+  const row = make('nav', 'foot-links', home, ...links);
+  row.setAttribute('aria-label', WORDS.site);
+  foot.append(row);
 }
 
 // One neighbour of a lesson: a link, or its name with «शीघ्र आ रहा है».
@@ -151,23 +162,61 @@ function drawNeighbours(lessonId) {
   document.querySelector('main').append(row);
 }
 
-// Remembers which of the nine pieces the reader is at, for "you stopped here last time".
+// Remembers which of the nine pieces the reader is at, for "you stopped here last time":
+// the last piece whose heading has come up to the top of the free part of the screen.
 function rememberPlace(lessonId) {
-  const watcher = new IntersectionObserver((entries) => {
-    for (const entry of entries) if (entry.isIntersecting) mark(lessonId, 'last', entry.target.id);
-  }, { rootMargin: '-55% 0px -40% 0px' });
-  for (const section of document.querySelectorAll('main section[id]')) watcher.observe(section);
+  const pieces = [...document.querySelectorAll('main section[id]')];
+  function look() {
+    const covered = coveredByDock();
+    const line = covered + 0.12 * (innerHeight - covered);
+    const here = pieces.findLast((piece) => piece.getBoundingClientRect().top <= line);
+    if (here) mark(lessonId, 'last', here.id);
+  }
+  let timer = 0;
+  addEventListener('scroll', () => {
+    clearTimeout(timer);
+    timer = setTimeout(look, 150); // when the page has come to rest
+  }, { passive: true });
+  look();
 }
 
-// Tells the style sheet how high the dock is, so that nothing scrolls to a place behind it.
+/* On a phone the dock (live numbers, picture, controls) stays at the top while the text scrolls under it. */
+
+// True when the dock stands above the text and stays there, false when it stands beside the text or scrolls away.
+function isOverText(dock) {
+  return !matchMedia('(min-width: 900px)').matches && getComputedStyle(dock).position === 'sticky';
+}
+
+// The height at the top of the screen that the dock covers now.
+function coveredByDock() {
+  const dock = document.querySelector('.dock');
+  if (!dock || !isOverText(dock)) return 0;
+  const { top, bottom } = dock.getBoundingClientRect();
+  return top < 8 ? Math.max(0, bottom) : 0; // a link may stop a few pixels before the dock touches the edge
+}
+
+// Tells the style sheet how high the dock is, so that nothing scrolls to a place behind it. With very large
+// text the dock would fill the whole screen: then it scrolls away like everything else.
 function keepClearOf(dock) {
-  const measure = () => document.documentElement.style.setProperty('--dock-height', `${dock.offsetHeight}px`);
+  function measure() {
+    const height = dock.offsetHeight;
+    dock.classList.toggle('is-tall', height > 0.67 * document.documentElement.clientHeight);
+    document.documentElement.style.setProperty('--dock-height', `${isOverText(dock) ? height : 0}px`);
+  }
   new ResizeObserver(measure).observe(dock);
+  document.addEventListener('DOMContentLoaded', measure); // by then the experiment has added its controls
   measure();
+}
+
+// Says once that progress cannot be kept: at the start, or when saving fails later.
+function tellAboutStorage() {
+  if (canStore() || document.querySelector('.notice')) return;
+  document.querySelector('main').append(make('p', 'notice', WORDS.noStorage));
 }
 
 // Sets up the shell. lessonId: only on lesson pages; numbers: the texts for the data-n places.
 export function initPage({ lessonId = null, numbers = {} } = {}) {
+  prepareVoice();
   fillNumbers(numbers);
   fillLinks();
   drawHead(lessonId);
@@ -181,5 +230,6 @@ export function initPage({ lessonId = null, numbers = {} } = {}) {
     drawNeighbours(lessonId);
     rememberPlace(lessonId);
   }
-  if (!canStore()) document.querySelector('main').append(make('p', 'notice', WORDS.noStorage));
+  tellAboutStorage();
+  document.addEventListener('progress', tellAboutStorage);
 }

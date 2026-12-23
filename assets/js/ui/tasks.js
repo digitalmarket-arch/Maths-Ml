@@ -1,6 +1,6 @@
 // The task list of an experiment. The page notices each task from the state of the picture,
 // so the reader never has to press "I did it". The experiment itself is never locked.
-import { announce, make, makeButton } from './html.js';
+import { announce, focusLine, make, makeButton } from './html.js';
 import { lessMotion, ticker } from './motion.js';
 import { load, mark } from './progress.js';
 import { icon } from './svg.js';
@@ -41,6 +41,7 @@ export function initTasks(element, { tasks, witness = [], apply, lessonId = null
   const saved = lessonId ? load().lessons[lessonId]?.lab : [];
   const watch = watchTasks(tasks, { finished: saved, inOrder });
   let last = null; // the last state that was looked at
+  let isQuiet = false; // true while something other than the reader moves the picture
 
   /* ---------- how a row looks ---------- */
 
@@ -53,6 +54,7 @@ export function initTasks(element, { tasks, witness = [], apply, lessonId = null
   });
 
   function refresh() {
+    const hadFocus = rows.findIndex((row) => row.querySelector('.task-help')?.contains(document.activeElement));
     const current = watch.finished.indexOf(false);
     rows.forEach((row, i) => {
       const done = watch.finished[i];
@@ -64,6 +66,8 @@ export function initTasks(element, { tasks, witness = [], apply, lessonId = null
       const help = row.querySelector('.task-help');
       if (help) help.hidden = !now;
     });
+    // The buttons of a finished task go away. For a reader who works with keys, the focus moves to its line.
+    if (hadFocus !== -1 && watch.finished[hadFocus]) focusLine(rows[hadFocus].querySelector('.done-line.is-open'));
   }
 
   // The number in the ring, for the eyes only.
@@ -88,13 +92,21 @@ export function initTasks(element, { tasks, witness = [], apply, lessonId = null
   /* ---------- noticing ---------- */
 
   function check(state, d) {
+    if (isQuiet) return;
     last = [state, d];
     for (let i = watch.check(state, d); i !== -1; i = watch.check(state, d)) { // one state may finish two tasks
-      announce(openLine(i, tasks[i].say?.(state, d, watch.memos[i])).textContent);
+      announce(openLine(i, tasks[i].say?.(state, d, watch.memos[i])));
       if (lessonId) mark(lessonId, 'lab', i);
       refresh();
       onDone(i);
     }
+  }
+
+  // Runs something that moves the picture without the reader, such as a step of «क्या हुआ»: it ticks no task.
+  function quietly(run) {
+    isQuiet = true;
+    run();
+    isQuiet = false;
   }
 
   /* ---------- predictions, hints, showing ---------- */
@@ -104,14 +116,17 @@ export function initTasks(element, { tasks, witness = [], apply, lessonId = null
     if (last) check(...last); // the picture may already be in the right state
   }
 
-  // Plays the states that finish task i. A touch of the reader stops the show.
+  // Plays the states that finish task i. A touch or a key of the reader stops the show.
+  let stopShow = () => {};
   function play(i) {
+    stopShow();
     const moves = [...witness[i]];
     function next() {
       const move = moves.shift();
       if (!move) return false;
       if (move.remember) {
         if (watch.memos[i].predicted === undefined) {
+          rows[i].classList.add('is-shown'); // hides the words «जैसा आपने चुना था»
           rows[i].querySelector(`[data-predict] input[value="${move.remember.predicted}"]`).checked = true;
           predict(i, move.remember.predicted);
         }
@@ -124,13 +139,24 @@ export function initTasks(element, { tasks, witness = [], apply, lessonId = null
     }
     if (!next()) return;
     const show = ticker(PLAY_PAUSE, next);
-    document.addEventListener('pointerdown', show.stop, { once: true });
+    stopShow = () => {
+      show.stop();
+      for (const event of ['pointerdown', 'keydown']) document.removeEventListener(event, stopShow);
+    };
+    for (const event of ['pointerdown', 'keydown']) document.addEventListener(event, stopShow);
   }
 
   rows.forEach((row, i) => {
     for (const input of row.querySelectorAll('[data-predict] input')) {
       input.addEventListener('change', () => predict(i, input.value));
     }
+    // When the reader comes back to the page, the browser may bring their choice back: at once or a little later.
+    const readBack = () => {
+      const kept = row.querySelector('[data-predict] input:checked');
+      if (kept) predict(i, kept.value);
+    };
+    readBack();
+    addEventListener('pageshow', readBack);
     const hint = row.querySelector('.hint-line');
     if (hint) {
       const show = makeButton('button', WORDS.show, () => play(i), 'play');
@@ -138,7 +164,7 @@ export function initTasks(element, { tasks, witness = [], apply, lessonId = null
       const ask = makeButton('button', WORDS.hint, () => {
         const open = hint.classList.toggle('is-open');
         ask.setAttribute('aria-expanded', String(open));
-        if (open) announce(hint.textContent);
+        if (open) announce(hint);
         show.hidden = false;
       });
       ask.setAttribute('aria-expanded', 'false');
@@ -148,5 +174,5 @@ export function initTasks(element, { tasks, witness = [], apply, lessonId = null
   });
   refresh();
 
-  return { check, isDone: (i) => watch.finished[i] };
+  return { check, quietly, isDone: (i) => watch.finished[i] };
 }

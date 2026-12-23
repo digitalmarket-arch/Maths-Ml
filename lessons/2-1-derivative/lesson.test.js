@@ -5,6 +5,7 @@ import { derivative, secantSlope } from '../../assets/js/maths/calculus.js';
 import { parseNumber, roundTo } from '../../assets/js/maths/numbers.js';
 import { judge } from '../../assets/js/ui/practice.js';
 import { watchTasks } from '../../assets/js/ui/tasks.js';
+import { stepNumbers } from '../../tests/pages.js';
 import {
   GIVEN, N, PRACTICE, START, STEPS, TASKS, WITNESS, ball, derive, formulaValues, readings, trip, visit,
 } from './lesson.js';
@@ -106,6 +107,14 @@ test('the steps of the player start from states that the page can reach', () => 
     assert.ok(state.t >= 0 && state.t <= 7);
   }
   assert.equal(derive(STEPS[3].state).dots.length, 71, 'step 4 shows the slope of every tenth of a second from 0 to 7');
+});
+
+test('each step shows the slope that its text names', () => {
+  const named = stepNumbers('lessons/2-1-derivative/index.html');
+  for (const i of [0, 1, 3]) {
+    const { slope } = readings({ ...START, ...STEPS[i].state });
+    assert.ok(named[i].includes(slope), `step ${i + 1} shows ${slope}, its text says ${named[i]}`);
+  }
 });
 
 /* ---------- the practice question ---------- */

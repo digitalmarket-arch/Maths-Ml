@@ -145,7 +145,7 @@ function writeNumbers() {
   const d = derive(state);
   show(texts);
   for (const place of slopes) place.textContent = texts[place.dataset.live];
-  if (d.presses === 0 && d.error < smallest) {
+  if (d.steps === 0 && d.error < smallest) {
     smallest = d.error;
     find('[data-task] [data-live]').textContent = texts.error;
   }
@@ -170,9 +170,9 @@ const [stepButton, runButton] = document.querySelectorAll('.controls .button');
 const runWords = runButton.textContent;
 let running = null;
 
-function step() {
+function step(who = {}) {
   before = state;
-  set(pressed(state), GLIDE);
+  set(pressed(state, who), GLIDE);
 }
 
 function stop() {
@@ -199,17 +199,17 @@ runButton.addEventListener('click', () => {
   }
   byHand();
   if (lessMotion()) { // nothing may move by itself, so the machine goes to the end at once
-    let end = pressed(state);
-    while (!settled(end)) end = pressed(end);
+    let end = pressed(state, { byItself: true });
+    while (!settled(end)) end = pressed(end, { byItself: true });
     set(end);
     return;
   }
   runButton.style.minWidth = `${runButton.offsetWidth}px`; // the shorter word must not make the button shrink
   runButton.textContent = WORDS.pause;
-  step();
+  step({ byItself: true });
   running = ticker(PAUSE, () => {
     if (settled(state)) stop();
-    else step();
+    else step({ byItself: true });
   });
 });
 find('.readouts').append(makeButton('button', WORDS.reset, () => {

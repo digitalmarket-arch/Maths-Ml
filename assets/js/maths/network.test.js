@@ -35,6 +35,13 @@ test('the backward slopes agree with slopes measured one by one', () => {
   nearly(measured, [back.dW1, back.dB1, back.dW2, back.dB2], 1e-6);
 });
 
+test('the backward slopes also agree when the input is not 1', () => {
+  const chain = { x: 3, w1: 0.5, b1: -1, w2: 2, b2: 1, target: 4 };
+  const back = chainBackward(chain);
+  const measured = gradient(([w1, b1, w2, b2]) => chainForward({ ...chain, w1, b1, w2, b2 }).loss, [0.5, -1, 2, 1]);
+  nearly(measured, [back.dW1, back.dB1, back.dW2, back.dB2], 1e-6);
+});
+
 test('a closed ReLU passes no slope back', () => {
   const shut = chainBackward({ ...CHAIN, w1: -2 });
   assert.equal(shut.z1, -1);

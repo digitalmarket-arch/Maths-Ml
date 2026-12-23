@@ -6,7 +6,7 @@
 //            with `options` the part shows buttons, without them a field for a typed number
 import { formatShort, sameAnswer } from '../maths/numbers.js';
 import { makeNumberField } from './field.js';
-import { announce, make, makeButton, makeStatus } from './html.js';
+import { announce, focusLine, make, makeButton, makeStatus } from './html.js';
 import { mark } from './progress.js';
 import { WORDS } from './words.js';
 
@@ -29,9 +29,11 @@ function initExample(example) {
   const lines = [...example.querySelectorAll('.example-lines > li')];
   let open = 1;
   const next = makeButton('button', WORDS.nextLine, () => {
+    const line = lines[open];
     open += 1;
     show();
-    announce(lines[open - 1].textContent);
+    if (next.hidden) focusLine(line);
+    else announce(line);
   });
   function show() {
     lines.forEach((line, i) => { line.hidden = i >= open; });
@@ -56,7 +58,7 @@ function initPart(box, onJudged) {
     result.replaceChildren(makeStatus(right ? 'right' : 'not-yet', right ? WORDS.right : WORDS.notYet));
     if (!right && line) result.append(...line.cloneNode(true).childNodes);
     result.hidden = false;
-    announce(result.textContent);
+    announce(result);
     onJudged(right);
   }
 
@@ -101,12 +103,12 @@ export function initPractice(section, { lessonId = null, make: makeQuestion, see
 
   const showSolution = makeButton('button', WORDS.showSolution, () => {
     solution.hidden = false;
-    announce(solution.textContent);
+    announce(solution);
     if (lessonId && solved.size < names.length) mark(lessonId, 'hand', 'seen');
   });
   const showHint = makeButton('button', WORDS.hint, () => {
     hint.classList.add('is-open');
-    announce(hint.textContent);
+    announce(hint);
     showSolution.hidden = false;
   });
   const another = makeButton('button', WORDS.oneMore, () => {

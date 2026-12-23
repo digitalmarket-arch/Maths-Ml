@@ -74,10 +74,11 @@ export function snapTo(x, step) {
 }
 
 // Says whether a typed number is the right answer. Fewer decimals are fine if they are rounded
-// correctly: for 0.665 both 0.67 and 0.7 are accepted, 0.66 is not.
+// correctly: for 0.665 both 0.67 and 0.7 are accepted, 0.66 is not. At least one decimal must stay:
+// 31 is not 30.5, and 1 is not 0.75. Where a whole number is asked for, places is 0.
 export function sameAnswer(typed, truth, places) {
   if (!Number.isFinite(typed)) return false;
-  const kept = Math.min(decimalsOf(typed), places);
+  const kept = decimalsOf(typed);
   return roundTo(typed, places) === roundTo(truth, places)
-    || (kept < places && typed === roundTo(truth, kept));
+    || (kept >= 1 && kept < places && typed === roundTo(truth, kept));
 }

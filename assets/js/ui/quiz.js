@@ -15,7 +15,7 @@ export function initQuiz(section, { lessonId = null } = {}) {
       option.setAttribute('aria-pressed', 'false');
       option.addEventListener('click', () => {
         for (const other of options) other.setAttribute('aria-pressed', String(other === option));
-        announce(why.textContent);
+        announce(why);
         if (right && lessonId) mark(lessonId, 'quiz', number);
       });
     }

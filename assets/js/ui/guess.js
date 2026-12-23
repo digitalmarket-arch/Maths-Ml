@@ -31,7 +31,7 @@ export function initGuess(section, { lessonId = null } = {}) {
       guess = button.value;
       if (lessonId) mark(lessonId, 'guess', guess);
       show();
-      announce(line.firstChild.textContent);
+      announce(line.firstChild);
       line.querySelector('button').focus({ preventScroll: true });
     });
   }

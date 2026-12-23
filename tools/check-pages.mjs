@@ -7,7 +7,7 @@ import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { FORMULAS, SYMBOLS, TERMS } from '../assets/data/glossary.js';
-import { LESSONS } from '../assets/data/lessons.js';
+import { LESSONS, PARTS } from '../assets/data/lessons.js';
 import { toCode } from '../assets/js/ui/progress.js';
 import { writeGiven } from '../assets/js/ui/practice.js';
 import { WORDS } from '../assets/js/ui/words.js';
@@ -63,6 +63,8 @@ async function checkTexts(page, fault) {
     ...[...document.querySelectorAll('[data-n], [data-live], [data-q], [data-time]')].filter((e) => !e.textContent.trim() || /undefined|NaN/.test(e.textContent))
       .map((e) => `an empty number: ${JSON.stringify({ ...e.dataset })}`),
     ...[...document.querySelectorAll('.katex-error')].map((e) => `a faulty formula: ${e.textContent}`),
+    ...[...document.querySelectorAll('[data-tex]')].filter((e) => e.getAttribute('role') !== 'math' || !e.getAttribute('aria-label')?.trim())
+      .map((e) => `a formula without a name for screen readers: ${e.dataset.tex}`),
     ...[...document.querySelectorAll('.formula')].filter((e) => e.scrollWidth > e.clientWidth + 1)
       .map((e) => `a formula is ${e.scrollWidth - e.clientWidth} px too wide: ${e.dataset.tex}`),
   ]);
@@ -381,6 +383,7 @@ async function checkHead(page, way, fault) {
 // Taps every video box. Before the tap nothing is asked from another site.
 async function checkVideos(page, asked, fault) {
   if (asked.length) fault(`asks another site before any tap: ${asked}`);
+  if (await page.locator('.video').count() && !(await page.locator('main').innerText()).includes(WORDS.withoutVideos)) fault('nothing says that the lesson is complete without its videos');
   for (const box of await page.locator('.video[data-video]').all()) {
     await box.scrollIntoViewIfNeeded();
     await box.locator('.video-start').click();
@@ -464,7 +467,7 @@ async function checkMap(page, fault) {
   const count = (selector) => page.locator(`#manchitra ${selector}`).count();
   const built = LESSONS.filter((lesson) => lesson.built).length;
   const sides = LESSONS.filter((lesson) => lesson.road === 'side').length;
-  const wanted = { '.stop': LESSONS.length, '.stop a': built, '.stop .soon': LESSONS.length - built, '.stop.is-side': sides, '.stop .ticks': built };
+  const wanted = { '.root-word': PARTS.filter((part) => part.note).length, '.stop': LESSONS.length, '.stop a': built, '.stop .soon': LESSONS.length - built, '.stop.is-side': sides, '.stop .ticks': built };
   for (const [selector, number] of Object.entries(wanted)) {
     if ((await count(selector)) !== number) fault(`the map has ${await count(selector)} × ${selector} instead of ${number}`);
   }

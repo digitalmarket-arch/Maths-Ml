@@ -4,6 +4,7 @@
 import { siteAddress } from './link.js';
 
 const NEAR = '800px';
+const TRIES = [0, 3000, 12000]; // a weak line may lose the file: milliseconds to wait before each try
 
 // Only these class names may come out of a formula: the five ideas and the live numbers.
 const ALLOWED = /^(is-(input|param|output|slope|error)|v-[a-z0-9-]+)$/;
@@ -26,26 +27,41 @@ const OPTIONS = {
 
 let live = {}; // the newest live numbers, also for formulas that are not drawn yet
 
-// Fetches KaTeX and its style sheet once.
+// Fetches one file by putting a <script> or a <link> into the page. A file that did not come is taken out again.
+function fetchFile(tag, attributes) {
+  return new Promise((resolve, reject) => {
+    const file = Object.assign(document.createElement(tag), attributes);
+    file.onload = resolve;
+    file.onerror = () => {
+      file.remove();
+      reject(new Error('a file of the formulas did not arrive'));
+    };
+    document.head.append(file);
+  });
+}
+
+// Fetches KaTeX and its style sheet, once for the whole page.
 let fetched = null;
 function fetchKatex() {
-  fetched ??= new Promise((resolve, reject) => {
-    const style = document.createElement('link');
-    Object.assign(style, { rel: 'stylesheet', href: siteAddress('assets/vendor/katex/katex.min.css') });
-    const script = document.createElement('script');
-    Object.assign(script, { src: siteAddress('assets/vendor/katex/katex.min.js'), onload: resolve, onerror: reject });
-    document.head.append(style, script);
+  fetched ??= Promise.all([
+    fetchFile('link', { rel: 'stylesheet', href: siteAddress('assets/vendor/katex/katex.min.css') }),
+    fetchFile('script', { src: siteAddress('assets/vendor/katex/katex.min.js') }),
+  ]).catch((error) => {
+    fetched = null; // so that it can be tried again
+    throw error;
   });
   return fetched;
 }
 
+const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
 // Draws one formula. A <div> stands on its own line, a <span> stands inside a text.
+// A short sign such as t needs no data-read: its name is the text that stood there before.
 export function renderFormula(box) {
+  box.dataset.read ??= box.textContent;
   globalThis.katex.render(box.dataset.tex, box, { ...OPTIONS, displayMode: box.tagName === 'DIV' });
-  if (box.dataset.read) {
-    box.setAttribute('role', 'math');
-    box.setAttribute('aria-label', box.dataset.read);
-  }
+  box.setAttribute('role', 'math');
+  box.setAttribute('aria-label', box.dataset.read);
   if (box.scrollWidth > box.clientWidth + 1) box.tabIndex = 0; // a wide formula can be scrolled with the keys
 }
 
@@ -65,12 +81,25 @@ export function setValues(values) {
 // Draws all formulas of the page as soon as the first one comes near the screen.
 export function initFormulas(root = document) {
   const boxes = [...root.querySelectorAll('[data-tex]')];
-  const watcher = new IntersectionObserver(async (entries) => {
+
+  async function draw() {
+    for (const wait of TRIES) {
+      await pause(wait);
+      try {
+        await fetchKatex();
+      } catch { // until the file arrives, the reader sees how the formula is read
+        for (const box of boxes) if (!box.textContent) box.textContent = box.dataset.read;
+        continue;
+      }
+      boxes.forEach(renderFormula);
+      setValues(live);
+      return;
+    }
+  }
+  const watcher = new IntersectionObserver((entries) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
     watcher.disconnect();
-    await fetchKatex();
-    boxes.forEach(renderFormula);
-    setValues(live);
+    draw();
   }, { rootMargin: NEAR });
   for (const box of boxes) watcher.observe(box);
 }

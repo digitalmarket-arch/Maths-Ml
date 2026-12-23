@@ -82,6 +82,14 @@ test('sameAnswer compares after rounding and accepts fewer decimals', () => {
   assert.ok(!sameAnswer(NaN, 30.5, 1));
 });
 
+test('sameAnswer does not take a whole number for an answer with decimals', () => {
+  assert.ok(!sameAnswer(31, 30.5, 1), '31 is what one gets by rounding too early');
+  assert.ok(!sameAnswer(0, 0.3, 2));
+  assert.ok(!sameAnswer(1, 0.75, 2));
+  assert.ok(sameAnswer(6, 6.0000001, 2), 'an answer that is a whole number is typed as one');
+  assert.ok(sameAnswer(16, 16.4, 0), 'where a whole number is asked for, places is 0');
+});
+
 test('snapTo puts a dragged value on the nearest step, with no tail', () => {
   assert.equal(snapTo(2.96, 0.1), 3);
   assert.equal(snapTo(0.1 + 0.2, 0.1), 0.3);

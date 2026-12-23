@@ -28,6 +28,7 @@ Two more checks need more than Node.js:
 | Command | What it does | What it needs |
 |---|---|---|
 | `node tools/check-pages.mjs` | Opens every page as a phone and as a laptop, presses and drags everything, and saves pictures in `shots/`. Look at the pictures yourself: the program cannot see whether a page looks right. | A browser that a program can steer. Install it once with `npm install --no-save playwright` and `npx playwright install chromium`. |
+| `node tools/check-trouble.mjs` | Tries what seldom happens and must still work: no storage, a lost file, very large text, a slow line, keys instead of a finger. |
 | `node tools/check-videos.mjs` | Asks YouTube whether every video still exists under its title. | The internet |
 
 ## Publish the site

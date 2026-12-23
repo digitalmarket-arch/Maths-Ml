@@ -111,7 +111,7 @@ Full tree and every signature: `plan/0-shared.md`, sections 2 and 5 to 7.
 - `assets/js/maths/`: pure, tested functions (`numbers`, `random`, `functions`, `calculus`, `linalg`, `probability`, `statistics`, `information`, `bits`, `network`, `learn`, `tinynet`), each with its `*.test.js`.
 - `assets/js/ui/`: the shared pieces, written once: page shell, graph paper (`stage`), draggable point (`drag`), slider, chips, step-by-step player (`stepper`), task list, formula box, number field, hand practice, quiz, video box, reminder card, glossary pop-up, model map, progress, lesson map, interface words, motion.
 - `lessons/<folder>/`: `index.html` (all Hindi text), `lesson.js` (pure: numbers, start state, tasks), `lab.js` (drawing and input), `lesson.test.js`.
-- `pages/…`, `tests/` (`site`, `hindi`, `plan`), `tools/` (`serve.mjs`, `check-pages.mjs`, `check-videos.mjs`).
+- `pages/…`, `tests/` (`site`, `hindi`, `plan`), `tools/` (`serve.mjs`, `check-pages.mjs`, `check-trouble.mjs`, `check-videos.mjs`).
 
 ## 5. The look
 
@@ -181,6 +181,7 @@ From stage 2 on, also read again `plan/0-shared.md` (sections 1, 3, 7 to 10, 16)
 **Done when: every stage**
 
 - `node --test` passes, with every known answer of each new lesson in its test file.
+- `node tools/check-trouble.mjs` passes: what seldom happens must still work.
 - `node tools/check-pages.mjs` passes for every built page at 360 px and 1280 px, light and dark: no console error, no sideways scroll, every control works by mouse, touch and keys. The builder has looked at the screenshots.
 - `node tools/check-videos.mjs` passes for the stage's ids and each new player was started once; or the final message says plainly that this could not be checked.
 - Every new page meets "A lesson is done when" (`plan/0-shared.md`, section 16) and its Hindi was read once from top to bottom as a beginner would.
@@ -300,3 +301,9 @@ The builder adds one line here for each place where the plan was wrong and what 
 - Stage 1, `plan/glossary.md` C: the words that the interface needed and the list did not have were added at its end (search, menu, progress code, model map).
 - Stage 1, `plan/0-shared.md` 5 and 14: words in a picture may not lie on each other. A name that moves tries several places (`freeLabel`), a note by hand gives way (`hideCovered`), and `check-pages` tries every handle position. `hindi.test.js` now also fails when a word is explained only after its first use.
 - Stage 1, `plan/0-shared.md` 15: a stage is merged into `main`, and the owner first makes `main` the default branch. In the old order (merge into the planning branch, change the default later) stage 1 would have stayed behind on the old branch.
+- Stage 1, `plan/0-shared.md` 6.1: `sameAnswer` took a whole number for an answer with decimals (31 for 30.5 in lesson 2.1). At least one decimal must stay now.
+- Stage 1, `plan/0-shared.md` 7: the steps of «क्या हुआ» moved the picture and thereby ticked the reader's tasks. A lab now runs them inside `tasks.quietly(…)`.
+- Stage 1, `plan/0-shared.md` 12: the second task of the home page counts only the reader's own presses, and only when the line was not good before.
+- Stage 1, `plan/0-shared.md` 3: the line «प्रयोग नहीं चल रहा?» came after 5 seconds even while a slow line was still loading. Now it waits until everything has loaded.
+- Stage 1, `plan/2-calculus.md` 2.1: the first hint said «नीचे h के बटन», but on a laptop the buttons stand beside the text. It says «चित्र के नीचे» now.
+- Stage 1, `plan/0-shared.md` 14: `tools/check-trouble.mjs` was added: it tries what seldom happens (no storage, a lost file, very large text, a slow line, keys).

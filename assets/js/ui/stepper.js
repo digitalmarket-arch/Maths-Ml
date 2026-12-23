@@ -42,15 +42,10 @@ export function makeStepper(element, { steps = [], onStep = () => {} } = {}) {
     back.setAttribute('aria-disabled', String(i === 0));
     next.setAttribute('aria-disabled', String(i === texts.length - 1));
     onStep(step, i);
-    announce(`${count.textContent}: ${readable(texts[i])}`);
+    announce(`${count.textContent}: ${texts[i].innerText}`);
   }
 
   return { go, get at() { return at; } };
-}
-
-// The text of a step without its hidden lines.
-function readable(text) {
-  return [...text.children].filter((part) => !part.hidden).map((part) => part.textContent).join(' ') || text.textContent;
 }
 
 // A step that asks first: its line .after-answer opens when a number was given.
@@ -65,7 +60,7 @@ function prepareQuestion(text, { answer, places = 2 }) {
       line.querySelector('.status')?.remove();
       line.prepend(makeStatus(right ? 'right' : 'not-yet', right ? WORDS.right : WORDS.notYet));
       line.hidden = false;
-      announce(line.textContent);
+      announce(line);
     },
   });
 }

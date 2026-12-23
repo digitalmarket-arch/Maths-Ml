@@ -74,6 +74,7 @@ tests/
 tools/
   serve.mjs                tiny static server for http://localhost:8000/ganit-marg/ (Node built-ins only)
   check-pages.mjs          opens every built page in a browser and tries it (section 14); a checking tool, not part of the site
+  check-trouble.mjs        tries what seldom happens: no storage, a lost file, very large text, a slow line (section 14)
   check-videos.mjs         asks YouTube's oEmbed for every id in videos.js (section 10)
   write-preloads.mjs       writes the <link rel="modulepreload"> lines into every page; run it after a new page or a changed import
 ```
@@ -152,7 +153,7 @@ Rules:
 - **No sideways scroll** at any width from 320 px. A wide formula scrolls inside its own box.
 - Touch: dragging a handle never scrolls the page; a finger on empty graph paper still scrolls it. Use the tested recipe in section 5 (CSS `touch-action` on a part of an SVG did not work).
 - Never put `overflow-x: hidden` on anything around the dock: it stops the sticking. Where a guard against sideways scroll is needed, use `overflow-x: clip`.
-- Inside each stage sits one plain line, hidden by CSS for the first 5 seconds and removed by `lab.js` when it starts: «प्रयोग नहीं चल रहा? पृष्ठ को फिर से खोलिए। इसे वेबसाइट के पते से खोलना है, फ़ाइल पर दो बार क्लिक करके नहीं।»
+- Inside each stage sits one plain line, removed by `lab.js` when it starts. CSS hides it until 1 second after everything has loaded (or 30 seconds, when the line never finishes), so that a slow line does not look like a fault: «प्रयोग नहीं चल रहा? पृष्ठ को फिर से खोलिए। इसे वेबसाइट के पते से खोलना है, फ़ाइल पर दो बार क्लिक करके नहीं।»
 - Keyboard: every control is reachable with Tab; arrows move a handle or slider by one step, Shift + arrow by a big step, Home/End to the ends; Enter or Space presses. Focus is always visible (section 4.4).
 - Screen readers: the stage has `role="group"` and a short `aria-label`; each handle is a `role="slider"` with `aria-valuetext` in Hindi; read-outs are an `aria-live="polite"` region that speaks at most once per second.
 
@@ -290,7 +291,7 @@ Each piece is one file with one job. **The calls below are those of the finished
 | `slider.js` | A native range input with its label and live value in label form («दर: 0.1»). | `makeSlider(el, { label: 'सीखने की दर', min: 0, max: 1.2, step: 0.05, value: 0.1, format: v => formatShort(v), onInput: v => set({ rate: v }) })` |
 | `chips.js` | A row of pill buttons where one is chosen (a radio group). For exact values that a finger cannot set by dragging. | `const chips = makeChips(el, { label: 'h, सेकंड में', options: [{ value: 1, text: 'h = 1' }, { value: 0.5, text: '0.5' }], value: 1, onPick: h => set({ h }) })`; `chips.set(0.5)` |
 | `readout.js` | The live numbers above the picture: every `<span data-live="slope">`. A screen reader hears them at most once in a second. | `const show = initReadouts(el)`; `show(readings(state))` |
-| `tasks.js` | The task list: `<ol class="tasks">` with three `<li data-task>`, each with its text, a `.hint-line` and a `.done-line` (or several with `data-when`, one for each prediction made in a `data-predict` group). It adds the state mark, «संकेत» and, after the hint was opened, «दिखाइए» (plays the witness), and writes «कार्य 1 पूर्ण:» itself. Tasks complete in order. The experiment is never locked. | `const tasks = initTasks(el, { tasks: TASKS, witness: WITNESS, lessonId: '2-1', apply: set, onDone: draw })`; after every change `tasks.check(state, d)`; `tasks.isDone(0)`. On the home page `inOrder: false`. |
+| `tasks.js` | The task list: `<ol class="tasks">` with three `<li data-task>`, each with its text, a `.hint-line` and a `.done-line` (or several with `data-when`, one for each prediction made in a `data-predict` group). It adds the state mark, «संकेत» and, after the hint was opened, «दिखाइए» (plays the witness), and writes «कार्य 1 पूर्ण:» itself. Tasks complete in order. The experiment is never locked. | `const tasks = initTasks(el, { tasks: TASKS, witness: WITNESS, lessonId: '2-1', apply: set, onDone: draw })`; after every change `tasks.check(state, d)`; `tasks.isDone(0)`. What moves the picture without the reader (the steps of «क्या हुआ») runs inside `tasks.quietly(() => set(…))` and ticks nothing. On the home page `inOrder: false`. |
 | `stepper.js` | The step player of «क्या हुआ»: one text at a time from `<ol class="step-texts">`, «पीछे» and «अगला चरण», a counter «चरण 2/5». A step may set a state, choose one of its lines (`pick`), or first ask for a number and show its line `.after-answer` after any answer (`ask`). | `makeStepper(el, { steps: [{ state: { t: 3, h: 1 } }, { ask: { answer: 6.1, places: 1 } }, { pick: () => guess() ?? 'none' }], onStep: step => set(step.state) })` |
 | `guess.js` | The guess at the start: after the tap the question shrinks to one line. Nothing is said about right or wrong. | started by `lesson-page.js` |
 | `formula.js` | Draws every `data-tex` with KaTeX (section 8), adds the reading for screen readers, puts live numbers into `\val`. | started by `lesson-page.js`; `setValues({ slope: '6.01', h: '0.01' })` |
@@ -348,7 +349,7 @@ Pure functions: numbers in, numbers out, no page access, no hidden state. Each f
 - `formatPercent(p, places = 1)` → `9.2%` for 0.0917.
 - `clamp(x, lo, hi)`, `close(a, b, tol = 1e-9)`.
 - `parseNumber(text)` reads a typed answer: accepts ०–९, commas, spaces, U+2212 and a leading `₹`; returns `NaN` for anything else. `parseNumber('२०.५')` → 20.5, `parseNumber('1,005')` → 1005, `parseNumber('−4')` → -4, `parseNumber('abc')` → NaN.
-- `sameAnswer(typed, truth, places)` → true when `roundTo(typed, places) === roundTo(truth, places)`, or when the reader typed fewer decimals and their number equals the truth rounded to that many decimals (0.67 is accepted for 0.665; 0.7 is accepted; 0.66 is not).
+- `sameAnswer(typed, truth, places)` → true when `roundTo(typed, places) === roundTo(truth, places)`, or when the reader typed fewer decimals and their number equals the truth rounded to that many decimals (0.67 is accepted for 0.665; 0.7 is accepted; 0.66 is not). At least one decimal must stay: 31 is not accepted for 30.5, and 1 is not accepted for 0.75. Where a whole number is asked for, `places` is 0.
 
 **`random.js`** (exact algorithms in 6.2)
 - `mulberry32(seed)` → a function that returns the next number in [0, 1).
@@ -577,7 +578,7 @@ The full word rules are in `plan/glossary.md` (part F). The rules a builder trip
 - `₹` before the number without a space (₹4,000); `%` right after it (25%); a space before a unit (8 बिट, 2 GB, 10 मीटर).
 - A sentence ends with `।`. A sentence never ends on a bare number or Latin letter before the `।`: end with a Hindi word («ढाल 6 मीटर प्रति सेकंड है।»).
 - Live numbers appear in label form («ढाल: 6.1»), never inside a sentence whose grammar depends on the number.
-- A typed answer is accepted in either script, with or without commas; rounding follows `sameAnswer` (section 6.1). The on-screen keyboard is the decimal one (`inputmode="decimal"`); the field is a text field, not `type="number"`.
+- A typed answer is accepted in either script, with or without commas; rounding follows `sameAnswer` (section 6.1). The on-screen keyboard is the decimal one (`inputmode="decimal"`); the field is a text field, not `type="number"`. This keyboard has no minus on an iPhone. A lesson with a negative answer (2.7) therefore gives the full keyboard for **all** its questions (an option of `field.js`, made in that stage), so that the keyboard does not give away the sign.
 - Each technical term: Hindi first, English in round brackets, the first time in each lesson: «**अवकलज** (derivative)», marked `<span data-term="derivative">`. Only names from the glossary; a thing never has two names.
 - Invented numbers carry the label «काल्पनिक संख्याएँ» on the picture. A simplified picture says so in one line: «सरल किया गया चित्र: …».
 
@@ -655,7 +656,7 @@ Violet arrows beside the two handles show where the next step will put them; at 
 
 Under the read-outs stands one line. Before any press it says «त्रुटि = लाल दूरियों के वर्गों का औसत», afterwards it is the trail of errors.
 
-**State.** `{ w: 0, b: 0, trail: [210.5] }`: the trail holds the error at the start and after every press; moving a handle by hand starts a new trail. Error = `lineError(points, w, b)`; one press = `lineStep(points, w, b, 0.1)`.
+**State.** `{ w: 0, b: 0, presses: 0, trail: [210.5] }`: `presses` counts the steps that the reader asked for; the trail holds the error at the start and after every step; moving a handle by hand starts a new trail. Error = `lineError(points, w, b)`; one press = `lineStep(points, w, b, 0.1)`.
 
 **Controls (under the stage).** «एक कदम सुधारिए» (primary), «अपने-आप चलाइए» / «रोकिए» (one step every 0.4 s until the line rests; with reduced motion the machine goes to the end at once, because nothing may move by itself), «पहले जैसा». A folded line «मशीन यह कदम कैसे चुनती है?» opens: «ढाल बताती है कि संख्या को बढ़ाने पर त्रुटि कितनी तेज़ी से बढ़ती है। इसलिए मशीन उलटी दिशा में चलती है।», «w की ढाल: −9», «b की ढाल: −28», «कदम = 0.1 × ढाल, उलटी दिशा में», «चित्र के बैंगनी तीर यही कदम दिखाते हैं।» and a link to lesson 2.5.
 
@@ -664,7 +665,7 @@ Under the read-outs stands one line. Before any press it says «त्रुट�
 **What the reader can do** (three small things; the page notices each and shows one line):
 
 1. «w और b को पकड़कर खिसकाइए। b से रेखा ऊपर-नीचे होती है, w से झुकती है। त्रुटि को जितना हो सके, घटाइए।» Noticed when error ≤ 1.5. Line shown: «हाथ से त्रुटि {…} तक आई। सबसे अच्छी रेखा पर त्रुटि 1 है।»
-2. «‘पहले जैसा’ दबाइए। फिर ‘एक कदम सुधारिए’ 3 बार दबाइए और त्रुटि को देखिए।» Noticed at 3 presses. Line: «हर कदम पर w और b थोड़ा बदले और त्रुटि घटी।» A small trail under the read-outs lists the error after each press.
+2. «‘पहले जैसा’ दबाइए। फिर ‘एक कदम सुधारिए’ 3 बार दबाइए और त्रुटि को देखिए।» Noticed at 3 presses by the reader, when the line was not good at the start: the steps of «अपने-आप चलाइए» do not count here. Line: «हर कदम पर w और b थोड़ा बदले और त्रुटि घटी।» A small trail under the read-outs lists the error after each press.
 3. «अब ‘अपने-आप चलाइए’ दबाइए। देखिए कि मशीन कहाँ जाकर रुकती है।» Noticed when the error is at most 1.05 (19 presses from the start). Line: «मशीन भी वहीं पहुँची: w = 3, b = 14 के पास।»
 
 Closing lines under the machine:
@@ -732,6 +733,7 @@ Folded honesty line «यह x क्या है?»: «x = उस दिन �
 - **`tests/plan.test.js`** reads `PLAN.md` and fails when: a ticked stage comes after an unticked one; a ticked lesson has no folder or has `built: false`; a built lesson is not ticked; the lesson table of `PLAN.md` and `lessons.js` disagree on a number, folder, road or stage.
 - **`tools/serve.mjs`**: a static file server using only Node built-ins. It serves the repository at `http://localhost:8000/ganit-marg/`, matches the case of file names exactly (as the published site does), sends `Cache-Control: no-store`, answers a missing path with `404.html`, and sends the right content types for `.html`, `.js`, `.mjs`, `.css`, `.woff2`, `.svg`, `.json`, `.png`.
 - **`tools/check-pages.mjs`** is the builder's own eyes, written in stage 1 and used in every stage. It needs a browser driver (Playwright) on the machine; it is not a part of the site and `package.json` names no dependency (load it with `createRequire(import.meta.url)('playwright')`; if that fails, print `NOT CHECKED: no browser on this machine` and end with exit code 3). For every built page, at 360 × 640 and 1280 × 800, light and dark, it: waits for the fonts; fails on a console error from the site's own files; fails on sideways scroll (`scrollWidth > clientWidth` of the root); fails on a button, chip, handle or link in the experiment smaller than 44 × 44 px; fails on an empty `data-n`; walks every handle from end to end and fails when two words of a picture lie on each other or one is cut off at the edge; works every control by mouse, by touch and by keys (section 5); presses through the step player, the practice question, the quiz and the video boxes; tries the home page, the glossary and a missing address in their own ways; and saves a screenshot to `shots/` (listed in `.gitignore`). The builder then **looks at the screenshots**: nothing overlaps, nothing is cut, labels sit beside their things, both themes are readable.
+- **`tools/check-trouble.mjs`** tries what seldom happens and must still work, each case a small function: the steps of «क्या हुआ» tick no task, the check button answers a finger at every height, a link to a piece lands under the picture and the page remembers that piece, a prediction that the browser brings back counts, no storage and damaged storage, a formula file that does not arrive, text at 200%, what a screen reader hears, a slow line, Escape and Tab. New pieces that can fail in such a way get a case here.
 - `tools/check-videos.mjs`: section 10.
 
 **Slow connection.** The first screen must be usable on a slow phone connection.
@@ -775,7 +777,7 @@ Folded honesty line «यह x क्या है?»: «x = उस दिन �
 
 ### A stage is done when
 
-Every lesson of the stage passes the list above; the stage's own list in `PLAN.md` is met; `node --test`, `node tools/check-pages.mjs` and `node tools/check-videos.mjs` were run and their results are in the report; earlier pages were opened again and still work; the work is committed, the stage is ticked in `PLAN.md`, pushed and published (section 15).
+Every lesson of the stage passes the list above; the stage's own list in `PLAN.md` is met; `node --test`, `node tools/check-pages.mjs`, `node tools/check-trouble.mjs` and `node tools/check-videos.mjs` were run and their results are in the report; earlier pages were opened again and still work; the work is committed, the stage is ticked in `PLAN.md`, pushed and published (section 15).
 
 ### The final message of a stage (simple Hindi, short)
 

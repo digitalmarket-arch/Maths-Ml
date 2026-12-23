@@ -23,15 +23,31 @@ export function makeStatus(kind, text) {
   return make('span', `status ${kind}`, signs[kind], make('span', '', text));
 }
 
-let voice = null;
+let voice = null; // the hidden line that screen readers listen to
+let waiting = []; // messages that are not spoken yet
 
-// Reads a new line of feedback aloud for people who use a screen reader.
-export function announce(text) {
-  if (!voice) {
-    voice = make('p', 'only-read');
-    voice.setAttribute('aria-live', 'polite');
-    document.body.append(voice);
-  }
+// Puts the hidden line into the page. It must be there before the first message, or that one may not be heard.
+export function prepareVoice() {
+  if (voice) return;
+  voice = make('p', 'only-read');
+  voice.setAttribute('aria-live', 'polite');
+  document.body.append(voice);
+}
+
+// Reads something aloud for people who use a screen reader: a text, or an element of the page without its hidden parts.
+export function announce(what) {
+  prepareVoice();
+  waiting.push(typeof what === 'string' ? what : what.innerText);
+  if (waiting.length > 1) return; // both are spoken together
   voice.textContent = '';
-  setTimeout(() => { voice.textContent = text.replace(/\s+/g, ' ').trim(); }, 60); // a short gap, so that it is heard as new
+  setTimeout(() => { // a short gap, so that the message is heard as new
+    voice.textContent = waiting.join(' ').replace(/\s+/g, ' ').trim();
+    waiting = [];
+  }, 60);
+}
+
+// Moves the focus to a line of text, for a reader who works with keys and whose button has just gone.
+export function focusLine(line) {
+  line.tabIndex = -1;
+  line.focus({ preventScroll: true });
 }
