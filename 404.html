@@ -18,12 +18,14 @@
 <body>
   <main>
     <h1>यह पृष्ठ नहीं मिला।</h1>
-    <a id="home">मुख्य पृष्ठ पर जाइए</a>
+    <p><a>मुख्य पृष्ठ पर जाइए</a></p>
+    <h1 lang="en">This page was not found.</h1>
+    <p lang="en"><a lang="en">Go to the home page</a></p>
   </main>
   <script>
     // On github.io the site stands in a folder: the first one of the address. Anywhere else it stands at the top.
     const folder = location.hostname.endsWith('.github.io') ? `${location.pathname.split('/')[1]}/` : '';
-    document.getElementById('home').href = `/${folder}`;
+    for (const link of document.querySelectorAll('a')) link.href = `/${folder}`;
   </script>
 </body>
 </html>

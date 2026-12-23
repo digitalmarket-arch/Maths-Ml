@@ -1,19 +1,21 @@
 // A handle: a point in a picture that the reader can move with a finger, the mouse or the arrow keys.
 import { clamp, snapTo } from '../maths/numbers.js';
 import { make } from './html.js';
+import { inLanguage, pair, setInBoth } from './language.js';
 import { el, marker } from './svg.js';
 
 // Puts a handle on a stage.
-//   role     its look: 'input' (ring), 'param' (diamond) …          label   its name for screen readers
+//   role     its look: 'input' (ring), 'param' (diamond) …          label   its name for screen readers, as a pair
 //   at       () => [x, y]: where it is now                           move    (x, y) => …: the reader moved it
 //   limits   { x: [0, 7] }: it moves only in the directions named here (they may change: they are read every time)
 //   snap     { x: 0.1 }: the smallest step                           keys    { step: 0.1, big: 1 }
-//   say      () => 't = 3 सेकंड': its value in words                 onStart () => …: a movement begins
+//   say      () => 't = 3' or a pair: its value in words            onStart () => …: a movement begins
 export function makeHandle(st, { role, label, at, move, limits, snap = {}, keys, say, onStart = () => {} }) {
   const ways = Object.keys(limits); // ['x'], ['y'] or ['x', 'y']
   const main = ways[0];
-  const handle = el('g', { class: 'handle', tabindex: 0, role: 'slider', 'aria-label': label },
+  const handle = el('g', { class: 'handle', tabindex: 0, role: 'slider' },
     el('circle', { r: 22, class: 'hit' }), el('circle', { r: 17, class: 'focus-ring' }), el('g', { class: 'ways' }), marker(role));
+  setInBoth(handle, 'aria-label', label);
   handle.setAttribute('aria-orientation', main === 'y' ? 'vertical' : 'horizontal');
   st.layer('handles').append(handle);
 
@@ -86,7 +88,7 @@ export function makeHandle(st, { role, label, at, move, limits, snap = {}, keys,
   const helpers = ways.length < 2 ? [] : ways.map((way) => {
     const slider = make('input', 'only-read');
     Object.assign(slider, { type: 'range', min: limits[way][0], max: limits[way][1], step: snap[way] ?? keys.step });
-    slider.setAttribute('aria-label', `${label}: ${way}`);
+    setInBoth(slider, 'aria-label', pair((l) => `${label[l] ?? label}: ${way}`));
     slider.addEventListener('input', () => goTo({ [way]: Number(slider.value) }));
     st.svg.after(slider);
     return { way, slider };
@@ -104,7 +106,7 @@ export function makeHandle(st, { role, label, at, move, limits, snap = {}, keys,
     handle.setAttribute('aria-valuemin', limits[main][0]);
     handle.setAttribute('aria-valuemax', limits[main][1]);
     handle.setAttribute('aria-valuenow', valueOf(main));
-    handle.setAttribute('aria-valuetext', say());
+    handle.setAttribute('aria-valuetext', inLanguage(say()));
     for (const { way, slider } of helpers) slider.value = valueOf(way);
   }
   st.onResize(update);

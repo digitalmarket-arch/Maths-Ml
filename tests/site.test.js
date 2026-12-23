@@ -28,7 +28,7 @@ for (const page of pages) {
     for (const e of withData(page.tree, 'data-n')) assert.equal(tidy(textOf(e)), numbers[e.attrs['data-n']], `data-n="${e.attrs['data-n']}"`);
     const live = code.readings?.(code.START) ?? {};
     for (const e of withData(page.tree, 'data-live')) assert.equal(tidy(textOf(e)), live[e.attrs['data-live']], `data-live="${e.attrs['data-live']}"`);
-    for (const e of withData(page.tree, 'data-tex')) {
+    for (const e of [...withData(page.hi, 'data-tex'), ...withData(page.en, 'data-tex')]) {
       for (const m of e.attrs['data-tex'].matchAll(/\\val\{([a-z0-9-]+)\}\{([^}]*)\}/g)) assert.equal(m[2], numbers[m[1]], `\\val{${m[1]}}`);
     }
     const asked = withData(page.tree, 'data-q');
@@ -119,7 +119,10 @@ for (const page of lessonPages) {
 
   test(`${page.path}: the nine pieces, three tasks and three questions`, () => {
     const sections = findAll(page.tree, (e) => e.tag === 'section' && 'id' in e.attrs);
-    const found = sections.map((s) => [s.attrs.id, tidy(textOf(findAll(s, (e) => e.tag === 'h2')[0]))]);
+    const found = sections.map((s) => {
+      const [hi, en] = findAll(findAll(s, (e) => e.tag === 'h2')[0], (e) => e.tag === 'span').map((e) => textOf(e));
+      return [s.attrs.id, { hi, en }];
+    });
     assert.deepEqual(found, Object.entries(PIECES));
     assert.equal(withData(page.tree, 'data-task').length, 3);
     const questions = withData(page.tree, 'data-question');
@@ -137,14 +140,21 @@ for (const page of lessonPages) {
 
   test(`${page.path}: is in lessons.js, with its names and its time`, () => {
     assert.ok(lesson?.built, 'built: true is missing');
-    const text = tidy(textOf(page.tree));
-    assert.ok(tidy(textOf(findAll(page.tree, (e) => e.tag === 'h1')[0])).endsWith(lesson.title));
-    assert.ok(text.includes([lesson.term, lesson.english, lesson.englishDev].filter(Boolean).join(' · ')));
-    assert.ok(text.includes(`लगभग ${lesson.minutes.doing} मिनट करने में, ${lesson.minutes.watching} मिनट देखने में`));
+    const { doing, watching } = lesson.minutes;
+    const line = (language, tag, name) => tidy(textOf(findAll(page[language], (e) => e.tag === tag && (!name || hasClass(e, name)))[0]));
+    const site = { hi: 'गणित मार्ग', en: 'Ganit Marg' };
+    for (const language of ['hi', 'en']) {
+      assert.equal(line(language, 'h1'), `${lesson.number} ${lesson.title[language]}`);
+      assert.equal(line(language, 'title'), `${lesson.number} ${lesson.title[language]} | ${site[language]}`);
+    }
+    assert.equal(line('hi', 'p', 'names'), [lesson.term, lesson.english, lesson.englishDev].filter(Boolean).join(' · '));
+    assert.equal(line('en', 'p', 'names'), `${lesson.english} · ${lesson.term}`);
+    assert.equal(line('hi', 'p', 'time'), `लगभग ${doing} मिनट करने में, ${watching} मिनट देखने में`);
+    assert.equal(line('en', 'p', 'time'), `About ${doing} minutes to do, ${watching} minutes to watch`);
   });
 
   test(`${page.path}: is light enough`, () => {
-    assert.ok(page.html.length > 0 && Buffer.byteLength(page.html) <= 60 * 1024, `${Buffer.byteLength(page.html)} bytes`);
+    assert.ok(page.html.length > 0 && Buffer.byteLength(page.html) <= 90 * 1024, `${Buffer.byteLength(page.html)} bytes`);
     const code = ['lesson.js', 'lab.js'].reduce((sum, name) => sum + statSync(new URL(page.folder + name, ROOT)).size, 0);
     assert.ok(code <= 40 * 1024, `${code} bytes`);
   });
@@ -176,4 +186,8 @@ test('every built lesson has a page and every page is built', () => {
   assert.deepEqual(lessonPages.map((p) => p.path), LESSONS.filter((l) => l.built).map((l) => `lessons/${l.folder}/index.html`));
   const others = pages.map((p) => p.path).filter((p) => p.startsWith('pages/'));
   assert.deepEqual(others.sort(), PAGES.filter((p) => p.built).map((p) => `${p.path}index.html`).sort());
+  for (const { path, title } of PAGES.filter((p) => p.built)) {
+    const page = pages.find((p) => p.path === `${path}index.html`);
+    for (const language of ['hi', 'en']) assert.equal(tidy(textOf(findAll(page[language], (e) => e.tag === 'h1')[0])), title[language]);
+  }
 });

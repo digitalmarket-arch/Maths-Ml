@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>शब्दावली और प्रतीक | गणित मार्ग</title>
-  <meta name="description" content="हर शब्द का सरल अर्थ, और हर प्रतीक को कैसे बोलते हैं।">
+  <title data-en="Glossary and symbols | Ganit Marg">शब्दावली और प्रतीक | गणित मार्ग</title>
+  <meta name="description" content="हर शब्द का सरल अर्थ, और हर प्रतीक को कैसे बोलते हैं। · The plain meaning of every word, and how to say every symbol.">
   <script src="../../assets/js/theme-first.js"></script>
   <link rel="preload" href="../../assets/fonts/Mukta-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/site.css">
@@ -14,6 +14,7 @@
   <link rel="modulepreload" href="../../assets/data/lessons.js">
   <link rel="modulepreload" href="../../assets/js/ui/formula.js">
   <link rel="modulepreload" href="../../assets/js/ui/html.js">
+  <link rel="modulepreload" href="../../assets/js/ui/language.js">
   <link rel="modulepreload" href="../../assets/js/ui/link.js">
   <link rel="modulepreload" href="../../assets/js/ui/motion.js">
   <link rel="modulepreload" href="../../assets/js/ui/page.js">
@@ -25,25 +26,28 @@
   <script type="module" src="list.js"></script>
 </head>
 <body>
-  <header id="site-head"><a class="site-name" href="../../index.html">गणित मार्ग</a></header>
+  <header id="site-head"><a class="site-name" href="../../index.html"><span class="hi">गणित मार्ग</span><span class="en">Ganit Marg</span></a></header>
   <main class="glossary">
-    <h1>शब्दावली और प्रतीक</h1>
-    <p class="intro">यहाँ हर शब्द का सरल अर्थ है। हर प्रतीक के साथ लिखा है कि उसे कैसे बोलते हैं। हर नए पाठ के साथ यह सूची बढ़ती है।</p>
+    <h1><span class="hi">शब्दावली और प्रतीक</span><span class="en">Glossary and symbols</span></h1>
+    <p class="intro">
+      <span class="hi">यहाँ हर शब्द का सरल अर्थ है। हर प्रतीक के साथ लिखा है कि उसे कैसे बोलते हैं। हर नए पाठ के साथ यह सूची बढ़ती है।</span>
+      <span class="en">Here is the plain meaning of every word. Beside every symbol you see how to say it. The list grows with every new lesson.</span>
+    </p>
     <div class="field search">
-      <label for="khoj">खोजिए:</label>
-      <input id="khoj" type="search" placeholder="ढाल या slope" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <label for="khoj"><span class="hi">खोजिए:</span><span class="en">Search:</span></label>
+      <input id="khoj" type="search" placeholder="ढाल या slope" data-en-placeholder="for example: slope" autocomplete="off" spellcheck="false" enterkeyhint="search">
     </div>
     <p class="found small" role="status"></p>
 
     <section id="shabd">
-      <h2>शब्द</h2>
+      <h2><span class="hi">शब्द</span><span class="en">Words</span></h2>
       <div class="words"></div>
     </section>
     <section id="prateek">
-      <h2>प्रतीक</h2>
+      <h2><span class="hi">प्रतीक</span><span class="en">Symbols</span></h2>
       <ul class="signs"></ul>
       <div class="whole">
-        <h3>पूरे सूत्र</h3>
+        <h3><span class="hi">पूरे सूत्र</span><span class="en">Whole formulas</span></h3>
         <ul class="whole-formulas"></ul>
       </div>
     </section>

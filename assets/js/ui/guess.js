@@ -12,7 +12,7 @@ export function initGuess(section, { lessonId = null } = {}) {
   let guess = lessonId ? load().lessons[lessonId]?.guess ?? null : null;
 
   const shown = make('strong');
-  const line = make('p', 'row guess-line', make('span', '', `${WORDS.yourGuess}: `, shown), makeButton('button', WORDS.open, () => {
+  const line = make('p', 'row guess-line', make('span', '', WORDS.yourGuess, ': ', shown), makeButton('button', WORDS.open, () => {
     line.hidden = true;
     question.hidden = false;
     buttons[0].focus();
@@ -24,7 +24,7 @@ export function initGuess(section, { lessonId = null } = {}) {
     const chosen = buttons.find((button) => button.value === guess);
     question.hidden = Boolean(chosen);
     line.hidden = !chosen;
-    if (chosen) shown.textContent = chosen.textContent;
+    if (chosen) shown.replaceChildren(...chosen.cloneNode(true).childNodes);
   }
   for (const button of buttons) {
     button.addEventListener('click', () => {

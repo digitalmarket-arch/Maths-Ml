@@ -2,7 +2,8 @@
 import { HOME } from '../assets/js/maths/learn.js';
 import { clamp, formatShort } from '../assets/js/maths/numbers.js';
 import { makeHandle } from '../assets/js/ui/drag.js';
-import { makeButton } from '../assets/js/ui/html.js';
+import { both, makeButton } from '../assets/js/ui/html.js';
+import { inLanguage } from '../assets/js/ui/language.js';
 import { drawShortRoad, partName, partPlace } from '../assets/js/ui/map.js';
 import { lessMotion, ticker, tween } from '../assets/js/ui/motion.js';
 import { initPage } from '../assets/js/ui/page.js';
@@ -32,7 +33,7 @@ let before = null; // the line before the last move: it stays faintly visible
 /* ---------- the picture ---------- */
 
 const st = makeStage(find('.stage svg'), {
-  x: [-3, 3], y: [0, 24], grid: { x: 1, y: 6 }, names: { y: 'लीड' }, format: { x: null },
+  x: [-3, 3], y: [0, 24], grid: { x: 1, y: 6 }, names: { y: { hi: 'लीड', en: 'leads' } }, format: { x: null },
   area: (width, height) => ({ left: 34, top: 26, right: width - 30, bottom: height - 48 }),
 });
 const layers = {
@@ -70,11 +71,12 @@ function draw() {
     layers.dots.append(marker('data', X(x), Y(y)));
   }
 
-  label(layers.inputs, 'काल्पनिक संख्याएँ', box.left + 38, 18, { hand: true });
+  const name = st.svg.querySelector('.axis-names text').getBBox(); // «लीड»; the note stands beside it
+  label(layers.inputs, { hi: 'काल्पनिक संख्याएँ', en: 'made-up numbers' }, name.x + name.width + 14, 18, { hand: true });
   const { next } = derive({ ...shown, trail: state.trail });
   drawHandle('b', placeOfB(shown), placeOfB(next));
   drawHandle('w', placeOfW(shown), placeOfW(next));
-  if (settled(shown)) label(layers.arrows, 'ढाल लगभग 0', X(0) - 16, Y(shown.b) - 7, { role: 'slope', anchor: 'end' });
+  if (settled(shown)) label(layers.arrows, { hi: 'ढाल लगभग 0', en: 'slope almost 0' }, X(0) - 16, Y(shown.b) - 7, { role: 'slope', anchor: 'end' });
   for (const handle of handles) handle.update();
 }
 
@@ -87,9 +89,10 @@ function drawInputs() {
     if (wide || x % 2 === 0) tick(`₹${formatShort(1000 * (x + 4))}`, X(x), box.bottom + 24, 'is-ink');
     tick(`${x === -3 ? 'x = ' : ''}${formatShort(x)}`, X(x), box.bottom + 43);
   }
-  if (wide) tick('खर्च', box.right - 20, box.bottom - 7);
-  else tick('खर्च', box.right + 6, box.bottom + 24);
-  const average = ['औसत खर्च', `₹${numbers.averageSpend} (x = 0)`];
+  const spend = inLanguage({ hi: 'खर्च', en: 'spend' });
+  if (wide) tick(spend, box.right - 20, box.bottom - 7);
+  else tick(spend, box.right + 6, box.bottom + 24);
+  const average = [inLanguage({ hi: 'औसत खर्च', en: 'average spend' }), `₹${numbers.averageSpend} (x = 0)`];
   for (const [i, text] of (wide ? [average.join(' ')] : average).entries()) {
     label(layers.inputs, text, X(0) - 7, box.top + 17 + 19 * i, { anchor: 'end' }).classList.add('axis-name');
   }
@@ -120,7 +123,7 @@ function drawHandle(name, [x, y], [, nextY]) {
 const show = initReadouts(find('.readouts > div'));
 const slopes = document.querySelectorAll('.slopes [data-live]');
 const trail = find('.trail');
-const whatErrorIs = trail.textContent;
+const whatErrorIs = [...trail.childNodes]; // the words that the page holds, in both languages
 
 const tasks = initTasks(find('.tasks'), { tasks: TASKS, inOrder: false });
 
@@ -147,7 +150,7 @@ function writeNumbers() {
   for (const place of slopes) place.textContent = texts[place.dataset.live];
   if (d.steps === 0 && d.error < smallest) {
     smallest = d.error;
-    find('[data-task] [data-live]').textContent = texts.error;
+    for (const place of find('[data-task]').querySelectorAll('[data-live]')) place.textContent = texts.error;
   }
   drawTrail();
   tasks.check(state, d);
@@ -156,7 +159,7 @@ function writeNumbers() {
 // The line under the numbers: first what the error is, then its value after every press.
 function drawTrail() {
   if (state.trail.length === 1) {
-    trail.textContent = whatErrorIs;
+    trail.replaceChildren(...whatErrorIs);
     return;
   }
   const last = state.trail.slice(-Math.max(3, Math.floor(trail.clientWidth / 82)));
@@ -167,7 +170,7 @@ function drawTrail() {
 /* ---------- the buttons ---------- */
 
 const [stepButton, runButton] = document.querySelectorAll('.controls .button');
-const runWords = runButton.textContent;
+const runWords = [...runButton.childNodes];
 let running = null;
 
 function step(who = {}) {
@@ -178,7 +181,8 @@ function step(who = {}) {
 function stop() {
   running?.stop();
   running = null;
-  runButton.textContent = runWords;
+  runButton.replaceChildren(...runWords);
+  runButton.style.minWidth = '';
 }
 
 // The reader takes the machine in hand: it stops running, and no door lights it any more.
@@ -205,7 +209,7 @@ runButton.addEventListener('click', () => {
     return;
   }
   runButton.style.minWidth = `${runButton.offsetWidth}px`; // the shorter word must not make the button shrink
-  runButton.textContent = WORDS.pause;
+  runButton.replaceChildren(...both(WORDS.pause));
   step({ byItself: true });
   running = ticker(PAUSE, () => {
     if (settled(state)) stop();
@@ -235,7 +239,7 @@ for (const door of doors) {
 }
 find('.doors').addEventListener('pointerleave', () => openDoor(null));
 for (const link of document.querySelectorAll('.doors [data-part]')) {
-  link.textContent = partName(link.dataset.part);
+  link.replaceChildren(...both(partName(link.dataset.part)));
   link.href = `#${partPlace(link.dataset.part)}`;
 }
 

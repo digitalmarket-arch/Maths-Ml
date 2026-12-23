@@ -1,5 +1,6 @@
 // The live numbers above a picture: every <span data-live="key"> gets the text of its key.
 import { make } from './html.js';
+import { onLanguage } from './language.js';
 
 const QUIET = 1000; // a screen reader hears the numbers at most once in this many milliseconds
 
@@ -9,6 +10,7 @@ export function initReadouts(element) {
   const voice = make('p', 'only-read');
   voice.setAttribute('aria-live', 'polite');
   element.after(voice);
+  onLanguage(() => { voice.textContent = ''; });
   let timer = 0;
   let first = true;
 
@@ -21,7 +23,7 @@ export function initReadouts(element) {
     if (timer) return;
     timer = setTimeout(() => {
       timer = 0;
-      voice.textContent = [...element.children].map((line) => line.textContent.trim()).join(', ');
+      voice.textContent = [...element.children].map((line) => line.innerText.trim()).join(', ');
     }, QUIET);
   };
 }

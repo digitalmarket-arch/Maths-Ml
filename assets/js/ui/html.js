@@ -1,12 +1,30 @@
 // Small helpers for making parts of a page.
+import { inLanguage, onLanguage } from './language.js';
 import { icon } from './svg.js';
 
 // Makes one element with its class and contents: make('p', 'note', 'text or other elements', …).
+// A content may also be a pair { hi, en }: then both texts go in, and the page shows the reader's one.
 export function make(tag, name = '', ...children) {
   const element = document.createElement(tag);
   if (name) element.className = name;
-  element.append(...children);
+  element.append(...children.flatMap((child) => (child?.hi === undefined ? child : both(child))));
   return element;
+}
+
+// A text in both languages, as two elements. Each half is a text, or a list of texts and elements.
+export function both(words) {
+  const english = [words.en].flat().flatMap((part) => (typeof part === 'string' ? markHindi(part) : part));
+  return [make('span', 'hi', ...[words.hi].flat()), make('span', 'en', ...english)];
+}
+
+// Cuts an English text at its Hindi words and marks them, so that a screen reader says them in Hindi.
+function markHindi(text) {
+  return text.split(/([\u0900-\u097F]+(?: [\u0900-\u097F]+)*)/).filter(Boolean).map((part) => {
+    if (!/[\u0900-\u097F]/.test(part)) return part;
+    const word = make('span', '', part);
+    word.lang = 'hi';
+    return word;
+  });
 }
 
 // Makes a button with a text and, if wanted, a small picture in front of it.
@@ -32,12 +50,14 @@ export function prepareVoice() {
   voice = make('p', 'only-read');
   voice.setAttribute('aria-live', 'polite');
   document.body.append(voice);
+  onLanguage(() => { voice.textContent = ''; });
 }
 
-// Reads something aloud for people who use a screen reader: a text, or an element of the page without its hidden parts.
+// Reads something aloud for people who use a screen reader: a text, a pair { hi, en }, or an element of the page
+// (then without its hidden parts).
 export function announce(what) {
   prepareVoice();
-  waiting.push(typeof what === 'string' ? what : what.innerText);
+  waiting.push(what.innerText ?? inLanguage(what));
   if (waiting.length > 1) return; // both are spoken together
   voice.textContent = '';
   setTimeout(() => { // a short gap, so that the message is heard as new

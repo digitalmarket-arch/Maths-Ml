@@ -1,6 +1,8 @@
 // Formulas, drawn by KaTeX. A formula in a page is
-//   <div class="formula" data-tex="…" data-read="how to read it in Hindi"></div>
+//   <div class="formula" data-tex="…" data-read="how to read it in Hindi" data-en-read="… in English"></div>
+// A formula with words in it also has data-en-tex: the same formula with English words.
 // KaTeX is large, so it is fetched only when the first formula comes near the screen.
+import { language, onLanguage } from './language.js';
 import { siteAddress } from './link.js';
 
 const NEAR = '800px';
@@ -22,6 +24,7 @@ const OPTIONS = {
     '\\err': '\\htmlClass{is-error}{#1}',
     '\\val': '\\htmlClass{v-#1}{#2}', // a live number: \val{slope}{6.01}
     '\\hi': '\\rule[-0.35em]{0em}{1.3em}\\text{#1}', // Hindi words inside a formula
+    '\\two': '\\begin{gathered}\\text{#1}\\\\[-0.25em]\\text{#2}\\end{gathered}', // two long words, one below the other
   },
 };
 
@@ -59,10 +62,15 @@ const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 // A short sign such as t needs no data-read: its name is the text that stood there before.
 export function renderFormula(box) {
   box.dataset.read ??= box.textContent;
-  globalThis.katex.render(box.dataset.tex, box, { ...OPTIONS, displayMode: box.tagName === 'DIV' });
+  globalThis.katex.render(inWords(box, 'tex'), box, { ...OPTIONS, displayMode: box.tagName === 'DIV' });
   box.setAttribute('role', 'math');
-  box.setAttribute('aria-label', box.dataset.read);
+  box.setAttribute('aria-label', inWords(box, 'read'));
   if (box.scrollWidth > box.clientWidth + 1) box.tabIndex = 0; // a wide formula can be scrolled with the keys
+}
+
+// data-tex or data-read of a formula in the reader's language. Without an English one, one serves both.
+function inWords(box, name) {
+  return (language() === 'en' && box.getAttribute(`data-en-${name}`)) || box.getAttribute(`data-${name}`);
 }
 
 // Puts the live numbers into the formulas: { slope: '6.01', h: '0.01' }
@@ -88,7 +96,7 @@ export function initFormulas(root = document) {
       try {
         await fetchKatex();
       } catch { // until the file arrives, the reader sees how the formula is read
-        for (const box of boxes) if (!box.textContent) box.textContent = box.dataset.read;
+        for (const box of boxes) if (!box.textContent) box.textContent = inWords(box, 'read');
         continue;
       }
       boxes.forEach(renderFormula);
@@ -102,4 +110,9 @@ export function initFormulas(root = document) {
     draw();
   }, { rootMargin: NEAR });
   for (const box of boxes) watcher.observe(box);
+  onLanguage(() => {
+    if (!globalThis.katex) return;
+    boxes.filter((box) => box.dataset.enRead).forEach(renderFormula);
+    setValues(live);
+  });
 }

@@ -53,54 +53,54 @@ The reader also trains a small network in the browser (8.2) and shrinks it (8.3)
 
 36 lessons. **main** = main road (28), **side** = side path «पगडंडी» (8, built in full, may be read later), ★ = short road to the memory lessons. The title on the page is the plain phrase, a colon, then the term. Folders are `lessons/<folder>/`.
 
-| No. | Title on the page | English | Folder | Road | Stage |
+| No. | Title in Hindi | Title in English | Folder | Road | Stage |
 |---|---|---|---|---|---|
-| **भाग 1** | **नींव** | foundations | | | |
-| 1.1 | संख्या डालिए, उत्तर निकलता है: फलन | function | `1-1-function` | main ★ | 2 |
-| 1.2 | सीधी रेखा कितनी खड़ी है: ढाल | line and slope | `1-2-line-and-slope` | main | 2 |
-| 1.3 | बार-बार दुगुना: घातांक | exponents | `1-3-exponents` | main ★ | 2 |
-| 1.4 | कितनी बार दुगुना किया: लघुगणक | logarithm | `1-4-logarithm` | main | 2 |
-| 1.5 | सबको जोड़ने का छोटा चिह्न: Σ | sum sign | `1-5-sum-sign` | main | 2 |
-| 1.6 | लगातार बढ़त की संख्या: e | the number e, natural log | `1-6-number-e` | main | 2 |
-| **भाग 2** | **कलन** | calculus | | | |
-| 2.1 | इसी क्षण की चाल: अवकलज | derivative | `2-1-derivative` | main | 1 |
-| 2.2 | ढाल निकालने के छोटे नियम | derivative rules | `2-2-derivative-rules` | main | 4 |
-| 2.3 | कड़ी से कड़ी: शृंखला नियम | chain rule | `2-3-chain-rule` | main | 4 |
-| 2.4 | दो दिशाओं की ढाल: प्रवणता | partial derivative, gradient | `2-4-gradient` | main | 4 |
-| 2.5 | ढलान पर नीचे उतरना: प्रवणता अवरोहण | gradient descent | `2-5-gradient-descent` | main | 4 |
-| 2.6 | त्रुटि को पीछे की ओर बाँटना: पश्चप्रसार | backpropagation | `2-6-backpropagation` | main | 4 |
-| 2.7 | छोटे टुकड़ों को जोड़ना: समाकल | integral (idea only) | `2-7-integral` | side | 4 |
-| **भाग 3** | **रैखिक बीजगणित** | linear algebra | | | |
-| 3.1 | संख्याओं की सूची, एक तीर: सदिश | vector | `3-1-vector` | main | 5 |
-| 3.2 | जोड़ी-जोड़ी गुणा, फिर सबका योग: अदिश गुणनफल | dot product, similarity | `3-2-dot-product` | main | 5 |
-| 3.3 | संख्याओं की तालिका जो तीर घुमाती है: आव्यूह | matrix as a transformation | `3-3-matrix` | main | 5 |
-| 3.4 | दो तालिकाओं का गुणा: आव्यूह गुणन | matrix multiplication | `3-4-matrix-multiplication` | main | 5 |
-| 3.5 | एक परत में कितनी संख्याएँ: प्राचल | neural layer, parameters | `3-5-layer-and-parameters` | main | 5 |
-| 3.6 | जो तीर अपनी दिशा नहीं बदलते: आइगेन सदिश | eigenvectors | `3-6-eigenvectors` | side | 6 |
-| 3.7 | कम संख्याओं में लगभग वही तालिका: निम्न-कोटि सन्निकटन | low-rank approximation | `3-7-low-rank` | side | 6 |
-| **भाग 4** | **प्रायिकता** | probability | | | |
-| 4.1 | कितनी बार में कितनी बार: प्रायिकता | probability | `4-1-probability` | main | 6 |
-| 4.2 | जब यह पता हो, तब कितनी प्रायिकता: बेज़ प्रमेय | conditional probability, Bayes | `4-2-bayes` | side | 6 |
-| 4.3 | बहुत बार में औसतन जो मिले: प्रत्याशित मान | distribution, expected value | `4-3-expected-value` | main | 6 |
-| **भाग 5** | **सांख्यिकी** | statistics | | | |
-| 5.1 | बीच का मान और फैलाव का नाप | mean, variance, standard deviation | `5-1-mean-and-spread` | main | 7 |
-| 5.2 | घंटी जैसा वक्र: प्रसामान्य बंटन | normal distribution | `5-2-normal-distribution` | side | 7 |
-| 5.3 | बिंदुओं के बीच से सबसे अच्छी रेखा: समाश्रयण | correlation, regression | `5-3-correlation-regression` | side | 7 |
-| 5.4 | अंतर सच है या संयोग: A/B जाँच | samples, A/B test | `5-4-ab-test` | side | 7 |
-| **भाग 6** | **सूचना और हानि** | information and loss | | | |
-| 6.1 | स्कोर से प्रायिकता: सॉफ़्टमैक्स | softmax | `6-1-softmax` | main | 8 |
-| 6.2 | औसत आश्चर्य: एन्ट्रॉपी | entropy | `6-2-entropy` | side | 8 |
-| 6.3 | कितनी भूल हुई, एक संख्या में: हानि फलन | loss function | `6-3-loss` | main | 8 |
-| **भाग 7** | **संख्या और स्मृति** | numbers and memory | | | |
-| 7.1 | कंप्यूटर में संख्याएँ: बिट और चल बिंदु | numbers in a computer | `7-1-numbers-in-computer` | main ★ | 3 |
-| 7.2 | संख्या को पास के खाने में बिठाना: क्वांटीकरण | quantization | `7-2-quantization` | main ★ | 3 |
-| 7.3 | मॉडल कितनी स्मृति लेगा: स्मृति की गणना | working out memory | `7-3-memory` | main ★ | 3 |
-| **भाग 8** | **संगम** | putting it together | | | |
-| 8.1 | किस शब्द पर कितना ध्यान: अवधान | attention by hand | `8-1-attention` | main | 8 |
-| 8.2 | 17 संख्याएँ जो सीखती हैं: छोटा नेटवर्क | a small network that learns | `8-2-tiny-network` | main | 9 |
-| 8.3 | वही नेटवर्क, कम बिट में | the same network in fewer bits | `8-3-shrink-the-network` | main | 9 |
+| **भाग 1** | **नींव** | **Foundations** | | | |
+| 1.1 | संख्या डालिए, उत्तर निकलता है: फलन | Put a number in, an answer comes out: function | `1-1-function` | main ★ | 2 |
+| 1.2 | सीधी रेखा कितनी खड़ी है: ढाल | How steep is a straight line: slope | `1-2-line-and-slope` | main | 2 |
+| 1.3 | बार-बार दुगुना: घातांक | Doubling again and again: exponents | `1-3-exponents` | main ★ | 2 |
+| 1.4 | कितनी बार दुगुना किया: लघुगणक | How many times did we double: logarithm | `1-4-logarithm` | main | 2 |
+| 1.5 | सबको जोड़ने का छोटा चिह्न: Σ | A short sign for adding everything: Σ | `1-5-sum-sign` | main | 2 |
+| 1.6 | लगातार बढ़त की संख्या: e | The number of constant growth: e | `1-6-number-e` | main | 2 |
+| **भाग 2** | **कलन** | **Calculus** | | | |
+| 2.1 | इसी क्षण की चाल: अवकलज | Speed at this very moment: derivative | `2-1-derivative` | main | 1 |
+| 2.2 | ढाल निकालने के छोटे नियम | Short rules for finding slopes | `2-2-derivative-rules` | main | 4 |
+| 2.3 | कड़ी से कड़ी: शृंखला नियम | Link by link: chain rule | `2-3-chain-rule` | main | 4 |
+| 2.4 | दो दिशाओं की ढाल: प्रवणता | Slope in two directions: gradient | `2-4-gradient` | main | 4 |
+| 2.5 | ढलान पर नीचे उतरना: प्रवणता अवरोहण | Walking downhill: gradient descent | `2-5-gradient-descent` | main | 4 |
+| 2.6 | त्रुटि को पीछे की ओर बाँटना: पश्चप्रसार | Sharing the error backwards: backpropagation | `2-6-backpropagation` | main | 4 |
+| 2.7 | छोटे टुकड़ों को जोड़ना: समाकल | Adding up small pieces: integral | `2-7-integral` | side | 4 |
+| **भाग 3** | **रैखिक बीजगणित** | **Linear algebra** | | | |
+| 3.1 | संख्याओं की सूची, एक तीर: सदिश | A list of numbers, one arrow: vector | `3-1-vector` | main | 5 |
+| 3.2 | जोड़ी-जोड़ी गुणा, फिर सबका योग: अदिश गुणनफल | Multiply in pairs, then add everything: dot product | `3-2-dot-product` | main | 5 |
+| 3.3 | संख्याओं की तालिका जो तीर घुमाती है: आव्यूह | A table of numbers that turns arrows: matrix | `3-3-matrix` | main | 5 |
+| 3.4 | दो तालिकाओं का गुणा: आव्यूह गुणन | Multiplying two tables: matrix multiplication | `3-4-matrix-multiplication` | main | 5 |
+| 3.5 | एक परत में कितनी संख्याएँ: प्राचल | How many numbers in one layer: parameters | `3-5-layer-and-parameters` | main | 5 |
+| 3.6 | जो तीर अपनी दिशा नहीं बदलते: आइगेन सदिश | Arrows that keep their direction: eigenvectors | `3-6-eigenvectors` | side | 6 |
+| 3.7 | कम संख्याओं में लगभग वही तालिका: निम्न-कोटि सन्निकटन | Almost the same table with fewer numbers: low-rank approximation | `3-7-low-rank` | side | 6 |
+| **भाग 4** | **प्रायिकता** | **Probability** | | | |
+| 4.1 | कितनी बार में कितनी बार: प्रायिकता | How often, out of how many times: probability | `4-1-probability` | main | 6 |
+| 4.2 | जब यह पता हो, तब कितनी प्रायिकता: बेज़ प्रमेय | How likely, once you know this: Bayes’ theorem | `4-2-bayes` | side | 6 |
+| 4.3 | बहुत बार में औसतन जो मिले: प्रत्याशित मान | What you get on average over many tries: expected value | `4-3-expected-value` | main | 6 |
+| **भाग 5** | **सांख्यिकी** | **Statistics** | | | |
+| 5.1 | बीच का मान और फैलाव का नाप | The middle value and a measure of spread | `5-1-mean-and-spread` | main | 7 |
+| 5.2 | घंटी जैसा वक्र: प्रसामान्य बंटन | A bell-shaped curve: normal distribution | `5-2-normal-distribution` | side | 7 |
+| 5.3 | बिंदुओं के बीच से सबसे अच्छी रेखा: समाश्रयण | The best line through the dots: regression | `5-3-correlation-regression` | side | 7 |
+| 5.4 | अंतर सच है या संयोग: A/B जाँच | A real difference or chance: A/B test | `5-4-ab-test` | side | 7 |
+| **भाग 6** | **सूचना और हानि** | **Information and loss** | | | |
+| 6.1 | स्कोर से प्रायिकता: सॉफ़्टमैक्स | From scores to probabilities: softmax | `6-1-softmax` | main | 8 |
+| 6.2 | औसत आश्चर्य: एन्ट्रॉपी | Average surprise: entropy | `6-2-entropy` | side | 8 |
+| 6.3 | कितनी भूल हुई, एक संख्या में: हानि फलन | How big was the mistake, in one number: loss function | `6-3-loss` | main | 8 |
+| **भाग 7** | **संख्या और स्मृति** | **Numbers and memory** | | | |
+| 7.1 | कंप्यूटर में संख्याएँ: बिट और चल बिंदु | Numbers in a computer: bits and floating point | `7-1-numbers-in-computer` | main ★ | 3 |
+| 7.2 | संख्या को पास के खाने में बिठाना: क्वांटीकरण | Fitting a number into a nearby slot: quantization | `7-2-quantization` | main ★ | 3 |
+| 7.3 | मॉडल कितनी स्मृति लेगा: स्मृति की गणना | How much memory a model needs: working out memory | `7-3-memory` | main ★ | 3 |
+| **भाग 8** | **संगम** | **Putting it together** | | | |
+| 8.1 | किस शब्द पर कितना ध्यान: अवधान | How much attention to each word: attention | `8-1-attention` | main | 8 |
+| 8.2 | 17 संख्याएँ जो सीखती हैं: छोटा नेटवर्क | 17 numbers that learn: a tiny network | `8-2-tiny-network` | main | 9 |
+| 8.3 | वही नेटवर्क, कम बिट में | The same network, in fewer bits | `8-3-shrink-the-network` | main | 9 |
 
-Other pages: home (`index.html`), «आरंभ से पहले» (`pages/start/`), «शब्दावली और प्रतीक» (`pages/glossary/`), «स्रोत» (`pages/sources/`), «अपनी जाँच» (`pages/check/`), «आगे क्या» (`pages/next/`), «नमूना पृष्ठ» (`pages/kit/`), `404.html`. After 8.3 the road goes on to Python on AI Marg, then to *Neural Networks: Zero to Hero* (which needs Python first).
+Other pages: home (`index.html`), «आरंभ से पहले» "Before you start" (`pages/start/`), «शब्दावली और प्रतीक» "Glossary and symbols" (`pages/glossary/`), «स्रोत» "Sources" (`pages/sources/`), «अपनी जाँच» "Test yourself" (`pages/check/`), «आगे क्या» "What next" (`pages/next/`), «नमूना पृष्ठ» "Sample page" (`pages/kit/`), `404.html`. After 8.3 the road goes on to Python on AI Marg, then to *Neural Networks: Zero to Hero* (which needs Python first).
 
 ## 4. Folders, files, shared pieces
 

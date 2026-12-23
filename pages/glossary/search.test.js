@@ -28,11 +28,20 @@ test('small differences in spelling do not hide a word', () => {
 });
 
 test('the words stand in dictionary order, in groups by their first letter', () => {
-  const groups = byLetter(TERMS);
+  const groups = byLetter(TERMS, 'hi');
   const letters = groups.map(([letter]) => letter);
   assert.equal(new Set(letters).size, letters.length, 'a letter stands twice');
   assert.deepEqual(letters, [...letters].sort(new Intl.Collator('hi').compare));
   assert.equal(groups.flatMap(([, terms]) => terms).length, TERMS.length);
   for (const [letter, terms] of groups) for (const t of terms) assert.ok(plain(t.hindi).startsWith(letter), t.hindi);
   assert.equal(letters[0], 'अ');
+});
+
+test('for a reader of English the words stand in the order of the English alphabet', () => {
+  const groups = byLetter(TERMS, 'en');
+  const letters = groups.map(([letter]) => letter);
+  assert.deepEqual(letters, [...new Set(letters)].sort());
+  assert.ok(letters.every((letter) => /^[A-Z]$/.test(letter)), String(letters));
+  assert.equal(groups.flatMap(([, terms]) => terms).length, TERMS.length);
+  for (const [letter, terms] of groups) for (const t of terms) assert.equal(t.english[0].toUpperCase(), letter, t.english);
 });

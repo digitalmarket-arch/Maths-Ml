@@ -1,4 +1,4 @@
-// A slider with its name and its live value above it: «दर: 0.1».
+// A slider with its name and its live value above it: «दर: 0.1», "rate: 0.1".
 import { make } from './html.js';
 
 // Fills `element` with a slider. `format` writes the value, `onInput` hears every change.
@@ -15,7 +15,7 @@ export function makeSlider(element, { label, min, max, step, value, format = Str
     onInput(Number(input.value));
   });
   element.classList.add('slider');
-  element.append(make('label', '', make('span', '', `${label}: `, shown), input));
+  element.append(make('label', '', make('span', '', label, ': ', shown), input));
   show();
   return {
     // Shows another value, without calling onInput.

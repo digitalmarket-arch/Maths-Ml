@@ -42,7 +42,7 @@ let state = START;
 let ghost = null; // the line before the last change
 
 const st = makeStage(document.querySelector('.stage svg'), {
-  x: [0, 8], y: [0, 12], grid: { x: 1, y: 2 }, names: { x: 'इनपुट x', y: 'आउटपुट y' },
+  x: [0, 8], y: [0, 12], grid: { x: 1, y: 2 }, names: { x: { hi: 'इनपुट x', en: 'input x' }, y: { hi: 'आउटपुट y', en: 'output y' } },
 });
 const layers = {
   line: st.layer('line', { clip: true }), slope: st.layer('slope'), error: st.layer('error'), marks: st.layer('marks'), notes: st.layer('notes'),
@@ -52,21 +52,21 @@ const show = initReadouts(document.querySelector('.readouts > div'));
 const remember = () => { ghost = state; };
 const handles = [
   makeHandle(st, {
-    role: 'input', label: 'बिंदु x', at: () => [state.x, 0], move: (x) => set({ x }),
+    role: 'input', label: { hi: 'बिंदु x', en: 'point x' }, at: () => [state.x, 0], move: (x) => set({ x }),
     limits: { x: [0, 8] }, snap: { x: 0.5 }, keys: { step: 0.5, big: 2 }, say: () => `x = ${formatShort(state.x)}`,
   }),
   makeHandle(st, {
-    role: 'param', label: 'संख्या b', at: () => [0, state.b], move: (x, b) => set({ b }), onStart: remember,
+    role: 'param', label: { hi: 'संख्या b', en: 'number b' }, at: () => [0, state.b], move: (x, b) => set({ b }), onStart: remember,
     limits: { y: [0, 10] }, snap: { y: 0.5 }, keys: { step: 0.5, big: 2 }, say: () => `b = ${formatShort(state.b)}`,
   }),
   makeHandle(st, {
-    role: 'data', label: 'काला बिंदु', at: () => state.dot, move: (x, y) => set({ dot: [x, y] }),
+    role: 'data', label: { hi: 'काला बिंदु', en: 'black dot' }, at: () => state.dot, move: (x, y) => set({ dot: [x, y] }),
     limits: { x: [0, 8], y: [0, 12] }, snap: { x: 1, y: 1 }, keys: { step: 1, big: 3 },
     say: () => `x = ${state.dot[0]}, y = ${state.dot[1]}`,
   }),
 ];
 const chips = makeChips(document.getElementById('weights'), {
-  label: 'ढाल w', value: START.w, onPick: (w) => { remember(); set({ w }); },
+  label: { hi: 'ढाल w', en: 'slope w' }, value: START.w, onPick: (w) => { remember(); set({ w }); },
   options: GIVEN.weights.map((w, i) => ({ value: w, text: i ? formatShort(w) : `w = ${formatShort(w)}` })),
 });
 const slider = makeSlider(document.getElementById('slider'), {
@@ -115,14 +115,16 @@ function draw(d) {
 
   // The fixed names come first. Each moving name then takes the first place where it covers no other word.
   const underStair = st.Y(d.y) - st.Y(d.f(x + 0.5)) + 20;
-  label(layers.marks, 'क', st.X(GIVEN.classA[0]) + 10, st.Y(GIVEN.classA[1]) + 6);
-  label(layers.marks, 'ख', st.X(GIVEN.classB[0]) + 10, st.Y(GIVEN.classB[1]) + 6);
+  label(layers.marks, { hi: 'क', en: 'a' }, st.X(GIVEN.classA[0]) + 10, st.Y(GIVEN.classA[1]) + 6);
+  label(layers.marks, { hi: 'ख', en: 'b' }, st.X(GIVEN.classB[0]) + 10, st.Y(GIVEN.classB[1]) + 6);
   freeLabel(layers.marks, 'b', [st.X(0), st.Y(state.b)], [[16, 5], [16, 22], [16, -14]], { role: 'param' });
   freeLabel(layers.marks, 'x', [st.X(x), st.Y(0)], [[12, -10], [-12, -10], [12, -32], [-12, -32]], { role: 'input' });
   freeLabel(layers.marks, 'y', [st.X(x), st.Y(d.y)], [[-12, -10], [14, 22], [-12, 22]], { role: 'output' });
-  freeLabel(layers.slope, 'ढाल', [st.X(x + 1), st.Y(d.f(x + 0.5))], [[8, 5], [-4, underStair], [st.X(x) - st.X(x + 1) - 12, underStair]], { role: 'slope' });
-  freeLabel(layers.error, 'त्रुटि', [st.X(dot[0]), st.Y((dot[1] + end) / 2)], [[-8, 5], [8, 5], [-8, 24], [8, 24]], { role: 'error' });
-  const note = label(layers.notes, 'हाथ से लिखी', st.X(5), st.Y(1.6), { hand: true });
+  const bySlope = [[8, 5], [-4, underStair], [st.X(x) - st.X(x + 1) - 12, underStair]];
+  freeLabel(layers.slope, { hi: 'ढाल', en: 'slope' }, [st.X(x + 1), st.Y(d.f(x + 0.5))], bySlope, { role: 'slope' });
+  const byError = [[-8, 5], [8, 5], [-8, 24], [8, 24]];
+  freeLabel(layers.error, { hi: 'त्रुटि', en: 'error' }, [st.X(dot[0]), st.Y((dot[1] + end) / 2)], byError, { role: 'error' });
+  const note = label(layers.notes, { hi: 'हाथ से लिखी', en: 'written by hand' }, st.X(5), st.Y(1.6), { hand: true });
   hideCovered([note]);
 }
 

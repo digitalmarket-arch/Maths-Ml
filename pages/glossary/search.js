@@ -1,7 +1,5 @@
 // Searching the glossary, and putting its words in dictionary order. Nothing here touches the page.
 
-const ORDER = new Intl.Collator('hi');
-
 // A text in its plainest spelling, so that a small difference does not hide a word:
 // ग्राफ़ = ग्राफ, जाँच = जांच, बिन्दु = बिंदु, Slope = slope.
 export function plain(text) {
@@ -18,10 +16,13 @@ export function fits(typed, texts) {
 }
 
 // The words in dictionary order, in groups by their first letter: [['अ', [term, …]], ['आ', [term, …]], …]
-export function byLetter(terms) {
+// language 'hi' uses the Hindi names, 'en' the English ones: [['A', [term, …]], …]
+export function byLetter(terms, language) {
+  const nameOf = (term) => (language === 'en' ? term.english : term.hindi);
+  const order = new Intl.Collator(language);
   const groups = new Map();
-  for (const term of [...terms].sort((a, b) => ORDER.compare(a.hindi, b.hindi))) {
-    const letter = plain(term.hindi)[0];
+  for (const term of [...terms].sort((a, b) => order.compare(nameOf(a), nameOf(b)))) {
+    const letter = plain(nameOf(term))[0].toUpperCase();
     if (!groups.has(letter)) groups.set(letter, []);
     groups.get(letter).push(term);
   }

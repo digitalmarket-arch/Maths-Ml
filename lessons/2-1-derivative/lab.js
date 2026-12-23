@@ -26,11 +26,13 @@ let stripWanted = false; // a step asks for the lower graph before task 1 has op
 /* ---------- two graphs with one time axis ---------- */
 
 const ride = makeStage(document.getElementById('trip'), {
-  x: [0, 8], y: [0, 25], grid: { x: 1, y: 5 }, names: { x: 'समय t (सेकंड)', y: 'दूरी s (मीटर)' },
+  x: [0, 8], y: [0, 25], grid: { x: 1, y: 5 },
+  names: { x: { hi: 'समय t (सेकंड)', en: 'time t (sec)' }, y: { hi: 'दूरी s (मीटर)', en: 'distance s (metres)' } },
   area: (width, height) => ({ left: 34, top: 26, right: width - 12, bottom: height - 26 }),
 });
 const speed = makeStage(document.getElementById('speed'), {
-  x: [0, 8], y: [0, 10], grid: { x: 1, y: 5 }, names: { y: 'ढाल = चाल (मीटर प्रति सेकंड)' }, format: { x: null },
+  x: [0, 8], y: [0, 10], grid: { x: 1, y: 5 }, format: { x: null },
+  names: { y: { hi: 'ढाल = चाल (मीटर प्रति सेकंड)', en: 'slope = speed (metres per second)' } },
   area: (width, height) => ({ left: 34, top: 24, right: width - 12, bottom: height - 8 }),
 });
 const layers = {
@@ -44,11 +46,12 @@ const layers = {
 const show = initReadouts(document.querySelector('.readouts > div'));
 
 const handle = makeHandle(ride, {
-  role: 'input', label: 'बिंदु P', at: () => [state.t, trip(state.t)], move: (t) => set({ t }), onStart: byHand,
-  limits: { x: [0, 7] }, snap: { x: 0.1 }, keys: { step: 0.1, big: 1 }, say: () => `t = ${formatShort(state.t, 1)} सेकंड`,
+  role: 'input', label: { hi: 'बिंदु P', en: 'point P' }, at: () => [state.t, trip(state.t)], move: (t) => set({ t }), onStart: byHand,
+  limits: { x: [0, 7] }, snap: { x: 0.1 }, keys: { step: 0.1, big: 1 },
+  say: () => ({ hi: `t = ${formatShort(state.t, 1)} सेकंड`, en: `t = ${formatShort(state.t, 1)} ${state.t === 1 ? 'second' : 'seconds'}` }),
 });
 const chips = makeChips(document.getElementById('gaps'), {
-  label: 'h, सेकंड में', value: START.h, onPick(h) { byHand(); set({ h }); },
+  label: { hi: 'h, सेकंड में', en: 'h, in seconds' }, value: START.h, onPick(h) { byHand(); set({ h }); },
   options: GIVEN.gaps.map((h, i) => ({ value: h, text: i ? formatShort(h, 3) : `h = ${formatShort(h)}` })),
 });
 document.querySelector('.readouts').append(makeButton('button', WORDS.reset, () => {
@@ -148,10 +151,10 @@ function drawRide({ p, q, run, rise, slope }) {
   if (named === 'tangent') {
     const touch = derivative(trip, p[0]);
     layers.tangent.append(across(p, touch, 'is-whole'));
-    label(layers.points, 'स्पर्श रेखा', X(p[0] + (12 - p[1]) / touch) + 12, Y(12) + 5, { role: 'slope' });
+    label(layers.points, { hi: 'स्पर्श रेखा', en: 'tangent line' }, X(p[0] + (12 - p[1]) / touch) + 12, Y(12) + 5, { role: 'slope' });
   } else layers.secant.append(across(p, slope));
   if (named === 'secant') {
-    label(layers.points, 'छेदक रेखा', X(p[0] + (24 - p[1]) / slope) - 12, Y(24) + 5, { role: 'slope', anchor: 'end' });
+    label(layers.points, { hi: 'छेदक रेखा', en: 'secant line' }, X(p[0] + (24 - p[1]) / slope) - 12, Y(24) + 5, { role: 'slope', anchor: 'end' });
   }
 
   // The staircase from P to Q: h along, then the difference in distance.
@@ -166,8 +169,9 @@ function drawRide({ p, q, run, rise, slope }) {
   freeLabel(layers.points, 'P', [px, py], [[-9, -11], [10, 24]], { role: 'input' });
   if (qx - px >= 14) freeLabel(layers.points, 'Q', [qx, qy], [[-8, -9], [8, -11]], { role: 'input' });
 
-  const notes = [['तेज़ होती है', 2.7, 3], ['ब्रेक', 4.7, 15], ['खड़ी है', 6.3, 20]]
-    .map(([text, t, s]) => label(layers.notes, text, X(t), Y(s), { hand: true }));
+  const notes = [
+    [{ hi: 'तेज़ होती है', en: 'speeding up' }, 2.7, 3], [{ hi: 'ब्रेक', en: 'braking' }, 4.7, 15], [{ hi: 'खड़ी है', en: 'stopped' }, 6.3, 20],
+  ].map(([text, t, s]) => label(layers.notes, text, X(t), Y(s), { hand: true }));
   for (const note of notes) stepAside(note, px);
   hideCovered(notes);
 }
@@ -179,15 +183,12 @@ function stepAside(note, px) {
   note.setAttribute('x', px + 8 + width < ride.box.right ? px + 8 : px - 8 - width);
 }
 
-// «दूरी का अंतर» stands beside the upright piece of the staircase, or under it when the edge is near.
+// «दूरी का अंतर» stands beside the upright piece of the staircase, a little higher when the name of the axis is
+// in the way, or under the staircase when the edge is near.
 function nameOfRise(x, middle, foot) {
-  const text = label(layers.stair, 'दूरी का अंतर', x + 8, middle + 5, { role: 'slope' });
-  if (text.getBBox().x + text.getBBox().width > ride.box.right) {
-    text.setAttribute('text-anchor', 'end');
-    text.setAttribute('x', ride.box.right);
-    text.setAttribute('y', foot + 38);
-  }
-  return text;
+  const words = { hi: 'दूरी का अंतर', en: 'change in distance' };
+  const beside = freeLabel(layers.stair, words, [x, middle], [[8, 5], [8, -3], [8, -11]], { role: 'slope' });
+  if (!beside) label(layers.stair, words, ride.box.right, foot + 38, { role: 'slope', anchor: 'end' });
 }
 
 // The round lens: the curve and the line around P, enlarged so that Q stays a quarter of the lens away.
@@ -221,8 +222,8 @@ function drawLens({ p, q, slope }) {
   label(layers.lens, 'P', cx - 10, cy - 8, { role: 'input', anchor: 'middle' });
   label(layers.lens, 'Q', qx - 7, qy - 8, { role: 'input', anchor: 'middle' });
   label(layers.lens, 'h', cx + (qx - cx) / 2 + 3, cy + 17, { role: 'slope', anchor: 'middle' });
-  label(layers.lens, 'P के पास का', cx + r + 6, top + 18).classList.add('axis-name');
-  label(layers.lens, 'बड़ा चित्र', cx + r + 6, top + 38).classList.add('axis-name');
+  label(layers.lens, { hi: 'P के पास का', en: 'close-up' }, cx + r + 6, top + 18).classList.add('axis-name');
+  label(layers.lens, { hi: 'बड़ा चित्र', en: 'around P' }, cx + r + 6, top + 38).classList.add('axis-name');
 }
 
 // The lower graph: one dot for every second that P has visited, and later the whole line.
@@ -231,7 +232,8 @@ function drawStrip({ p, slope, dots }) {
   layers.strip.append(el('path', { d: `M${X(p[0])} ${speed.box.top}V${Y(slope)}`, class: 'line is-input' }));
   if (tasks.isDone(2)) {
     layers.strip.append(el('path', { d: speed.curve((t) => derivative(trip, t)), class: 'line is-slope is-whole' }));
-    label(layers.strip, 'चाल का ग्राफ़', X(p[0] > 5 ? 0.3 : 5.3), Y(7.2), { hand: true }); // never under the thin line
+    const left = p[0] > 5; // never under the thin line
+    label(layers.strip, { hi: 'चाल का ग्राफ़', en: 'speed graph' }, X(left ? 0.3 : 5.3), Y(7.2), { hand: true });
   }
   for (const [t, value] of dots) layers.strip.append(el('circle', { cx: X(t), cy: Y(value), r: 3.5, class: 'mark mark-slope' }));
   layers.strip.append(el('circle', { cx: X(p[0]), cy: Y(slope), r: 6, class: 'mark mark-now' }));

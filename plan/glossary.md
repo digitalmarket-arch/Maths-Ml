@@ -52,34 +52,34 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 - **conf**: H, M, L. Every L row is unverified as an official term.
 - **first lesson**: the lesson that introduces the word (set by code from the lesson files). `-` = no lesson uses it yet: keep the row for its ruling, leave it out of the glossary page.
 
-|key|English|Hindi|plain gloss for first use|avoid|Sanskrit note|source|conf|first lesson|
-|---|---|---|---|---|---|---|---|---|
-|function|function|फलन|हर इनपुट पर एक उत्तर देने वाला नियम|फंक्शन, प्रकार्य|फलन = फल् (फल देना) + अन - "जो नियम से एक फल (परिणाम) दे" (शब्द पुराना, यह अर्थ नया)|N11|H|1.1|
-|input|input|इनपुट|जो संख्या भीतर डालते हैं|निवेश, निविष्ट||Eng-Dev|H|1.1|
-|output|output|आउटपुट|जो संख्या बाहर निकलती है|निर्गत, निर्गम||Eng-Dev|H|1.1|
+|key|English|Hindi|plain gloss for first use|avoid|Sanskrit note|source|conf|first lesson|plain gloss in English|word origin in English|
+|---|---|---|---|---|---|---|---|---|---|---|
+|function|function|फलन|हर इनपुट पर एक उत्तर देने वाला नियम|फंक्शन, प्रकार्य|फलन = फल् (फल देना) + अन - "जो नियम से एक फल (परिणाम) दे" (शब्द पुराना, यह अर्थ नया)|N11|H|1.1|a rule that gives one answer for every input|फलन (phalan) = फल् (to bear fruit) + अन - "that which gives one fruit, a result, by rule" (an old word with a new meaning)|
+|input|input|इनपुट|जो संख्या भीतर डालते हैं|निवेश, निविष्ट||Eng-Dev|H|1.1|the number you put in||
+|output|output|आउटपुट|जो संख्या बाहर निकलती है|निर्गत, निर्गम||Eng-Dev|H|1.1|the number that comes out||
 |rule|rule|नियम|तय ढंग जो हर बार चलता है|कायदा|नियम = नि (नीचे, भीतर) + यम् (थामना, रोकना) - "जो बाँधकर रखे"|N11|H|1.1|
 |number|number|संख्या|गिनती या माप बताने वाला मान|अंक (= digit), तादाद|संख्या = सम् (साथ, पूरा) + ख्या (बताना) - "गिनकर बताई गई मात्रा"|N11|H|1.1|
-|value|value|मान|किसी चर या फलन की संख्या|मूल्य (= दाम), वैल्यू|मान = मा (नापना) + अन - "नाप; नापी गई मात्रा"|N11|H|5.1|
-|variable|variable|चर|बदल सकने वाली संख्या का नाम|परिवर्ती, वेरिएबल|चर = चर् (चलना) + अ - "चलने वाला; जो स्थिर न रहे" (शब्द पुराना, यह अर्थ नया)|N10|H|1.3|
-|model|model|मॉडल|संख्याओं से बना नियम जो उत्तर देता है|निदर्श, प्रतिरूप||Eng-Dev|H|1.1|
-|experiment|experiment|प्रयोग|स्वयं बदलकर देखने की क्रिया|परीक्षण; प्रयोग for “use” (say उपयोग)|प्रयोग = प्र + युज् (जोड़ना, काम में लगाना) - "काम में लाकर देखना"|N10|H|2.1|
-|graph|graph|ग्राफ़|फलन का चित्र: रेखा या वक्र|आलेख (except in दंड आलेख), लेखाचित्र, ग्राफ||N10|H|1.1|
+|value|value|मान|किसी चर या फलन की संख्या|मूल्य (= दाम), वैल्यू|मान = मा (नापना) + अन - "नाप; नापी गई मात्रा"|N11|H|5.1|the number that a variable or a function has|मान (maan) = मा (to measure) + अन - "a measure, a measured amount"|
+|variable|variable|चर|बदल सकने वाली संख्या का नाम|परिवर्ती, वेरिएबल|चर = चर् (चलना) + अ - "चलने वाला; जो स्थिर न रहे" (शब्द पुराना, यह अर्थ नया)|N10|H|1.3|the name of a number that can change|चर (char) = चर् (to move) + अ - "that which moves and does not stay fixed" (an old word with a new meaning)|
+|model|model|मॉडल|संख्याओं से बना नियम जो उत्तर देता है|निदर्श, प्रतिरूप||Eng-Dev|H|1.1|a rule made of numbers that gives answers||
+|experiment|experiment|प्रयोग|स्वयं बदलकर देखने की क्रिया|परीक्षण; प्रयोग for “use” (say उपयोग)|प्रयोग = प्र + युज् (जोड़ना, काम में लगाना) - "काम में लाकर देखना"|N10|H|2.1|changing something yourself and watching|प्रयोग (prayog) = प्र + युज् (to join, to put to use) - "seeing by putting to use"|
+|graph|graph|ग्राफ़|फलन का चित्र: रेखा या वक्र|आलेख (except in दंड आलेख), लेखाचित्र, ग्राफ||N10|H|1.1|the picture of a function: a line or a curve||
 |axis|axis|अक्ष (x-अक्ष, y-अक्ष)|ग्राफ़ की नाप वाली सीधी रेखा|धुरी, एक्सिस|अक्ष = संस्कृत में "धुरी" - "जिस रेखा के सहारे नापते हैं"|N11|H|1.2|
-|point|point|बिंदु|ग्राफ़ पर एक तय जगह|बिन्दु, पॉइंट|बिंदु = संस्कृत में "बूँद, छोटा चिह्न" - "बूँद जितना छोटा स्थान"|N11|H|1.1|
+|point|point|बिंदु|ग्राफ़ पर एक तय जगह|बिन्दु, पॉइंट|बिंदु = संस्कृत में "बूँद, छोटा चिह्न" - "बूँद जितना छोटा स्थान"|N11|H|1.1|one fixed place on a graph|बिंदु (bindu) = in Sanskrit "a drop, a small mark" - "a place as small as a drop"|
 |coordinates|coordinates|निर्देशांक|बिंदु का पता बताने वाली दो संख्याएँ|भुज, कोटि|निर्देशांक = निर्देश (निर् + दिश्, बताना) + अंक (संख्या) - "स्थान बताने वाली संख्या" (आधुनिक शब्द)|N11|H|-|
 |step|step (of a method, of the player, of training)|चरण|पूरी विधि का एक छोटा भाग|पद (= term), सोपान, कदम (= walk-step), स्टेप||N10|H|3.4|
 |straight-line|straight line|सरल रेखा|बिना मुड़े चलने वाली सीधी रेखा|ऋजु रेखा|सरल = सृ (चलना) + अल; रेखा = लिख् (लकीर खींचना) से|N11|H|1.2|
-|slope|slope|ढाल (स्त्री.)|1 आगे बढ़ने पर कितना ऊपर|प्रवणता (= gradient), ढलान, झुकाव, स्लोप||N11|H|1.2|
-|rise|rise|ऊपर की दूरी|दो बिंदुओं के बीच y का परिवर्तन|उठान, राइज़||coined|L|1.2|
-|run|run|आगे की दूरी|दो बिंदुओं के बीच x का परिवर्तन|रन||coined|L|1.2|
+|slope|slope|ढाल (स्त्री.)|1 आगे बढ़ने पर कितना ऊपर|प्रवणता (= gradient), ढलान, झुकाव, स्लोप||N11|H|1.2|how far up for 1 step along||
+|rise|rise|ऊपर की दूरी|दो बिंदुओं के बीच y का परिवर्तन|उठान, राइज़||coined|L|1.2|the change in y between two points||
+|run|run|आगे की दूरी|दो बिंदुओं के बीच x का परिवर्तन|रन||coined|L|1.2|the change in x between two points||
 |intercept|y-intercept|y-अंतःखंड|जहाँ रेखा y-अक्ष को काटती है|इंटरसेप्ट||N11|M|-|
 |linear|linear|रैखिक|जिसका ग्राफ़ सीधी रेखा हो|रेखीय, एकघात, लीनियर|रैखिक = रेखा (लकीर) + इक (से जुड़ा) - "सीधी रेखा जैसा" (आधुनिक शब्द)|N12|H|2.7|
 |positive-negative|positive, negative (number)|धनात्मक, ऋणात्मक|शून्य से बड़ा, शून्य से छोटा|सकारात्मक, नकारात्मक, पॉज़िटिव (= test result)||N11|H|4.2|
-|difference|difference, gap|अंतर|एक मान में से दूसरा घटाने पर बचा|फ़र्क, अन्तर||N10|H|1.2|
-|parameter|parameter|प्राचल|मॉडल की सीखी जाने वाली संख्या|मापदंड; पैरामीटर (brackets at first use only)||N11|H|1.2|
+|difference|difference, gap|अंतर|एक मान में से दूसरा घटाने पर बचा|फ़र्क, अन्तर||N10|H|1.2|what is left when one value is taken from another||
+|parameter|parameter|प्राचल|मॉडल की सीखी जाने वाली संख्या|मापदंड; पैरामीटर (brackets at first use only)||N11|H|1.2|a number that the model learns||
 |data|data|डेटा (पुं.)|इकट्ठी की गई संख्याएँ, अर्थात् आँकड़े|डाटा, दत्त; आँकड़े (only as this gloss)||Eng-Dev|M|3.6|
 |prediction|prediction|पूर्वानुमान|मॉडल का बताया हुआ उत्तर|अनुमान (= the learner’s guess), प्रागुक्ति, भविष्यवाणी||N10|M|-|
-|error|error; residual|त्रुटि (स्त्री.)|पूर्वानुमान और सही मान का अंतर|गलती, भूल (= a person’s mistake), एरर; अवशिष्ट (residual: once in brackets, 5.3)|त्रुटि = त्रुट् (टूटना) + इ - "टूट; छोटी-सी चूक" (शब्द पुराना, यह अर्थ नया)|N-phys|H|1.2|
+|error|error; residual|त्रुटि (स्त्री.)|पूर्वानुमान और सही मान का अंतर|गलती, भूल (= a person’s mistake), एरर; अवशिष्ट (residual: once in brackets, 5.3)|त्रुटि = त्रुट् (टूटना) + इ - "टूट; छोटी-सी चूक" (शब्द पुराना, यह अर्थ नया)|N-phys|H|1.2|the difference between the prediction and the true value|त्रुटि (truti) = त्रुट् (to break) + इ - "a break, a small slip" (an old word with a new meaning)|
 |power|power|घात (स्त्री.)|एक ही संख्या का बार-बार गुणा|पावर|घात = हन् (चोट करना) से - गणित में "गुणा का फल; बार-बार गुणा"|N10|H|1.3|
 |base|base|आधार|वह संख्या जिसका बार-बार गुणा होता है|बेस||N10|H|1.3|
 |exponent|exponent|घातांक|ऊपर लिखी छोटी संख्या: कितनी बार गुणा|सूचकांक (= index)|घातांक = घात (बार-बार गुणा) + अंक (संख्या) - "घात बताने वाली संख्या" (आधुनिक शब्द)|N10|H|1.3|
@@ -101,27 +101,27 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 |term|term|पद|जोड़ में आने वाला एक-एक टुकड़ा|चरण (= step), टर्म||N11|H|1.5|
 |product|product|गुणनफल|गुणा करने पर मिला उत्तर|उत्पाद, प्रोडक्ट|गुणनफल = गुणन (गुणा) + फल (परिणाम) - "गुणा करने का परिणाम"|N11|H|1.3|
 |mean|mean, average|माध्य (बोलचाल: औसत)|सबको जोड़कर गिनती से भाग देना|मध्यमान, एवरेज, समांतर माध्य|माध्य = मध्य (बीच) से - "बीच का"|N11|H|5.1|
-|weight|weight|भार|इनपुट को कितना महत्व, यह संख्या|वज़न, वेट, तौल|भार = भृ (उठाना, ढोना) + अ - "बोझ"|N-stat, CSTT|H|1.2|
+|weight|weight|भार|इनपुट को कितना महत्व, यह संख्या|वज़न, वेट, तौल|भार = भृ (उठाना, ढोना) + अ - "बोझ"|N-stat, CSTT|H|1.2|a number that says how much an input counts|भार (bhaar) = भृ (to lift, to carry) + अ - "a load"|
 |weighted-sum|weighted sum|भारित योग|हर संख्या को भार से गुणा करके जोड़ना|||N-stat|M|-|
-|neuron|neuron|न्यूरॉन|गुणा-जोड़ करने वाली छोटी इकाई|तंत्रिका कोशिका, न्यूरान||Eng-Dev|M|1.5|
+|neuron|neuron|न्यूरॉन|गुणा-जोड़ करने वाली छोटी इकाई|तंत्रिका कोशिका, न्यूरान||Eng-Dev|M|1.5|a small unit that multiplies and adds||
 |e|the number e|संख्या e|लगभग 2.718 की एक स्थिर संख्या|ई (in running text)||Latin|H|1.6|
 |natural-log|natural logarithm|प्राकृतिक लघुगणक (ln)|e की कौन-सी घात, यह बताता है|नेपिरीय लघुगणक, नैचुरल लॉग||N12|H|1.6|
 |compound-interest|compound interest|चक्रवृद्धि ब्याज|ब्याज पर भी ब्याज लगना|सूद-दर-सूद||N10|H|1.6|
-|rate|rate|दर (स्त्री.)|हर इकाई पर कितना|रेट||N10|H|3.3|
-|calculus|calculus|कलन|परिवर्तन को नापने का गणित|कैलकुलस|कलन = कल् (गिनना) + अन - "गिनने की क्रिया" (शब्द पुराना, यह अर्थ नया)|N11|H|2.1|
-|derivative|derivative|अवकलज|उस बिंदु पर वक्र की ढाल|व्युत्पन्न, अवकलन (= the act), डेरिवेटिव|अवकलज = अवकल (अव + कल्, गिनना) + ज (से जन्मा) - "अवकलन से मिला फलन" (आधुनिक शब्द)|N11|H|2.1|
-|curve|curve|वक्र|मुड़ी हुई रेखा|कर्व||N11|H|2.1|
-|tangent|tangent|स्पर्श रेखा|वक्र को एक बिंदु पर छूती रेखा|स्पर्शी, टैन्जेंट|स्पर्श रेखा = स्पर्श (स्पृश्, छूना) + रेखा (लकीर) - "छूकर निकलती रेखा"|N11|H|2.1|
-|secant|secant|छेदक रेखा|वक्र को दो बिंदुओं पर काटती रेखा|जीवा, सीकेंट||N10|H|2.1|
-|limit|limit|सीमा (स्त्री.)|वह मान जिसके पास उत्तर पहुँचता जाए|लिमिट; सीमा for “threshold”|सीमा = संस्कृत में "मेड़, छोर" - "जहाँ तक जाया जा सके"|N11|H|2.1|
+|rate|rate|दर (स्त्री.)|हर इकाई पर कितना|रेट||N10|H|3.3|how much for each unit||
+|calculus|calculus|कलन|परिवर्तन को नापने का गणित|कैलकुलस|कलन = कल् (गिनना) + अन - "गिनने की क्रिया" (शब्द पुराना, यह अर्थ नया)|N11|H|2.1|the maths of measuring change|कलन (kalan) = कल् (to count) + अन - "the act of counting" (an old word with a new meaning)|
+|derivative|derivative|अवकलज|उस बिंदु पर वक्र की ढाल|व्युत्पन्न, अवकलन (= the act), डेरिवेटिव|अवकलज = अवकल (अव + कल्, गिनना) + ज (से जन्मा) - "अवकलन से मिला फलन" (आधुनिक शब्द)|N11|H|2.1|the slope of the curve at that point|अवकलज (avakalaj) = अवकल (अव + कल्, to count) + ज (born from) - "the function that comes from differentiation" (a modern word)|
+|curve|curve|वक्र|मुड़ी हुई रेखा|कर्व||N11|H|2.1|a line that bends||
+|tangent|tangent|स्पर्श रेखा|वक्र को एक बिंदु पर छूती रेखा|स्पर्शी, टैन्जेंट|स्पर्श रेखा = स्पर्श (स्पृश्, छूना) + रेखा (लकीर) - "छूकर निकलती रेखा"|N11|H|2.1|the line that touches the curve at one point|स्पर्श रेखा (sparsh rekha) = स्पर्श (स्पृश्, to touch) + रेखा (line) - "the line that passes by touching"|
+|secant|secant|छेदक रेखा|वक्र को दो बिंदुओं पर काटती रेखा|जीवा, सीकेंट||N10|H|2.1|the line that cuts the curve at two points||
+|limit|limit|सीमा (स्त्री.)|वह मान जिसके पास उत्तर पहुँचता जाए|लिमिट; सीमा for “threshold”|सीमा = संस्कृत में "मेड़, छोर" - "जहाँ तक जाया जा सके"|N11|H|2.1|the value that the answer comes closer and closer to|सीमा (seema) = in Sanskrit "a boundary, an edge" - "as far as one can go"|
 |approaches|tends to, approaches|की ओर जाता है|पास और पास पहुँचता जाता है|की ओर अग्रसर होता है, टेंड्स टू||everyday|M|2.1|
-|instant|instant|क्षण|समय का एक अकेला बिंदु|पल, लम्हा, तात्कालिक||N-phys|H|2.1|
-|speed|speed|चाल (स्त्री.)|कितनी तेज़, दिशा देखे बिना|गति (= motion), रफ़्तार, वेग, स्पीड||N-phys|H|2.1|
-|distance|distance|दूरी|दो जगहों के बीच की नाप|फ़ासला||N10|H|2.1|
-|change|change Δ|परिवर्तन|कोई मान कितना बदला|बदलाव (as a term), तब्दीली, अल्प वृद्धि||N-phys|H|2.1|
+|instant|instant|क्षण|समय का एक अकेला बिंदु|पल, लम्हा, तात्कालिक||N-phys|H|2.1|one single point of time||
+|speed|speed|चाल (स्त्री.)|कितनी तेज़, दिशा देखे बिना|गति (= motion), रफ़्तार, वेग, स्पीड||N-phys|H|2.1|how fast, without looking at the direction||
+|distance|distance|दूरी|दो जगहों के बीच की नाप|फ़ासला||N10|H|2.1|the measure between two places||
+|change|change Δ|परिवर्तन|कोई मान कितना बदला|बदलाव (as a term), तब्दीली, अल्प वृद्धि||N-phys|H|2.1|how much a value has changed||
 |rate-of-change|rate of change|परिवर्तन की दर|x के 1 बढ़ने पर y कितना बदले|बदलाव की दर||N12|H|-|
 |wrt|with respect to|के सापेक्ष|x के सापेक्ष: x के बदलने पर|||N12|H|-|
-|differentiation|differentiation|अवकलन|अवकलज निकालने की क्रिया|अवकलज (= the result)|अवकलन = अव (नीचे, अलग) + कलन (कल्, गिनना) - "अवकलज निकालने की क्रिया" (आधुनिक शब्द)|N12|H|2.1|
+|differentiation|differentiation|अवकलन|अवकलज निकालने की क्रिया|अवकलज (= the result)|अवकलन = अव (नीचे, अलग) + कलन (कल्, गिनना) - "अवकलज निकालने की क्रिया" (आधुनिक शब्द)|N12|H|2.1|the act of finding the derivative|अवकलन (avakalan) = अव (down, apart) + कलन (कल्, to count) - "the act of finding the derivative" (a modern word)|
 |strip|strip|पट्टी|लंबा और बहुत पतला आयत|||everyday|M|2.2|
 |exp-function|exponential function|चरघातांकी फलन|फलन जिसमें चर घात में बैठा हो|एक्सपोनेंशियल फलन||N12|H|-|
 |sigmoid|sigmoid|सिग्मॉइड|हर संख्या को 0 से 1 में लाए|||Eng-Dev|L|6.1|
@@ -133,7 +133,7 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 |gradient|gradient|प्रवणता (स्त्री.)|ढालों की सूची: हर इनपुट की एक|ढाल (= one slope), ग्रेडिएंट; प्रवणता for the slope of a tangent (N12)|प्रवणता = प्रवण (ढलवाँ, झुका हुआ) + ता - "ढलान, झुकाव"|CSTT|H|2.4|
 |contour|contour line; contour map|समोच्च रेखा; समोच्च मानचित्र|बराबर ऊँचाई की जगहों को जोड़ती रेखा|कंटूर, नक्शा||CSTT|M|2.4|
 |gradient-descent|gradient descent|प्रवणता अवरोहण|ढाल की उलटी दिशा में छोटे कदम|ग्रेडिएंट डिसेंट (brackets only)|अवरोहण = अव (नीचे) + रुह् (चढ़ना) + अन|coined (brief)|M|2.5|
-|walk-step|step (one move downhill)|कदम|प्राचल का एक बार थोड़ा खिसकना|चरण (= step of a method), स्टेप; पग (kept as the owner's alternative)||everyday|M|2.5|
+|walk-step|step (one move downhill)|कदम|प्राचल का एक बार थोड़ा खिसकना|चरण (= step of a method), स्टेप; पग (kept as the owner's alternative)||everyday|M|2.5|moving a parameter a little, once||
 |learning-rate|learning rate, step size η|सीखने की दर|कदम की लंबाई तय करने वाली संख्या|अधिगम दर; लर्निंग रेट (brackets only)||coined|L|2.5|
 |minimum|minimum|न्यूनतम|सबसे छोटा मान|निम्नतम, निम्निष्ठ, मिनिमम||N11|H|-|
 |valley|valley|घाटी|सबसे नीची जगह के आसपास का भाग|||everyday|H|2.4|
@@ -141,19 +141,19 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 |backprop|backpropagation|पश्चप्रसार|हर प्राचल की ढाल पीछे की ओर निकालना|पश्च-संचरण; बैकप्रोपेगेशन (brackets only)|पश्चप्रसार = पश्च (पीछे) + प्रसार (प्र + सृ, फैलना) - "पीछे की ओर फैलाना" (आधुनिक शब्द)|coined (brief)|L|2.6|
 |forward-pass|forward pass|आगे की गणना|इनपुट से आउटपुट तक की गणना|फ़ॉरवर्ड पास (brackets only)|गणना = गण् (गिनना) + अना|coined|L|2.6|
 |backward-pass|backward pass|पीछे की गणना|आउटपुट से पीछे की ओर ढालें निकालना|बैकवर्ड पास (brackets only)||coined|L|2.6|
-|network|network; neural network|नेटवर्क; न्यूरल नेटवर्क|परतों में जुड़े न्यूरॉनों का जाल|जाल (as a term), तंत्रिका जाल||Eng-Dev|H|2.6|
-|layer|layer|परत (स्त्री.)|एक साथ गणना करते न्यूरॉनों का समूह|स्तर (= level), लेयर||CSTT|M|2.3|
-|bias|bias (the b in wx + b)|बायस|अंत में जोड़ी जाने वाली संख्या b|अभिनति (= statistical bias), पक्षपात (= unfairness)||CSTT|M|1.2|
+|network|network; neural network|नेटवर्क; न्यूरल नेटवर्क|परतों में जुड़े न्यूरॉनों का जाल|जाल (as a term), तंत्रिका जाल||Eng-Dev|H|2.6|a web of neurons joined in layers||
+|layer|layer|परत (स्त्री.)|एक साथ गणना करते न्यूरॉनों का समूह|स्तर (= level), लेयर||CSTT|M|2.3|a group of neurons that calculate together||
+|bias|bias (the b in wx + b)|बायस|अंत में जोड़ी जाने वाली संख्या b|अभिनति (= statistical bias), पक्षपात (= unfairness)||CSTT|M|1.2|the number b that is added at the end||
 |wire|wire, connection|तार|दो न्यूरॉनों को जोड़ने वाली रेखा|कनेक्शन||everyday|H|2.6|
 |target|target|लक्ष्य मान|वह उत्तर जो आना चाहिए था|वास्तविक मान, टारगेट||coined|L|2.6|
-|loss|loss|हानि (स्त्री.)|उत्तर कितना बुरा, इसकी एक संख्या|नुकसान, घाटा, लॉस; लागत (cost: say once)|हानि = हा (छोड़ना) + नि - "जो छूट गया; घाटा"|CSTT|H|1.4|
+|loss|loss|हानि (स्त्री.)|उत्तर कितना बुरा, इसकी एक संख्या|नुकसान, घाटा, लॉस; लागत (cost: say once)|हानि = हा (छोड़ना) + नि - "जो छूट गया; घाटा"|CSTT|H|1.4|one number that says how bad the answer is|हानि (haani) = हा (to leave) + नि - "what was left out, a loss"|
 |squared-error|squared error|वर्ग त्रुटि|त्रुटि का वर्ग|||coined|M|1.5|
 |integral|integral|समाकल|बहुत पतले टुकड़ों का कुल योग|समाकलन (= the act), इंटीग्रल|समाकल = सम् (साथ, पूरा) + आ + कल् (गिनना) - "सब टुकड़ों को साथ गिनना" (आधुनिक शब्द)|CSTT, N-phys|M|2.7|
 |area|area|क्षेत्रफल|कोई आकृति कितनी जगह घेरती है|क्षेत्र (= region), रकबा, एरिया|क्षेत्रफल = क्षेत्र (खेत, घिरी आकृति) + फल (परिणाम) - "आकृति के भीतर का नाप"|N10|H|2.7|
 |area-under-curve|area under a curve|वक्र के नीचे का क्षेत्रफल|वक्र और x-अक्ष के बीच की जगह|वक्र के अंतर्गत क्षेत्रफल||N-phys|H|2.7|
 |rectangle|rectangle|आयत|चार समकोण वाली चौकोर आकृति|रेक्टैंगल||N10|H|2.7|
 |linear-algebra|linear algebra|रैखिक बीजगणित|सदिशों और आव्यूहों का गणित|लीनियर अलजेब्रा|बीजगणित = बीज (मूल कारण) + गणित (गणना की विद्या)|coined (brief)|M|2.7|
-|vector|vector|सदिश|संख्याओं की क्रम वाली सूची; चित्र में तीर|वेक्टर (brackets at first use only)|सदिश = स (साथ) + दिश् (दिशा) - "जिसकी दिशा हो" (आधुनिक शब्द)|N12|H|3.1|
+|vector|vector|सदिश|संख्याओं की क्रम वाली सूची; चित्र में तीर|वेक्टर (brackets at first use only)|सदिश = स (साथ) + दिश् (दिशा) - "जिसकी दिशा हो" (आधुनिक शब्द)|N12|H|3.1|an ordered list of numbers, an arrow in a picture|सदिश (sadish) = स (with) + दिश् (direction) - "that which has a direction" (a modern word)|
 |scalar|scalar|अदिश|अकेली संख्या, बिना दिशा की|स्केलर|अदिश = अ (नहीं) + दिश् (दिशा) - "जिसकी दिशा न हो" (आधुनिक शब्द)|N12|H|3.2|
 |component|component|घटक|सदिश की एक-एक संख्या|अवयव (= matrix entry), कंपोनेंट||N12|H|3.1|
 |arrow|arrow|तीर|सदिश का चित्र|बाण, ऐरो||N12|H|3.1|
@@ -194,7 +194,7 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 |low-rank|low rank|निम्न-कोटि|थोड़े-से सरल टुकड़ों से बना|निम्न-जाति, कम-रैंक, निम्न कोटि का (= poor quality)|निम्न = संस्कृत में “नीचा, गहरा”|coined (brief)|L|3.7|
 |approximation|approximation|सन्निकटन|पूरा ठीक नहीं, पर बहुत पास|पूर्णांकन (= rounding), एप्रॉक्सिमेशन|सन्निकटन = सम् (भली-भाँति) + निकट (पास) + अन - "ठीक मान के पास पहुँचना" (आधुनिक शब्द)|N12|H|3.7|
 |compression|compression|संपीडन|वही बात कम संख्याओं में रखना|संपीड़न, कम्प्रेशन||CSTT|M|-|
-|probability|probability|प्रायिकता (स्त्री.)|कोई बात होने की संभावना, 0 से 1|संभावना (as a term), संभाव्यता, प्रोबेबिलिटी|प्रायिकता = प्रायः (अधिकतर, संभवतः) से प्रायिक + ता - "किसी बात के होने की संभावना" (आधुनिक शब्द)|N11|H|2.7|
+|probability|probability|प्रायिकता (स्त्री.)|कोई बात होने की संभावना, 0 से 1|संभावना (as a term), संभाव्यता, प्रोबेबिलिटी|प्रायिकता = प्रायः (अधिकतर, संभवतः) से प्रायिक + ता - "किसी बात के होने की संभावना" (आधुनिक शब्द)|N11|H|2.7|how likely something is, from 0 to 1|प्रायिकता (prayikata) = from प्रायः (mostly, probably) through प्रायिक + ता - "the chance of something happening" (a modern word)|
 |coin|coin; toss; heads, tails|सिक्का; उछाल; चित, पट|एक उछाल के दो परिणाम|टॉस, हेड, टेल||N10|H|4.1|
 |die|die|पासा|1 से 6 अंकों वाला घन|डाइस||N10|H|4.1|
 |outcome|outcome, result|परिणाम|प्रयोग करने पर जो निकले|नतीजा, आउटकम; परिमाण (look-alike)|परिणाम = परि + नम् (झुकना, मुड़ना) - "नया रूप लेकर अंत में जो बने"|N11|H|4.1|
@@ -240,10 +240,10 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 |simulation|simulation|सिमुलेशन|कंप्यूटर पर काल्पनिक प्रयोग बार-बार करना|अनुकरण, अनुकार||Eng-Dev|M|-|
 |null-hypothesis|null hypothesis|शून्य परिकल्पना|यह मानना कि कोई अंतर नहीं है|||N-oth|M|-|
 |p-value|p-value|p-मान|केवल संयोग से इतना अंतर आने की प्रायिकता|||coined|L|5.4|
-|softmax|softmax|सॉफ़्टमैक्स|स्कोरों को प्रायिकताओं में बदलने का नियम|सॉफ्टमैक्स||Eng-Dev|L|6.1|
-|score|score|स्कोर|सॉफ़्टमैक्स से पहले की कच्ची संख्या|अंक, समंक, प्राप्तांक||Eng-Dev|M|1.1|
+|softmax|softmax|सॉफ़्टमैक्स|स्कोरों को प्रायिकताओं में बदलने का नियम|सॉफ्टमैक्स||Eng-Dev|L|6.1|the rule that turns scores into probabilities||
+|score|score|स्कोर|सॉफ़्टमैक्स से पहले की कच्ची संख्या|अंक, समंक, प्राप्तांक||Eng-Dev|M|1.1|the raw number before softmax||
 |temperature|temperature|तापमान|बंटन को नुकीला या सपाट करने वाली संख्या|ताप, टेम्परेचर|तापमान = ताप (तप्, तपना) + मान (नाप) - "कोई वस्तु कितनी तपी है, इसकी नाप" (आधुनिक शब्द)|N11|M|6.1|
-|token|token|टोकन|शब्द या शब्द का टुकड़ा|टुकड़ा (as a term)||Eng-Dev|L|3.1|
+|token|token|टोकन|शब्द या शब्द का टुकड़ा|टुकड़ा (as a term)||Eng-Dev|L|3.1|a word or a piece of a word||
 |information|information|सूचना|जो नई बात पता चले|जानकारी (as a term), इन्फ़ॉर्मेशन|सूचना = सूच् (संकेत करना, बताना) + अना - "बताई गई बात"|CSTT|H|6.2|
 |entropy|entropy|एन्ट्रॉपी|औसत आश्चर्य: कितनी अनिश्चितता|एंट्रॉपी; अनिश्चितता (as its name)||Eng-Dev|H|6.2|
 |surprise|surprise|आश्चर्य|घटना की आशा कितनी कम थी|हैरानी, अचरज, सरप्राइज़||coined|L|6.2|
@@ -266,13 +266,13 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 |rounding-error|rounding error|पूर्णांकन त्रुटि|पूर्णांकन से आया छोटा अंतर|||CSTT|M|-|
 |range|range|परास|सबसे छोटे से सबसे बड़े मान तक|परिसर, दायरा, रेंज||N-stat|M|-|
 |group|group (of weights)|समूह|साथ रखे गए भार, अपने पैमाने के साथ|ब्लॉक, ग्रुप||everyday|M|7.2|
-|memory|memory|स्मृति (स्त्री.)|जहाँ कंप्यूटर चलते समय संख्याएँ रखता है|याद; मेमोरी (brackets at first use in each lesson)|स्मृति = स्मृ (स्मरण करना, मन में रखना) + ति - "जो मन में रखा गया"|CSTT|M|7.3|
+|memory|memory|स्मृति (स्त्री.)|जहाँ कंप्यूटर चलते समय संख्याएँ रखता है|याद; मेमोरी (brackets at first use in each lesson)|स्मृति = स्मृ (स्मरण करना, मन में रखना) + ति - "जो मन में रखा गया"|CSTT|M|7.3|where a computer keeps numbers while it runs|स्मृति (smriti) = स्मृ (to remember, to keep in mind) + ति - "what is kept in the mind"|
 |gigabyte|gigabyte|GB (गीगाबाइट)|1 अरब बाइट|जीबी||Latin|H|7.3|
 |weight-file|weight file|भार फ़ाइल|मॉडल के सब प्राचलों वाली फ़ाइल|वेट्स फ़ाइल||coined|L|-|
 |context|context|संदर्भ|वे टोकन जो मॉडल एक साथ देखता है|कॉन्टेक्स्ट||everyday|M|6.1|
 |cache|cache|कैश|फिर काम आने के लिए रखी गणना|केश||Eng-Dev|M|7.3|
 |kv-cache|KV cache|KV कैश|पिछले टोकनों की रखी हुई कुंजियाँ और मान|||coined|L|7.3|
-|attention|attention|अवधान|किस शब्द पर कितना ध्यान देना है|ध्यान (as the term); अटेंशन (brackets only)|अवधान = अव + धा (रखना) + अन - "मन को एक स्थान पर रखना; ध्यान"|N-oth|M|8.1|
+|attention|attention|अवधान|किस शब्द पर कितना ध्यान देना है|ध्यान (as the term); अटेंशन (brackets only)|अवधान = अव + धा (रखना) + अन - "मन को एक स्थान पर रखना; ध्यान"|N-oth|M|8.1|how much each word should be looked at|अवधान (avadhan) = अव + धा (to place) + अन - "placing the mind in one spot, attention"|
 |query|query|क्वेरी (q)|जो ढूँढ़ रहे हैं, उसका सदिश|पूछताछ, प्रश्न||Eng-Dev|M|8.1|
 |key-vector|key (in attention)|कुंजी (k)|शब्द अपने बारे में क्या बताता है, उसका सदिश|की, चाबी||coined|L|8.1|
 |value-vector|value (in attention)|मान-सदिश (v)|मिलान होने पर जो लिया जाता है|वैल्यू; bare मान here||coined|L|8.1|
@@ -280,7 +280,7 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 |attention-weight|attention weight|अवधान भार|हर शब्द को मिला भाग; योग 1|||coined|L|8.1|
 |classification|classification|वर्गीकरण|हर बिंदु को किसी श्रेणी में रखना|क्लासिफ़िकेशन||N-oth|H|8.2|
 |accuracy|accuracy|सटीकता|कितने प्रतिशत उत्तर सही हैं|यथार्थता, एक्यूरेसी||coined|L|8.2|
-|lead|lead (marketing)|लीड|संभावित ग्राहक, जिसने संपर्क किया|||Eng-Dev|H|home|
+|lead|lead (marketing)|लीड|संभावित ग्राहक, जिसने संपर्क किया|||Eng-Dev|H|home|a possible customer who got in touch||
 |perplexity|perplexity|परप्लेक्सिटी|मॉडल कितने बराबर विकल्पों में उलझा है|उलझन (as the term)||Eng-Dev|L|-|
 
 ## C. Words of the site
@@ -435,22 +435,22 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 
 Letter names in Devanagari are for the "ऐसे पढ़िए" line and for read-aloud only. Greek and Latin letter names not listed: α अल्फा, θ थीटा, π पाई; a ए, c सी, d डी, h एच, i आई, j जे, n एन, p पी, u यू, z ज़ेड.
 
-|symbol|say it aloud|meaning|first lesson|
-|---|---|---|---|
-|=|बराबर|दोनों ओर का मान एक ही है|1.1|
-|+|धन|जोड़िए|1.1|
-|−|ऋण|घटाइए; संख्या के आगे: शून्य से छोटा|1.1|
-|×|गुणा|गुणा कीजिए|1.1|
-|÷ and a/b|भाग; ए बटा बी|भाग दीजिए; ऊपर वाले को नीचे वाले से|1.1|
-|( )|कोष्ठक में … कोष्ठक बंद|पहले भीतर का काम कीजिए|1.1|
-|x, y|एक्स, वाई|इनपुट और आउटपुट|1.1|
-|f(x)|एफ़ एक्स|x डालने पर फलन f का उत्तर|1.1|
-|f(x + h)|एक्स धन एच पर एफ़|x + h डालने पर फलन f का उत्तर (कोष्ठक में एक से अधिक अक्षर हों, तो भीतर की बात पहले बोलिए)|2.1|
+|symbol|say it aloud|meaning|first lesson|say it in English|meaning in English|
+|---|---|---|---|---|---|
+|=|बराबर|दोनों ओर का मान एक ही है|1.1|equals|both sides have the same value|
+|+|धन|जोड़िए|1.1|plus|add|
+|−|ऋण|घटाइए; संख्या के आगे: शून्य से छोटा|1.1|minus|subtract. In front of a number: less than zero|
+|×|गुणा|गुणा कीजिए|1.1|times|multiply|
+|÷ and a/b|भाग; ए बटा बी|भाग दीजिए; ऊपर वाले को नीचे वाले से|1.1|divided by, a over b|divide the upper number by the lower one|
+|( )|कोष्ठक में … कोष्ठक बंद|पहले भीतर का काम कीजिए|1.1|in brackets … brackets closed|do the part inside first|
+|x, y|एक्स, वाई|इनपुट और आउटपुट|1.1|x, y|the input and the output|
+|f(x)|एफ़ एक्स|x डालने पर फलन f का उत्तर|1.1|f of x|the answer of the function f when you put in x|
+|f(x + h)|एक्स धन एच पर एफ़|x + h डालने पर फलन f का उत्तर (कोष्ठक में एक से अधिक अक्षर हों, तो भीतर की बात पहले बोलिए)|2.1|f of x plus h|the answer of the function f when you put in x + h|
 |x → y|एक्स से वाई|x डालिए, y निकलता है|1.1|
-|x²|एक्स का वर्ग|x गुणा x|1.1|
+|x²|एक्स का वर्ग|x गुणा x|1.1|x squared|x times x|
 |%|प्रतिशत|हर सौ में से कितने|1.1|
-|₹|रुपये (₹500: पाँच सौ रुपये)|भारत की मुद्रा|1.1|
-|w, b|डब्ल्यू, बी|भार (रेखा की ढाल) और बायस|1.2|
+|₹|रुपये (₹500: पाँच सौ रुपये)|भारत की मुद्रा|1.1|rupees (₹500: five hundred rupees)|the money of India|
+|w, b|डब्ल्यू, बी|भार (रेखा की ढाल) और बायस|1.2|w, b|the weight (slope of the line) and the bias|
 |xⁿ|एक्स की घात एन|x का n बार आपस में गुणा|1.3|
 |2ˣ|दो की घात एक्स|2 का x बार आपस में गुणा|1.3|
 |√|वर्गमूल|वह संख्या जिसका वर्ग भीतर की संख्या है|1.3|
@@ -461,11 +461,11 @@ Letter names in Devanagari are for the "ऐसे पढ़िए" line and for 
 |ln|एल एन|प्राकृतिक लघुगणक: e की कौन-सी घात|1.6|
 |exp(x)|ई की घात एक्स|eˣ लिखने का दूसरा ढंग|1.6|
 |∞|अनंत|जिसका कोई अंत नहीं|1.6|
-|Δ|डेल्टा|परिवर्तन: Δx बताता है कि x कितना बदला|2.1|
-|h → 0|एच शून्य की ओर जाता है|h को शून्य के पास, और पास लाइए|2.1|
-|f′(x)|एफ़ डैश एक्स|x पर f का अवकलज: वहाँ की ढाल|2.1|
-|dy/dx|डी वाई बाई डी एक्स|x के सापेक्ष y का अवकलज|2.1|
-|≈|लगभग बराबर|मान पास-पास हैं, ठीक एक नहीं|2.1|
+|Δ|डेल्टा|परिवर्तन: Δx बताता है कि x कितना बदला|2.1|delta|change: Δx tells how much x changed|
+|h → 0|एच शून्य की ओर जाता है|h को शून्य के पास, और पास लाइए|2.1|h goes to zero|bring h closer and closer to zero|
+|f′(x)|एफ़ डैश एक्स|x पर f का अवकलज: वहाँ की ढाल|2.1|f dash of x|the derivative of f at x: the slope there|
+|dy/dx|डी वाई बाई डी एक्स|x के सापेक्ष y का अवकलज|2.1|d y by d x|the derivative of y with respect to x|
+|≈|लगभग बराबर|मान पास-पास हैं, ठीक एक नहीं|2.1|about equal to|the values are close, not exactly equal|
 |∂|डेल|आंशिक अवकलज: केवल एक चर बदलिए|2.4|
 |∇|नाब्ला|प्रवणता: सब आंशिक अवकलजों की सूची|2.4|
 |η|ईटा|सीखने की दर: कदम की लंबाई|2.5|
@@ -494,15 +494,15 @@ Letter names in Devanagari are for the "ऐसे पढ़िए" line and for 
 
 In a fraction say "ऊपर …, नीचे …" when it is long, "बटा" when it is short. The site divides by n in the variance; lesson 5.1 says so on its page.
 
-|formula|ऐसे पढ़िए|अर्थ|
-|---|---|---|
-|y = wx + b|वाई बराबर डब्ल्यू एक्स धन बी|x को w से गुणा कीजिए, फिर b जोड़िए। जो मिला, वह y है।|
-|ढाल = (y₂ − y₁) / (x₂ − x₁)|ढाल बराबर: ऊपर वाई दो ऋण वाई एक, नीचे एक्स दो ऋण एक्स एक|ऊपर की दूरी को आगे की दूरी से भाग दीजिए। x के 1 बढ़ने पर y इतना बदलता है।|
+|formula|ऐसे पढ़िए|अर्थ|read it like this|meaning|
+|---|---|---|---|---|
+|y = wx + b|वाई बराबर डब्ल्यू एक्स धन बी|x को w से गुणा कीजिए, फिर b जोड़िए। जो मिला, वह y है।|y equals w x plus b|Multiply x by w, then add b. The result is y.|
+|ढाल = (y₂ − y₁) / (x₂ − x₁)|ढाल बराबर: ऊपर वाई दो ऋण वाई एक, नीचे एक्स दो ऋण एक्स एक|ऊपर की दूरी को आगे की दूरी से भाग दीजिए। x के 1 बढ़ने पर y इतना बदलता है।|slope equals y two minus y one, divided by x two minus x one|Divide the rise by the run. When x grows by 1, y changes by this much.|
 |2ⁿ|दो की घात एन|2 का n बार आपस में गुणा। n बिट से इतने अलग-अलग मान बनते हैं।|
 |log₂ 8 = 3|लॉग आठ, आधार दो, बराबर तीन|1 को 3 बार दुगुना करने पर 8 मिलता है।|
 |Σ xᵢwᵢ|सिग्मा, आई बराबर एक से एन तक, एक्स आई गुणा डब्ल्यू आई|हर इनपुट को उसके भार से गुणा कीजिए, फिर सब गुणनफल जोड़िए।|
 |(1 + 1/n)ⁿ → e|कोष्ठक में एक धन एक बटा एन, कोष्ठक बंद, की घात एन; एन बढ़ने पर यह ई की ओर जाता है|₹1 पर 100% ब्याज को वर्ष में n बार जोड़िए। n बढ़ाते जाइए, तो राशि लगभग ₹2.718 पर टिकती है।|
-|f′(x) = lim (h → 0) of (f(x + h) − f(x)) / h|एफ़ डैश एक्स बराबर सीमा, जब एच शून्य की ओर जाता है: ऊपर, एक्स धन एच पर एफ़, ऋण एफ़ एक्स; नीचे एच|x से h आगे जाइए। फलन का परिवर्तन h से भाग दीजिए। h को शून्य के पास लाते जाइए। भागफल जिस संख्या पर टिकता है, वही x पर ढाल है।|
+|f′(x) = lim (h → 0) of (f(x + h) − f(x)) / h|एफ़ डैश एक्स बराबर सीमा, जब एच शून्य की ओर जाता है: ऊपर, एक्स धन एच पर एफ़, ऋण एफ़ एक्स; नीचे एच|x से h आगे जाइए। फलन का परिवर्तन h से भाग दीजिए। h को शून्य के पास लाते जाइए। भागफल जिस संख्या पर टिकता है, वही x पर ढाल है।|f dash of x equals the limit, as h goes to zero, of f of x plus h, minus f of x, all divided by h|Go h ahead of x. Divide the change of the function by h. Keep bringing h closer to zero. The number that the quotient settles near is the slope at x.|
 |d(x²)/dx = 2x|डी बाई डी एक्स, एक्स का वर्ग, बराबर दो एक्स|x² की ढाल हर बिंदु पर x की दुगुनी है। x = 3 पर ढाल 6 है।|
 |dy/dx = dy/du × du/dx|डी वाई बाई डी एक्स बराबर डी वाई बाई डी यू गुणा डी यू बाई डी एक्स|x से u बनता है और u से y बनता है। दोनों कड़ियों की ढालों को गुणा कीजिए, तो पूरी शृंखला की ढाल मिलती है।|
 |∇f = (∂f/∂x, ∂f/∂y)|नाब्ला एफ़ बराबर, कोष्ठक में डेल एफ़ बाई डेल एक्स, डेल एफ़ बाई डेल वाई|प्रवणता ढालों की सूची है: एक ढाल केवल x बदलने पर, दूसरी केवल y बदलने पर।|

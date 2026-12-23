@@ -1,6 +1,7 @@
 // Links between the pages. A lesson or page that is not built yet is never a link:
 // its place says «शीघ्र आ रहा है» until lessons.js marks it as built.
 import { LESSONS, PAGES, lessonById } from '../../data/lessons.js';
+import { make } from './html.js';
 import { WORDS } from './words.js';
 
 // The address of the site's own folder, found from the address of this file.
@@ -34,10 +35,7 @@ function complete(link, built, address) {
     link.href = address;
     return;
   }
-  const soon = document.createElement('span');
-  soon.className = 'soon';
-  soon.textContent = `(${WORDS.comingSoon})`;
-  link.after(' ', soon);
+  link.after(' ', make('span', 'soon', '(', WORDS.comingSoon, ')'));
 }
 
 // Completes every <a data-lesson="2-2"> and <a data-page="glossary"> inside `root`.

@@ -5,7 +5,7 @@
 //   ask       { answer, places }: first ask for a number, then show the line (right or wrong)
 import { sameAnswer } from '../maths/numbers.js';
 import { makeNumberField } from './field.js';
-import { announce, make, makeButton, makeStatus } from './html.js';
+import { announce, both, make, makeButton, makeStatus } from './html.js';
 import { WORDS, stepCount } from './words.js';
 
 // Brings the steps inside `element` to life. onStep hears each step when the reader opens it.
@@ -38,11 +38,11 @@ export function makeStepper(element, { steps = [], onStep = () => {} } = {}) {
     texts.forEach((text, j) => text.classList.toggle('is-now', j === i));
     const key = step.pick?.();
     for (const line of texts[i].querySelectorAll('[data-when]')) line.hidden = line.dataset.when !== String(key);
-    count.textContent = stepCount(i + 1, texts.length);
+    count.replaceChildren(...both(stepCount(i + 1, texts.length)));
     back.setAttribute('aria-disabled', String(i === 0));
     next.setAttribute('aria-disabled', String(i === texts.length - 1));
     onStep(step, i);
-    announce(`${count.textContent}: ${texts[i].innerText}`);
+    announce(`${count.innerText}: ${texts[i].innerText}`);
   }
 
   return { go, get at() { return at; } };

@@ -96,6 +96,28 @@ export function textOf(node, skip = () => false) {
   return text;
 }
 
+// The page as a reader of one language sees it: the texts of the other language are left out, and the
+// English attributes stand in their places (data-en-read instead of data-read).
+export function inOneLanguage(node, language, parent = null) {
+  const attrs = { ...node.attrs };
+  let { children } = node;
+  if (language === 'en') {
+    for (const [name, value] of Object.entries(node.attrs)) {
+      if (name === 'data-en') children = [value]; // <title data-en="…">
+      if (!name.startsWith('data-en-')) continue;
+      const plain = name.slice('data-en-'.length);
+      attrs[`data-${plain}` in attrs ? `data-${plain}` : plain] = value;
+    }
+  }
+  const other = language === 'en' ? 'hi' : 'en';
+  const copy = { ...node, attrs, parent, children: [] };
+  for (const child of children) {
+    if (typeof child === 'string') copy.children.push(child);
+    else if (!hasClass(child, other)) copy.children.push(inOneLanguage(child, language, copy));
+  }
+  return copy;
+}
+
 // The same text with every run of spaces and line ends made into one space.
 export function tidy(text) {
   return text.replace(/\s+/g, ' ').trim();

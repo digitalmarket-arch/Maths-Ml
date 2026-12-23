@@ -49,7 +49,7 @@ export function initTasks(element, { tasks, witness = [], apply, lessonId = null
     const sign = make('span', 'task-mark');
     row.classList.add('task');
     row.prepend(sign);
-    for (const line of row.querySelectorAll('.done-line')) line.prepend(make('strong', '', `${taskDone(i + 1)}: `));
+    for (const line of row.querySelectorAll('.done-line')) line.prepend(make('strong', '', taskDone(i + 1), ': '));
     return sign;
   });
 
@@ -61,8 +61,8 @@ export function initTasks(element, { tasks, witness = [], apply, lessonId = null
       const now = !done && (i === current || !inOrder);
       row.classList.toggle('is-done', done);
       row.classList.toggle('is-now', now);
-      const state = done ? `, ${WORDS.complete}` : '';
-      signs[i].replaceChildren(make('span', 'only-read', taskName(i + 1, rows.length) + state), done ? icon('tick') : picture(i + 1));
+      const name = make('span', 'only-read', taskName(i + 1, rows.length), ...(done ? [', ', WORDS.complete] : []));
+      signs[i].replaceChildren(name, done ? icon('tick') : picture(i + 1));
       const help = row.querySelector('.task-help');
       if (help) help.hidden = !now;
     });

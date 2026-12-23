@@ -85,6 +85,8 @@ a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1p
 a:hover { text-decoration-thickness: 2px; }
 button, input { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
+/* Every text stands in the page in Hindi and in English. The reader sees one of them (ui/language.js). */
+html[lang="hi"] .en, html[lang="en"] .hi { display: none !important; }
 
 .small { font-size: var(--small); line-height: 1.6; color: var(--muted); }
 .num, [data-live] { font-variant-numeric: tabular-nums; }
@@ -116,7 +118,7 @@ button, input { font: inherit; color: inherit; }
 /* ---------- 4 Header and footer ---------- */
 
 #site-head {
-  position: relative; display: flex; align-items: center; gap: 4px;
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 4px;
   min-height: 48px; padding-inline: var(--side) 4px;
   border-bottom: 1px solid var(--border);
 }
@@ -131,6 +133,8 @@ button, input { font: inherit; color: inherit; }
   background: none; cursor: pointer; font-size: var(--small);
 }
 .head-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.language-button { min-width: 44px; min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer; font-size: var(--small); font-weight: 600; line-height: 1.3; }
+.language-button > span { display: block; padding: 4px 10px; border: 1px solid var(--line); border-radius: 16px; }
 .site-menu {
   position: absolute; z-index: 5; top: 100%; right: 8px; display: none; min-width: 230px; padding: 8px;
   background: var(--raised); border: 1px solid var(--border); border-radius: 0 0 6px 6px;
@@ -152,16 +156,18 @@ button, input { font: inherit; color: inherit; }
 .ticks .is-seen .ring { background: linear-gradient(90deg, var(--line) 50%, transparent 50%); }
 .ticks.with-names { flex-wrap: wrap; gap: 4px 16px; }
 
+@media (max-width: 359px) { #site-head .ticks { display: none; } } /* no room: the map shows them too */
+
 #site-foot { border-top: 1px solid var(--border); padding: 16px var(--side) 32px; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0 24px; max-width: calc(1120px - 2 * var(--side)); margin-inline: auto; }
 .foot-links a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (min-width: 900px) {
   :root { --side: 32px; }
-  #site-head { gap: 16px; min-height: 56px; padding-inline: max(var(--side), calc(50vw - 560px + var(--side))); }
+  #site-head { flex-wrap: nowrap; gap: 16px; min-height: 56px; padding-inline: max(var(--side), calc(50vw - 560px + var(--side))); }
   .site-name { margin-right: 0; }
   .crumb { display: block; margin-right: auto; color: var(--muted); font-size: var(--small); }
-  .site-name:has(+ .head-button) { margin-right: auto; }
+  .site-name:has(+ .language-button) { margin-right: auto; }
   .head-button { padding-inline: 8px; font-weight: 600; }
   .head-button span { position: static; width: auto; height: auto; clip-path: none; }
   .menu-button { display: none; }
@@ -447,7 +453,7 @@ details > * + * { margin-top: 8px; }
   background: var(--raised); border: 1.5px solid var(--line); border-radius: 6px;
 }
 .term-name { font-weight: 600; line-height: 1.5; }
-.term-english, .term-heard { color: var(--muted); font-weight: 400; }
+.term-other, .term-heard { color: var(--muted); font-weight: 400; }
 .term-heard { font-size: var(--small); }
 .term-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; }
@@ -487,6 +493,7 @@ details > * + * { margin-top: 8px; }
 
 /* The doors: on the left a part of the machine, on the right the part of the course behind it. */
 .doors > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44%); align-items: center; border-top: 1px solid var(--grid-strong); }
+@media (max-width: 18em) { .doors > li { grid-template-columns: minmax(0, 1fr); } } /* with very large text one stands below the other */
 .door {
   min-height: 52px; padding: 8px 12px; border: 0; border-radius: 0; background: none;
   font-weight: 600; line-height: 1.4; text-align: left; cursor: pointer;
@@ -507,7 +514,7 @@ details > * + * { margin-top: 8px; }
 .map-part::before { content: ""; position: absolute; left: 12.5px; top: 0; bottom: 0; border-left: 3px solid var(--line); }
 .map-part:first-child::before { top: 60px; }
 .map-part:last-child::before { bottom: 56px; }
-.map-part h3 { position: relative; padding-left: 40px; }
+.map-part h3, .map-part .root-word { position: relative; padding-left: 40px; } /* beside the road, not on it */
 .stop { position: relative; padding: 6px 0 6px 40px; }
 .stop::before { /* the stop on the road */
   content: ""; position: absolute; left: 7px; top: 13px; width: 14px; height: 14px;

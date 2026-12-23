@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import { TERMS } from '../assets/data/glossary.js';
 import { avoidList, longSentences, markProblems, wordProblems } from './hindi-rules.js';
 import { findAll, hasClass, parse, textOf, tidy } from './html.js';
-import { allPages, hindiTexts, isLine } from './pages.js';
+import { allPages, allTexts, isLine } from './pages.js';
 
 const AVOID = avoidList();
-const TEXTS = hindiTexts();
+const TEXTS = allTexts('hi');
 
 test('no word from the avoid lists', () => {
   const problems = TEXTS.filter((t) => !t.anyWord).flatMap((t) => wordProblems(t.text, AVOID).map((p) => `${t.where}: ${p}`));
@@ -25,21 +25,23 @@ test('sentences longer than 18 words (a warning, not a fault)', (t) => {
 
 // A word with a dotted line opens its meaning (data-term). It must have it where the reader meets the word first.
 // Titles, the names under them and the live numbers do not count: there the word is only a label.
+// Each language is a page of its own here: the Hindi one must explain ढाल, the English one slope.
 const LABELS = (e) => /^(title|h[1-3]|summary)$/.test(e.tag) || ['names', 'dock'].some((name) => hasClass(e, name));
-function lateMeanings(tree) {
+function lateMeanings(tree, name = 'hindi') {
   const inLabel = (e) => Boolean(e) && (LABELS(e) || inLabel(e.parent));
   const lines = findAll(tree, isLine).filter((line) => !inLabel(line));
   const marks = findAll(tree, (e) => 'data-term' in e.attrs && !inLabel(e)).map((e) => e.attrs['data-term']);
   return [...new Set(marks)].flatMap((key) => {
-    const { hindi } = TERMS.find((term) => term.key === key);
-    const word = new RegExp(`(?<!\\p{L}|\\p{M})${hindi}(?!\\p{L}|\\p{M})`, 'u');
+    const { [name]: term } = TERMS.find((row) => row.key === key);
+    const word = new RegExp(`(?<!\\p{L}|\\p{M})${term}(?!\\p{L}|\\p{M})`, 'iu');
     const first = lines.find((line) => word.test(textOf(line)) || findAll(line, (e) => e.attrs['data-term'] === key).length);
-    return findAll(first, (e) => e.attrs['data-term'] === key).length ? [] : [`${hindi}: ${tidy(textOf(first)).slice(0, 70)}`];
+    return findAll(first, (e) => e.attrs['data-term'] === key).length ? [] : [`${term}: ${tidy(textOf(first)).slice(0, 70)}`];
   });
 }
 
 test('a word is explained where the reader meets it first', () => {
-  const problems = allPages().flatMap(({ path, tree }) => lateMeanings(tree).map((p) => `${path}: ${p}`));
+  const problems = allPages().flatMap(({ path, hi, en }) => (
+    [...lateMeanings(hi), ...lateMeanings(en, 'english')].map((p) => `${path}: ${p}`)));
   assert.deepEqual(problems, []);
   assert.deepEqual(lateMeanings(parse('<p>वक्र देखिए।</p><p><span data-term="curve">वक्र</span> है।</p>')), ['वक्र: वक्र देखिए।']);
   assert.deepEqual(lateMeanings(parse('<h2>वक्र</h2><p><span data-term="curve">वक्र</span> देखिए।</p><p>वक्र</p>')), []);

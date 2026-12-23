@@ -1,4 +1,5 @@
 // Small helpers for drawing pictures with SVG.
+import { inLanguage } from './language.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
@@ -12,11 +13,12 @@ export function el(name, attributes = {}, ...children) {
   return element;
 }
 
-// Writes a label as one <text>. role colours it (input, param, output, slope, error);
+// Writes a label as one <text>. The text may be a pair { hi, en }: the picture is drawn again when the reader
+// changes the language (stage.js). role colours it (input, param, output, slope, error);
 // hand: true writes it like a note by hand. anchor: start, middle or end.
 export function label(layer, text, x, y, { role = '', hand = false, anchor = 'start' } = {}) {
   const names = ['label', role && `is-${role}`, hand && 'by-hand'].filter(Boolean).join(' ');
-  const element = el('text', { x, y, class: names, 'text-anchor': anchor }, text);
+  const element = el('text', { x, y, class: names, 'text-anchor': anchor }, inLanguage(text));
   layer.append(element);
   return element;
 }

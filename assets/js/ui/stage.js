@@ -1,6 +1,7 @@
 // Graph paper: a grid, two axes, and layers to draw on.
 // One unit of the picture is one pixel of the screen, so a text of 16 is really 16 pixels high.
 import { formatShort } from '../maths/numbers.js';
+import { onLanguage } from './language.js';
 import { el, label } from './svg.js';
 
 let clips = 0; // every graph needs its own name for its cutting frame
@@ -8,7 +9,7 @@ let clips = 0; // every graph needs its own name for its cutting frame
 // Makes graph paper inside an <svg>.
 //   x, y     the range of each axis: [0, 8]
 //   grid     distance between two grid lines: { x: 1, y: 5 }
-//   names    the names of the axes: { x: 'समय t (सेकंड)', y: '…' }
+//   names    the names of the axes: { x: { hi: 'समय t (सेकंड)', en: 'time t (seconds)' }, y: … }
 //   format   how to write the numbers beside the grid lines: { x: (v) => '₹…' }
 //   area     where the graph lies inside the svg: (width, height) => ({ left, top, right, bottom })
 export function makeStage(svg, { x, y, grid, names = {}, format = {}, area = wholeArea }) {
@@ -103,6 +104,7 @@ export function makeStage(svg, { x, y, grid, names = {}, format = {}, area = who
 
   layout();
   new ResizeObserver(layout).observe(svg);
+  onLanguage(layout); // the words of the picture change
   svg.parentElement.querySelector('.stage-wait')?.remove(); // the picture works, so the help line can go
 
   return {

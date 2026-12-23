@@ -7,11 +7,11 @@ import { LESSONS, PAGES, PARTS } from '../assets/data/lessons.js';
 const ROOT = new URL('../', import.meta.url);
 const PLAN = readFileSync(new URL('PLAN.md', ROOT), 'utf8');
 
-// The rows of the lesson table: | 2.1 | title | English | `folder` | road | stage |
+// The rows of the lesson table: | 2.1 | title in Hindi | title in English | `folder` | road | stage |
 function tableRows(plan) {
-  const row = /^\| (\d\.\d) \| (.+?) \| .+? \| `(.+?)` \| (main|side)( ★)? \| (\d+) \|$/gm;
+  const row = /^\| (\d\.\d) \| (.+?) \| (.+?) \| `(.+?)` \| (main|side)( ★)? \| (\d+) \|$/gm;
   return [...plan.matchAll(row)].map((m) => (
-    { number: m[1], title: m[2], folder: m[3], road: m[4], short: Boolean(m[5]), stage: Number(m[6]) }));
+    { number: m[1], title: { hi: m[2], en: m[3] }, folder: m[4], road: m[5], short: Boolean(m[6]), stage: Number(m[7]) }));
 }
 
 // The tick boxes of section 8: { ticked, text }, in the order they stand in.
@@ -32,7 +32,7 @@ function tickProblems(plan, lessons, pages, exists) {
   const problems = [];
   const items = [
     ...lessons.map((l) => ({ name: l.number, built: l.built, path: `lessons/${l.folder}/index.html` })),
-    ...pages.map((p) => ({ name: `«${p.title}»`, built: p.built, path: `${p.path}index.html` })),
+    ...pages.map((p) => ({ name: `«${p.title.hi}»`, built: p.built, path: `${p.path}index.html` })),
   ];
   for (const item of items) {
     const box = boxes(plan).find((b) => !b.text.startsWith('Stage') && (b.text === item.name
@@ -59,9 +59,11 @@ test('the lesson table and lessons.js agree', () => {
   assert.equal(LESSONS.length, 36);
 });
 
-test('the part names and lessons.js agree', () => {
-  const inPlan = [...PLAN.matchAll(/^\| \*\*भाग (\d)\*\* \| \*\*(.+?)\*\* \|/gm)].map((m) => ({ number: Number(m[1]), name: m[2] }));
+test('the names of the parts and the pages and lessons.js agree', () => {
+  const inPlan = [...PLAN.matchAll(/^\| \*\*भाग (\d)\*\* \| \*\*(.+?)\*\* \| \*\*(.+?)\*\* \|/gm)]
+    .map((m) => ({ number: Number(m[1]), name: { hi: m[2], en: m[3] } }));
   assert.deepEqual(PARTS.map(({ number, name }) => ({ number, name })), inPlan);
+  for (const { title, path } of PAGES) assert.ok(PLAN.includes(`«${title.hi}» "${title.en}" (\`${path}\`)`), title.hi);
 });
 
 test('ids, titles and needs inside lessons.js fit together', () => {
@@ -70,7 +72,10 @@ test('ids, titles and needs inside lessons.js fit together', () => {
     assert.equal(l.id, l.number.replace('.', '-'));
     assert.ok(l.folder.startsWith(`${l.id}-`), l.folder);
     assert.equal(l.part, Number(l.number[0]));
-    assert.ok(l.title === l.plain || l.title.startsWith(`${l.plain}: `), l.title);
+    for (const language of ['hi', 'en']) {
+      const [title, plain] = [l.title[language], l.plain[language]];
+      assert.ok(title === plain || title.startsWith(`${plain}: `), title);
+    }
     for (const need of l.needs) assert.ok(ids.has(need), `${l.id} needs ${need}`);
   }
 });

@@ -1,5 +1,5 @@
 // Opens every page in a real browser and tries everything on it:  node tools/check-pages.mjs
-// Only some pages, or only some screens:                           node tools/check-pages.mjs home 2-1 phone-light
+// Only some pages, screens or one language:                        node tools/check-pages.mjs home 2-1 phone-light en
 //
 // It needs a browser driver (Playwright) on the machine. It is a checking tool, not a part of the site.
 // It cannot see whether a page looks right: afterwards look at the pictures in shots/ yourself.
@@ -10,14 +10,15 @@ import { FORMULAS, SYMBOLS, TERMS } from '../assets/data/glossary.js';
 import { LESSONS, PARTS } from '../assets/data/lessons.js';
 import { toCode } from '../assets/js/ui/progress.js';
 import { writeGiven } from '../assets/js/ui/practice.js';
-import { WORDS } from '../assets/js/ui/words.js';
+import { WORDS, lessonsDone, stoppedAt } from '../assets/js/ui/words.js';
 import { ROOT, allPages, codeOf, read } from '../tests/pages.js';
-import { BASE, startServer } from './serve.mjs';
+import { BASE, startIn, startServer } from './serve.mjs';
 
 const SHOTS = fileURLToPath(new URL('shots/', ROOT));
 const AT_ONCE = 4; // so many pages are tried at the same time
 
-// Every page is opened in these four ways. The dark ones also ask for less motion.
+// Every page is opened in these four ways, each time in Hindi and in English. The dark ones also ask for less motion.
+const LANGUAGES = ['hi', 'en'];
 const WAYS = [
   { name: 'phone-light', width: 360, height: 640, theme: 'light', phone: true },
   { name: 'phone-dark', width: 360, height: 640, theme: 'dark', phone: true },
@@ -41,7 +42,7 @@ async function checkWidth(page, way, fault) {
 async function checkTargets(page, fault) {
   const faults = await page.evaluate(() => {
     const seen = (e) => e.checkVisibility({ visibilityProperty: true });
-    const name = (e) => e.textContent.trim().slice(0, 30) || e.getAttribute('aria-label') || e.className.baseVal || e.tagName;
+    const name = (e) => (e.innerText ?? e.textContent).trim().slice(0, 30) || e.getAttribute('aria-label') || e.className.baseVal || e.tagName;
     const all = [...document.querySelectorAll('button, .button, .chip, summary, .handle .hit, .dock a, .field input, input[type=range]:not(.only-read)')].filter(seen);
     const small = all.map((e) => [e, e.getBoundingClientRect()]).filter(([, b]) => b.width < 43.5 || b.height < 43.5)
       .map(([e, b]) => `«${name(e)}» is only ${b.width.toFixed(0)} × ${b.height.toFixed(0)} px`);
@@ -69,6 +70,57 @@ async function checkTexts(page, fault) {
       .map((e) => `a formula is ${e.scrollWidth - e.clientWidth} px too wide: ${e.dataset.tex}`),
   ]);
   faults.forEach(fault);
+}
+
+/* ---------- the two languages ---------- */
+
+// Runs in the page, as window.readPage(): every text that a reader sees or hears now, and what is wrong with it.
+// The hidden lines for screen readers are left out: they hold only the last message.
+function readPage() {
+  const texts = [{ text: document.title, lang: document.documentElement.lang }];
+  const add = (element, text, isPicture = false) => {
+    if (!text?.trim() || element.closest('script, style, .only-read[aria-live]') || !element.checkVisibility({ visibilityProperty: true })) return;
+    texts.push({ text: text.replace(/\s+/g, ' ').trim(), lang: element.closest('[lang]').lang, isPicture });
+  };
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) add(walker.currentNode.parentElement, walker.currentNode.data, Boolean(walker.currentNode.parentElement.closest('svg')));
+  for (const name of ['aria-label', 'aria-valuetext', 'placeholder', 'title']) {
+    for (const element of document.querySelectorAll(`[${name}]`)) add(element, element.getAttribute(name));
+  }
+  const isWrong = ({ text, lang, isPicture }) => (document.documentElement.lang === 'en'
+    ? /[\u0900-\u097F]/.test(text) && lang !== 'hi' // a Hindi word in an English page is marked as Hindi
+    : isPicture && /[A-Za-z]{4}/.test(text));
+  const seen = [...document.querySelectorAll('.hi, .en')].filter((e) => e.checkVisibility() && !e.classList.contains(document.documentElement.lang));
+  return { texts: texts.map((t) => t.text), wrong: [...texts.filter(isWrong).map((t) => t.text), ...seen.map((e) => e.textContent.trim())] };
+}
+
+// The button in the header changes every word, and only the words: after two presses the page is as it was.
+// A reload keeps the language that the reader chose last.
+async function checkLanguage(page, language, fault, { withReload = false } = {}) {
+  const button = page.locator('.language-button');
+  if (!(await button.count())) return;
+  const now = () => page.evaluate(() => document.documentElement.lang);
+  async function look() {
+    await page.waitForTimeout(200); // pictures and formulas are drawn again
+    const { texts, wrong } = await page.evaluate(() => window.readPage());
+    for (const text of new Set(wrong)) fault(`in «${await now()}» stands a text of the other language: ${text.slice(0, 80)}`);
+    return texts;
+  }
+  if (withReload) {
+    await button.click();
+    await page.reload({ waitUntil: 'networkidle' });
+    if ((await now()) === language) fault('after a reload the page has forgotten the language');
+    await button.click();
+  }
+  const before = await look();
+  await button.click();
+  if ((await now()) === language) fault('the language button does nothing');
+  await look();
+  await button.click();
+  const after = await look();
+  const lost = before.filter((text) => !after.includes(text));
+  const added = after.filter((text) => !before.includes(text));
+  if (lost.length || added.length) fault(`another language and back changes «${lost.slice(0, 3)}» to «${added.slice(0, 3)}»`);
 }
 
 /* ---------- the experiment ---------- */
@@ -172,9 +224,9 @@ async function checkControls(page, fault) {
     await button.click();
     await page.waitForTimeout(700);
     if ((await numbersOf(page)) === before) fault(`«${await button.innerText()}» changes nothing`);
-    if ((await button.innerText()).trim() === WORDS.pause) await button.click();
+    if ((await button.innerText()).trim() === page.say(WORDS.pause)) await button.click();
   }
-  await page.locator('.dock').getByRole('button', { name: WORDS.reset }).click();
+  await page.locator('.dock').getByRole('button', { name: page.say(WORDS.reset) }).click();
 }
 
 // Runs in the page, as window.badWords(): the words of the pictures that lie on each other or are cut off at the edge.
@@ -215,14 +267,14 @@ async function checkWords(page, fault) {
         press(handle, more, isBig);
       }
     }
-    const reset = [...document.querySelectorAll('.dock button')].find((b) => b.textContent.trim() === resetName);
+    const reset = [...document.querySelectorAll('.dock button')].find((b) => b.innerText.trim() === resetName);
     const chips = [...document.querySelectorAll('.controls .chip input')];
     const handles = [...document.querySelectorAll('.handle')];
     for (const chip of chips.length ? chips : [null]) {
       const start = () => { reset.click(); chip?.click(); };
       const look = () => {
         for (const bad of window.badWords()) {
-          if (!found.has(bad)) found.set(bad, `${bad}: ${[...handles.map(valueOf), chip?.closest('.chip').textContent.trim()].filter(Boolean).join(', ')}`);
+          if (!found.has(bad)) found.set(bad, `${bad}: ${[...handles.map(valueOf), chip?.closest('.chip').innerText.trim()].filter(Boolean).join(', ')}`);
         }
       };
       handles.forEach((one, i) => {
@@ -236,7 +288,7 @@ async function checkWords(page, fault) {
     }
     reset.click();
     return [...found.values()];
-  }, WORDS.reset);
+  }, page.say(WORDS.reset));
   faults.forEach(fault);
 }
 
@@ -246,7 +298,7 @@ async function checkExperiment(page, way, cdp, fault) {
   for (const handle of await page.locator('.handle').all()) await checkHandle(page, cdp, handle, fault);
   await checkControls(page, fault);
   if (way.theme === 'dark') await checkWords(page, fault);
-  if ((await numbersOf(page)) !== start) fault(`«${WORDS.reset}» does not bring back the first numbers`);
+  if ((await numbersOf(page)) !== start) fault(`«${page.say(WORDS.reset)}» does not bring back the first numbers`);
   if (cdp) await checkPaper(page, cdp, fault);
 }
 
@@ -257,10 +309,10 @@ async function checkTasks(page, fault) {
   const rows = await page.locator('[data-task]').all();
   for (const [i, row] of rows.entries()) {
     const button = (name) => row.locator('.task-help').getByRole('button', { name, exact: true });
-    if (await row.evaluate((e) => !e.classList.contains('is-done')) && await button(WORDS.hint).count()) {
-      await button(WORDS.hint).click();
+    if (await row.evaluate((e) => !e.classList.contains('is-done')) && await button(page.say(WORDS.hint)).count()) {
+      await button(page.say(WORDS.hint)).click();
       if (!(await row.locator('.hint-line').isVisible())) fault(`task ${i + 1}: the hint does not open`);
-      await button(WORDS.show).click();
+      await button(page.say(WORDS.show)).click();
     }
     await row.and(page.locator('.is-done')).waitFor({ timeout: 9000 }).catch(() => fault(`task ${i + 1} is not noticed`));
     if (!(await row.locator('.done-line.is-open').count())) fault(`task ${i + 1} opens no line`);
@@ -270,7 +322,7 @@ async function checkTasks(page, fault) {
 // Walks through the step player, answers its questions, and walks back.
 async function checkSteps(page, way, fault) {
   for (const player of await page.locator('.stepper').all()) {
-    await player.getByRole('button', { name: WORDS.start }).click();
+    await player.getByRole('button', { name: page.say(WORDS.start) }).click();
     const all = await player.locator('.step-texts > li').count();
     for (let i = 1; i <= all; i++) {
       const now = player.locator('.step-texts > li.is-now');
@@ -284,16 +336,16 @@ async function checkSteps(page, way, fault) {
       }
       await page.waitForTimeout(80);
       if (way.theme === 'dark') for (const bad of await page.evaluate(() => window.badWords())) fault(`step ${i}: ${bad}`);
-      if (i < all) await player.getByRole('button', { name: WORDS.nextStep }).click();
+      if (i < all) await player.getByRole('button', { name: page.say(WORDS.nextStep) }).click();
     }
-    await player.getByRole('button', { name: WORDS.back }).click();
+    await player.getByRole('button', { name: page.say(WORDS.back) }).click();
   }
 }
 
 // Works the practice question: every named mistake gets its own reply, the right answer opens the solution.
 async function checkPractice(page, code, fault) {
   if (!code.PRACTICE || !(await page.locator('.practice').count())) return;
-  const nextLine = page.locator('.example').getByRole('button', { name: WORDS.nextLine });
+  const nextLine = page.locator('.example').getByRole('button', { name: page.say(WORDS.nextLine) });
   while (await nextLine.isVisible()) await nextLine.click();
 
   const { parts } = code.PRACTICE.make(1);
@@ -318,12 +370,12 @@ async function checkPractice(page, code, fault) {
 
   const given = () => page.locator('.practice [data-q]').allInnerTexts();
   const first = await given();
-  await page.locator('.practice').getByRole('button', { name: WORDS.oneMore }).click();
-  if (String(await given()) === String(first)) fault(`«${WORDS.oneMore}» brings no new question`);
+  await page.locator('.practice').getByRole('button', { name: page.say(WORDS.oneMore) }).click();
+  if (String(await given()) === String(first)) fault(`«${page.say(WORDS.oneMore)}» brings no new question`);
   if (await page.locator('.solution').isVisible()) fault('the solution of the new question is already open');
-  await page.locator('.practice').getByRole('button', { name: WORDS.hint }).click();
-  await page.locator('.practice').getByRole('button', { name: WORDS.showSolution }).click();
-  if (!(await page.locator('.solution').isVisible())) fault(`«${WORDS.showSolution}» does not open the solution`);
+  await page.locator('.practice').getByRole('button', { name: page.say(WORDS.hint) }).click();
+  await page.locator('.practice').getByRole('button', { name: page.say(WORDS.showSolution) }).click();
+  if (!(await page.locator('.solution').isVisible())) fault(`«${page.say(WORDS.showSolution)}» does not open the solution`);
 }
 
 // Presses every option of every question, the right one last.
@@ -370,7 +422,7 @@ async function checkHead(page, way, fault) {
   if ((await root('theme')) === way.theme) fault('the theme button does nothing');
   await theme.click();
   if (way.phone) await page.locator('.menu-button').click();
-  const calm = page.getByRole('button', { name: WORDS.lessMotion });
+  const calm = page.getByRole('button', { name: page.say(WORDS.lessMotion) });
   if (!(await calm.isVisible())) fault('the menu does not open');
   if (await calm.isEnabled()) {
     await calm.click();
@@ -383,7 +435,7 @@ async function checkHead(page, way, fault) {
 // Taps every video box. Before the tap nothing is asked from another site.
 async function checkVideos(page, asked, fault) {
   if (asked.length) fault(`asks another site before any tap: ${asked}`);
-  if (await page.locator('.video').count() && !(await page.locator('main').innerText()).includes(WORDS.withoutVideos)) fault('nothing says that the lesson is complete without its videos');
+  if (await page.locator('.video').count() && !(await page.locator('main').innerText()).includes(page.say(WORDS.withoutVideos))) fault('nothing says that the lesson is complete without its videos');
   for (const box of await page.locator('.video[data-video]').all()) {
     await box.scrollIntoViewIfNeeded();
     await box.locator('.video-start').click();
@@ -424,7 +476,7 @@ async function checkMachine(page, fault) {
   const done = (i) => page.locator('[data-task]').nth(i).and(page.locator('.is-done'));
   const noticed = (i, ms) => done(i).waitFor({ timeout: ms }).catch(() => fault(`task ${i + 1} is not noticed`));
   const [step, run] = await page.locator('.controls .button').all();
-  const reset = page.locator('.dock').getByRole('button', { name: WORDS.reset });
+  const reset = page.locator('.dock').getByRole('button', { name: page.say(WORDS.reset) });
 
   await reset.click();
   for (const [name, presses] of [['b', 14], ['w', 6]]) {
@@ -432,7 +484,8 @@ async function checkMachine(page, fault) {
     for (let i = 0; i < presses; i++) await page.keyboard.press('ArrowUp');
   }
   await noticed(0, 500);
-  if (!(await page.locator('[data-task]').first().innerText()).includes('त्रुटि 1 तक')) fault('task 1 does not say how small the error became');
+  const small = page.say({ hi: 'त्रुटि 1 तक', en: 'the error to 1.' });
+  if (!(await page.locator('[data-task]').first().innerText()).includes(small)) fault('task 1 does not say how small the error became');
 
   await reset.click();
   for (let i = 0; i < 3; i++) await step.click();
@@ -442,10 +495,10 @@ async function checkMachine(page, fault) {
   await reset.click();
   await run.click();
   await noticed(2, 12000);
-  if ((await run.innerText()).trim() === WORDS.pause) await run.click();
+  if ((await run.innerText()).trim() === page.say(WORDS.pause)) await run.click();
   const rest = await numbersOf(page);
   await page.waitForTimeout(700);
-  if ((await numbersOf(page)) !== rest) fault(`«${WORDS.pause}» does not stop the machine`);
+  if ((await numbersOf(page)) !== rest) fault(`«${page.say(WORDS.pause)}» does not stop the machine`);
   await reset.click();
 }
 
@@ -476,10 +529,10 @@ async function checkMap(page, fault) {
 // A reader who comes back finds the place where they stopped, and can bring ticks from another device.
 async function checkReturn(page, fault) {
   const has = async (text) => (await page.locator('main').innerText()).includes(text);
-  if (!(await has('आरंभ से पहले'))) fault('a first-time reader does not see «आरंभ से पहले»');
+  if (!(await has(page.say({ hi: 'आरंभ से पहले', en: 'Before you start' })))) fault('a first-time reader does not see «आरंभ से पहले»');
   await page.evaluate(() => localStorage.setItem('ganit-marg:v1', JSON.stringify({ lessons: {}, last: { lesson: '2-1', piece: 'sutra' } })));
   await page.reload({ waitUntil: 'networkidle' });
-  if (!(await has('पिछली बार आप पाठ 2.1 के ‘सूत्र’ पर रुके थे'))) fault('the place where the reader stopped is not shown');
+  if (!(await has(page.say(stoppedAt('2.1', 'sutra'))))) fault('the place where the reader stopped is not shown');
 
   const all = { lab: [true, true, true], hand: 'done', quiz: [true, true, true], guess: null, at: '2026-01-01' };
   const box = page.locator('.code-box');
@@ -496,7 +549,7 @@ async function checkReturn(page, fault) {
   await field.fill(toCode({ lessons: { '1-2': all, '2-1': all }, last: null }));
   await page.keyboard.press('Enter');
   if (!(await box.locator('.right').isVisible())) fault('a right progress code gets no answer');
-  if (!(await has('36 में से 2 पाठ पूर्ण'))) fault('the ticks of a progress code do not arrive on the map');
+  if (!(await has(page.say(lessonsDone(2, LESSONS.length))))) fault('the ticks of a progress code do not arrive on the map');
 }
 
 async function checkHome(page, code, fault) {
@@ -528,7 +581,7 @@ async function checkGlossary(page, address, fault) {
       if (row.y < 0 || row.y > page.viewportSize().height / 2) fault(`the search for «${typed}» leaves its result outside the screen`);
     }
   }
-  if (!(await page.locator('.found').innerText()).includes('सूची में नहीं है')) fault('a search without result says nothing');
+  if (!(await page.locator('.found').innerText()).includes(page.say({ hi: 'सूची में नहीं है', en: 'not in the list' }))) fault('a search without result says nothing');
   if (await page.locator('main h2:visible').count()) fault('a search without result leaves empty headings');
   await field.fill('डेल्टा');
   if ((await page.locator('.sign:visible').count()) !== 1) fault('the search does not find the symbol «डेल्टा»');
@@ -540,7 +593,7 @@ async function checkGlossary(page, address, fault) {
   if (!row || row.y < search.y + search.height - 1 || row.y > page.viewportSize().height / 2) fault('#tangent does not lead to the word');
 }
 
-// A missing address, however deep, shows 404.html. Its link leads home, also on a github.io address.
+// A missing address, however deep, shows 404.html. Its links lead home, also on a github.io address.
 async function checkMissing(context, origin, fault) {
   await context.route('https://someone.github.io/**', (route) => route.fulfill({ status: 404, contentType: 'text/html; charset=utf-8', body: read('404.html') }));
   const tab = await context.newPage();
@@ -549,16 +602,18 @@ async function checkMissing(context, origin, fault) {
     ['https://someone.github.io/Some-Site/a/b/c.html', 'https://someone.github.io/Some-Site/'],
   ]) {
     await tab.goto(address);
-    const link = tab.getByRole('link', { name: 'मुख्य पृष्ठ पर जाइए' });
-    const leads = (await link.count()) ? await link.evaluate((a) => a.href) : 'nowhere';
-    if (leads !== home) fault(`on ${address} the link home leads to ${leads}`);
+    for (const name of ['मुख्य पृष्ठ पर जाइए', 'Go to the home page']) {
+      const link = tab.getByRole('link', { name });
+      const leads = (await link.count()) ? await link.evaluate((a) => a.href) : 'nowhere';
+      if (leads !== home) fault(`on ${address} the link «${name}» leads to ${leads}`);
+    }
   }
   await tab.close();
 }
 
 /* ---------- one page, one way ---------- */
 
-async function tryPage(browser, origin, page, way) {
+async function tryPage(browser, origin, page, way, language) {
   const faults = [];
   const fault = (text) => faults.push(text);
   const context = await browser.newContext({
@@ -567,9 +622,11 @@ async function tryPage(browser, origin, page, way) {
   });
   // The players themselves are not tried here: an empty page stands in for YouTube.
   await context.route('https://www.youtube-nocookie.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<title>player</title>' }));
-  await context.addInitScript({ content: `window.badWords = ${badWords};` });
+  await context.addInitScript({ content: `window.badWords = ${badWords}; window.readPage = ${readPage};` });
+  if (language !== 'hi') await startIn(language, context); // Hindi needs no choice
   const tab = await context.newPage();
   tab.setDefaultTimeout(5000);
+  tab.say = (words) => words[language];
   const asked = [];
   tab.on('request', (r) => { if (!r.url().startsWith(origin) && !/^(data|blob):/.test(r.url())) asked.push(r.url()); });
   tab.on('response', (r) => { if (r.status() >= 400 && page.path !== '404.html') fault(`${r.url()} answers ${r.status()}`); });
@@ -577,7 +634,7 @@ async function tryPage(browser, origin, page, way) {
   tab.on('console', (m) => { if (['error', 'warning'].includes(m.type())) fault(`console: ${m.text()}`); });
 
   const address = `${origin}${BASE}${page.path}`;
-  const shot = (name, full) => tab.screenshot({ path: `${SHOTS}${page.path.replace(/\/?index\.html$/, '').replaceAll('/', '-') || 'home'}-${way.name}-${name}.png`, fullPage: full });
+  const shot = (name, full) => tab.screenshot({ path: `${SHOTS}${page.path.replace(/\/?index\.html$/, '').replaceAll('/', '-') || 'home'}-${way.name}-${language}-${name}.png`, fullPage: full });
   const code = await codeOf(page);
   const isHome = page.path === 'index.html';
   try {
@@ -588,6 +645,7 @@ async function tryPage(browser, origin, page, way) {
     await checkWidth(tab, way, fault);
     await checkTargets(tab, fault);
     await checkTexts(tab, fault);
+    await checkLanguage(tab, language, fault, { withReload: true });
     await checkHead(tab, way, fault);
     await checkExperiment(tab, way, way.phone ? await context.newCDPSession(tab) : null, fault);
     await checkSmallPieces(tab, fault);
@@ -599,12 +657,13 @@ async function tryPage(browser, origin, page, way) {
     await checkPractice(tab, code, fault);
     await checkQuiz(tab, fault);
     if (way.theme === 'dark') await checkWords(tab, fault); // again, now that every graph is open
+    await checkLanguage(tab, language, fault); // again, now that every answer is open
     await checkTargets(tab, fault);
     await checkWidth(tab, way, fault);
     await tab.evaluate(() => scrollTo(0, 0));
     await shot('2-tried', true);
     await checkVideos(tab, asked, fault);
-    if (way.name === 'phone-light') await checkLinks(tab, fault);
+    if (way.name === 'phone-light' && language === 'hi') await checkLinks(tab, fault);
     if (isHome) await checkReturn(tab, fault);
     if (page.path.startsWith('lessons/')) {
       await tab.reload({ waitUntil: 'networkidle' });
@@ -630,23 +689,27 @@ try {
   process.exit(3);
 }
 
+// The words after the command choose languages, screens and pages. What they do not speak of is tried whole.
 const words = process.argv.slice(2);
-const isWay = (word) => WAYS.some((way) => way.name.includes(word));
-const ways = WAYS.filter((way) => !words.some(isWay) || words.some((word) => way.name.includes(word)));
-const nameOf = (page) => (page.path === 'index.html' ? 'home' : page.path);
-const pages = allPages().filter((page) => words.every(isWay) || words.some((word) => !isWay(word) && nameOf(page).includes(word)));
+function chosen(all, fits) {
+  const found = all.filter((one) => words.some((word) => fits(one, word)));
+  return found.length ? found : all;
+}
+const languages = chosen(LANGUAGES, (language, word) => language === word);
+const ways = chosen(WAYS, (way, word) => way.name.includes(word));
+const pages = chosen(allPages(), (page, word) => !LANGUAGES.includes(word) && (page.path === 'index.html' ? 'home' : page.path).includes(word));
 await mkdir(SHOTS, { recursive: true });
 const server = await startServer(0);
 const origin = `http://localhost:${server.address().port}`;
 const browser = await chromium.launch();
-const jobs = pages.flatMap((page) => ways.map((way) => ({ page, way })));
+const jobs = pages.flatMap((page) => ways.flatMap((way) => languages.map((language) => ({ page, way, language }))));
 let bad = 0;
 
 async function work() {
   for (let job = jobs.shift(); job; job = jobs.shift()) {
-    const faults = await tryPage(browser, origin, job.page, job.way);
+    const faults = await tryPage(browser, origin, job.page, job.way, job.language);
     if (faults.length) bad += 1;
-    console.log(`${faults.length ? 'FAULT' : 'ok   '} ${job.page.path} ${job.way.name}${faults.map((text) => `\n      ${text}`).join('')}`);
+    console.log(`${faults.length ? 'FAULT' : 'ok   '} ${job.page.path} ${job.way.name} ${job.language}${faults.map((text) => `\n      ${text}`).join('')}`);
   }
 }
 await Promise.all(Array.from({ length: AT_ONCE }, work));

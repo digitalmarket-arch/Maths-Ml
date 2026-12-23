@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>नमूना पृष्ठ | गणित मार्ग</title>
-  <meta name="description" content="पाठों में काम आने वाला हर भाग यहाँ एक बार दिखता है।">
+  <title data-en="Sample page | Ganit Marg">नमूना पृष्ठ | गणित मार्ग</title>
+  <meta name="description" content="पाठों में काम आने वाला हर भाग यहाँ एक बार दिखता है। · Every part that the lessons use is shown here once.">
   <script src="../../assets/js/theme-first.js"></script>
   <link rel="preload" href="../../assets/fonts/Mukta-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/site.css">
@@ -21,6 +21,7 @@
   <link rel="modulepreload" href="../../assets/js/ui/formula.js">
   <link rel="modulepreload" href="../../assets/js/ui/guess.js">
   <link rel="modulepreload" href="../../assets/js/ui/html.js">
+  <link rel="modulepreload" href="../../assets/js/ui/language.js">
   <link rel="modulepreload" href="../../assets/js/ui/link.js">
   <link rel="modulepreload" href="../../assets/js/ui/modelmap.js">
   <link rel="modulepreload" href="../../assets/js/ui/motion.js">
@@ -41,25 +42,43 @@
   <script type="module" src="kit.js"></script>
 </head>
 <body>
-  <header id="site-head"><a class="site-name" href="../../index.html">गणित मार्ग</a></header>
+  <header id="site-head"><a class="site-name" href="../../index.html"><span class="hi">गणित मार्ग</span><span class="en">Ganit Marg</span></a></header>
   <main>
-    <h1>नमूना पृष्ठ</h1>
-    <p>पाठों में काम आने वाला हर भाग यहाँ एक बार दिखता है। इस पृष्ठ से हम रंग, अक्षर और बटन जाँचते हैं।</p>
+    <h1><span class="hi">नमूना पृष्ठ</span><span class="en">Sample page</span></h1>
+    <p>
+      <span class="hi">पाठों में काम आने वाला हर भाग यहाँ एक बार दिखता है। इस पृष्ठ से हम रंग, अक्षर और बटन जाँचते हैं।</span>
+      <span class="en">Every part that the lessons use is shown here once. We use this page to check colours, letters and buttons.</span>
+    </p>
 
     <details class="remind">
-      <summary>याद कीजिए: ढाल किसे कहते हैं?</summary>
-      <p>सीधी रेखा पर x को <span data-n="one">1</span> बढ़ाइए। y जितना बदले, वही ढाल है।</p>
-      <p><a data-lesson="1-2">पूरा पाठ: 1.2</a></p>
+      <summary><span class="hi">याद कीजिए: ढाल किसे कहते हैं?</span><span class="en">Remember: what is slope?</span></summary>
+      <p>
+        <span class="hi">सीधी रेखा पर x को <span data-n="one">1</span> बढ़ाइए। y जितना बदले, वही ढाल है।</span>
+        <span class="en">Increase x by <span data-n="one">1</span> on a straight line. The change in y is the slope.</span>
+      </p>
+      <p><a data-lesson="1-2"><span class="hi">पूरा पाठ: 1.2</span><span class="en">Full lesson: 1.2</span></a></p>
     </details>
 
     <section class="piece" id="prashna">
-      <h2>प्रश्न और अनुमान</h2>
+      <h2><span class="hi">प्रश्न और अनुमान</span><span class="en">Question and guess</span></h2>
       <div class="guess-question">
-        <p>x = <span data-n="two">2</span> पर रेखा की ऊँचाई कितनी है?</p>
+        <p>
+          <span class="hi">x = <span data-n="two">2</span> पर रेखा की ऊँचाई कितनी है?</span>
+          <span class="en">How high is the line at x = <span data-n="two">2</span>?</span>
+        </p>
         <div class="guess-buttons">
-          <button class="button" type="button" value="2"><span data-n="two">2</span> खाने</button>
-          <button class="button" type="button" value="3"><span data-n="y">3</span> खाने</button>
-          <button class="button" type="button" value="4"><span data-n="four">4</span> खाने</button>
+          <button class="button" type="button" value="2">
+            <span class="hi"><span data-n="two">2</span> खाने</span>
+            <span class="en"><span data-n="two">2</span> squares</span>
+          </button>
+          <button class="button" type="button" value="3">
+            <span class="hi"><span data-n="y">3</span> खाने</span>
+            <span class="en"><span data-n="y">3</span> squares</span>
+          </button>
+          <button class="button" type="button" value="4">
+            <span class="hi"><span data-n="four">4</span> खाने</span>
+            <span class="en"><span data-n="four">4</span> squares</span>
+          </button>
         </div>
       </div>
     </section>
@@ -69,124 +88,205 @@
         <div class="readouts">
           <div>
             <p><span class="is-input">x: <span data-live="x">2</span></span> · <span class="is-output">y: <span data-live="y">3</span></span></p>
-            <p><span class="is-slope">ढाल: <span data-live="slope">1</span></span> · <span class="is-error">त्रुटि: <span data-live="gap">2</span></span></p>
+            <p>
+              <span class="hi"><span class="is-slope">ढाल: <span data-live="slope">1</span></span> · <span class="is-error">त्रुटि: <span data-live="gap">2</span></span></span>
+              <span class="en"><span class="is-slope">Slope: <span data-live="slope">1</span></span> · <span class="is-error">Error: <span data-live="gap">2</span></span></span>
+            </p>
           </div>
         </div>
-        <div class="stage" role="group" aria-label="एक सीधी रेखा, उस पर बिंदु x, और उससे दूर एक बिंदु">
+        <div class="stage" role="group" aria-label="एक सीधी रेखा, उस पर बिंदु x, और उससे दूर एक बिंदु" data-en-aria-label="A straight line, a point x on it, and a dot away from it">
           <svg class="picture"></svg>
-          <p class="stage-wait">प्रयोग नहीं चल रहा? पृष्ठ को फिर से खोलिए। इसे वेबसाइट के पते से खोलना है, फ़ाइल पर दो बार क्लिक करके नहीं।</p>
+          <p class="stage-wait">
+            <span class="hi">प्रयोग नहीं चल रहा? पृष्ठ को फिर से खोलिए। इसे वेबसाइट के पते से खोलना है, फ़ाइल पर दो बार क्लिक करके नहीं।</span>
+            <span class="en">Is the experiment not running? Open the page again. Open it from the website’s address, not from a file on your computer.</span>
+          </p>
         </div>
         <div class="controls"><div id="weights"></div></div>
       </div>
 
       <div class="lab-text">
         <section class="piece" id="prayog">
-          <h2>कार्य</h2>
+          <h2><span class="hi">कार्य</span><span class="en">Tasks</span></h2>
           <div id="slider"></div>
           <ol class="tasks">
             <li data-task>
-              <p>x को <span data-n="target">5</span> पर रखिए।</p>
-              <p class="hint-line">नीला गोला पकड़कर खिसकाइए।</p>
-              <p class="done-line">x अब <span data-n="target">5</span> पर है।</p>
+              <p><span class="hi">x को <span data-n="target">5</span> पर रखिए।</span><span class="en">Put x at <span data-n="target">5</span>.</span></p>
+              <p class="hint-line"><span class="hi">नीला गोला पकड़कर खिसकाइए।</span><span class="en">Hold the blue ring and move it.</span></p>
+              <p class="done-line">
+                <span class="hi">x अब <span data-n="target">5</span> पर है।</span>
+                <span class="en">x is now at <span data-n="target">5</span>.</span>
+              </p>
             </li>
             <li data-task>
-              <p>नीचे सबसे बड़ी ढाल चुनेंगे। वह कितनी होगी? पहले चुनिए, फिर जाँचिए।</p>
-              <div class="chips" data-predict role="radiogroup" aria-label="आपका अनुमान">
+              <p>
+                <span class="hi">नीचे सबसे बड़ी ढाल चुनेंगे। वह कितनी होगी? पहले चुनिए, फिर जाँचिए।</span>
+                <span class="en">Next you will choose the largest slope below. How large will it be? Choose first, then check.</span>
+              </p>
+              <div class="chips" data-predict role="radiogroup" aria-label="आपका अनुमान" data-en-aria-label="Your guess">
                 <label class="chip"><input type="radio" name="guess-2" value="2"><span data-n="two">2</span></label>
                 <label class="chip"><input type="radio" name="guess-2" value="4"><span data-n="four">4</span></label>
               </div>
-              <p class="hint-line">चित्र के नीचे सबसे दाईं ओर का बटन दबाइए।</p>
-              <p class="done-line" data-when="2">ढाल <span data-n="two">2</span> है<span class="as-chosen">, जैसा आपने चुना था</span>।</p>
-              <p class="done-line" data-when="4">ढाल <span data-n="two">2</span> निकली, <span data-n="four">4</span> नहीं।</p>
+              <p class="hint-line">
+                <span class="hi">चित्र के नीचे सबसे दाईं ओर का बटन दबाइए।</span>
+                <span class="en">Press the button farthest to the right under the picture.</span>
+              </p>
+              <p class="done-line" data-when="2">
+                <span class="hi">ढाल <span data-n="two">2</span> है<span class="as-chosen">, जैसा आपने चुना था</span>।</span>
+                <span class="en">The slope is <span data-n="two">2</span><span class="as-chosen">, as you chose</span>.</span>
+              </p>
+              <p class="done-line" data-when="4">
+                <span class="hi">ढाल <span data-n="two">2</span> निकली, <span data-n="four">4</span> नहीं।</span>
+                <span class="en">The slope came out as <span data-n="two">2</span>, not <span data-n="four">4</span>.</span>
+              </p>
             </li>
             <li data-task>
-              <p><span data-term="error">त्रुटि</span> को <span data-n="zero">0</span> तक लाइए।</p>
-              <p class="hint-line">नारंगी हीरे को ऊपर-नीचे खिसकाइए, या काले बिंदु को।</p>
-              <p class="done-line">रेखा अब बिंदु से होकर जाती है।</p>
+              <p>
+                <span class="hi"><span data-term="error">त्रुटि</span> को <span data-n="zero">0</span> तक लाइए।</span>
+                <span class="en">Bring the <span data-term="error">error</span> down to <span data-n="zero">0</span>.</span>
+              </p>
+              <p class="hint-line">
+                <span class="hi">नारंगी हीरे को ऊपर-नीचे खिसकाइए, या काले बिंदु को।</span>
+                <span class="en">Move the orange diamond up or down, or the black dot.</span>
+              </p>
+              <p class="done-line"><span class="hi">रेखा अब बिंदु से होकर जाती है।</span><span class="en">The line now goes through the dot.</span></p>
             </li>
           </ol>
         </section>
 
         <section class="piece" id="kya-hua">
-          <h2>चरण</h2>
+          <h2><span class="hi">चरण</span><span class="en">Steps</span></h2>
           <div class="stepper">
             <ol class="step-texts">
-              <li>हर x पर रेखा एक y देती है। नीला गोला इनपुट है, हरा वर्ग आउटपुट।</li>
               <li>
-                <p>अब x = <span data-n="four">4</span> है और ढाल <span data-n="one">1</span> है। y कितना है?</p>
-                <p class="after-answer">रेखा <span data-n="one">1</span> से आरंभ हुई और <span data-n="four">4</span> खाने चढ़ी। इसलिए y = <span data-n="five">5</span> है।</p>
+                <span class="hi">हर x पर रेखा एक y देती है। नीला गोला इनपुट है, हरा वर्ग आउटपुट।</span>
+                <span class="en">For every x the line gives one y. The blue ring is the input, the green square is the output.</span>
               </li>
-              <li>लाल डंडी बताती है कि रेखा बिंदु से कितनी दूर है। इसे <span data-term="error">त्रुटि</span> कहते हैं।</li>
+              <li>
+                <p>
+                  <span class="hi">अब x = <span data-n="four">4</span> है और ढाल <span data-n="one">1</span> है। y कितना है?</span>
+                  <span class="en">Now x = <span data-n="four">4</span> and the slope is <span data-n="one">1</span>. What is y?</span>
+                </p>
+                <p class="after-answer">
+                  <span class="hi">रेखा <span data-n="one">1</span> से आरंभ हुई और <span data-n="four">4</span> खाने चढ़ी। इसलिए y = <span data-n="five">5</span> है।</span>
+                  <span class="en">The line started at <span data-n="one">1</span> and climbed <span data-n="four">4</span> squares. So y = <span data-n="five">5</span>.</span>
+                </p>
+              </li>
+              <li>
+                <span class="hi">लाल डंडी बताती है कि रेखा बिंदु से कितनी दूर है। इसे <span data-term="error">त्रुटि</span> कहते हैं।</span>
+                <span class="en">The red bar tells how far the line is from the dot. This is called the <span data-term="error">error</span>.</span>
+              </li>
             </ol>
           </div>
         </section>
 
         <section class="piece" id="sutra">
-          <h2>सूत्र</h2>
-          <div class="formula" data-tex="\out{y} = \prm{w}\,\inp{x} + \prm{b}" data-read="वाई बराबर डब्ल्यू एक्स धन बी"></div>
-          <p><strong>ऐसे पढ़िए:</strong> वाई बराबर डब्ल्यू एक्स धन बी।</p>
-          <h3>इन संख्याओं के साथ</h3>
-          <div class="formula" data-tex="\out{\val{y}{3}} = \prm{\val{w}{1}} \times \inp{\val{x}{2}} + \prm{\val{b}{1}}" data-read="ऊपर वाला सूत्र, आपकी संख्याओं के साथ"></div>
-          <div class="formula" data-tex="\slp{\hi{औसत ढाल}} = \dfrac{\out{y_2} - \out{y_1}}{\inp{x_2} - \inp{x_1}}" data-read="औसत ढाल बराबर: ऊपर वाई दो ऋण वाई एक, नीचे एक्स दो ऋण एक्स एक"></div>
+          <h2><span class="hi">सूत्र</span><span class="en">Formula</span></h2>
+          <div class="formula" data-tex="\out{y} = \prm{w}\,\inp{x} + \prm{b}" data-read="वाई बराबर डब्ल्यू एक्स धन बी" data-en-read="y equals w x plus b"></div>
+          <p>
+            <span class="hi"><strong>ऐसे पढ़िए:</strong> वाई बराबर डब्ल्यू एक्स धन बी।</span>
+            <span class="en"><strong>Read it like this:</strong> y equals w x plus b.</span>
+          </p>
+          <h3><span class="hi">इन संख्याओं के साथ</span><span class="en">With these numbers</span></h3>
+          <div class="formula" data-tex="\out{\val{y}{3}} = \prm{\val{w}{1}} \times \inp{\val{x}{2}} + \prm{\val{b}{1}}" data-read="ऊपर वाला सूत्र, आपकी संख्याओं के साथ" data-en-read="the formula above, with your numbers"></div>
+          <div class="formula" data-tex="\slp{\hi{औसत ढाल}} = \dfrac{\out{y_2} - \out{y_1}}{\inp{x_2} - \inp{x_1}}" data-en-tex="\slp{\two{average}{slope}} = \dfrac{\out{y_2} - \out{y_1}}{\inp{x_2} - \inp{x_1}}" data-read="औसत ढाल बराबर: ऊपर वाई दो ऋण वाई एक, नीचे एक्स दो ऋण एक्स एक" data-en-read="average slope equals y two minus y one, divided by x two minus x one"></div>
         </section>
       </div>
     </div>
 
     <section class="piece" id="haath-se">
-      <h2>हाथ से</h2>
+      <h2><span class="hi">हाथ से</span><span class="en">By hand</span></h2>
       <div class="example">
-        <p>रेखा की ढाल <span data-n="one">1</span> है। वह <span data-n="one">1</span> से आरंभ होती है। x = <span data-n="four">4</span> पर y निकालिए।</p>
+        <p>
+          <span class="hi">रेखा की ढाल <span data-n="one">1</span> है। वह <span data-n="one">1</span> से आरंभ होती है। x = <span data-n="four">4</span> पर y निकालिए।</span>
+          <span class="en">A line has slope <span data-n="one">1</span>. It starts at <span data-n="one">1</span>. Find y at x = <span data-n="four">4</span>.</span>
+        </p>
         <ol class="example-lines">
-          <li>ढाल × x: <span data-n="one">1</span> × <span data-n="four">4</span> = <span data-n="four">4</span></li>
-          <li>अब <span data-n="one">1</span> जोड़िए: <span data-n="four">4</span> + <span data-n="one">1</span> = <span data-n="five">5</span></li>
+          <li>
+            <span class="hi">ढाल × x: <span data-n="one">1</span> × <span data-n="four">4</span> = <span data-n="four">4</span></span>
+            <span class="en">slope × x: <span data-n="one">1</span> × <span data-n="four">4</span> = <span data-n="four">4</span></span>
+          </li>
+          <li>
+            <span class="hi">अब <span data-n="one">1</span> जोड़िए: <span data-n="four">4</span> + <span data-n="one">1</span> = <span data-n="five">5</span></span>
+            <span class="en">Now add <span data-n="one">1</span>: <span data-n="four">4</span> + <span data-n="one">1</span> = <span data-n="five">5</span></span>
+          </li>
         </ol>
       </div>
       <div class="practice">
-        <h3>अभ्यास</h3>
-        <p>एक रेखा <span data-q="b">1</span> से आरंभ होती है। x = <span data-q="x">3</span> पर उसका y देखिए। उसकी ढाल <span data-q="w">2</span> है।</p>
+        <h3><span class="hi">अभ्यास</span><span class="en">Practice</span></h3>
+        <p>
+          <span class="hi">एक रेखा <span data-q="b">1</span> से आरंभ होती है। x = <span data-q="x">3</span> पर उसका y देखिए। उसकी ढाल <span data-q="w">2</span> है।</span>
+          <span class="en">A line starts at <span data-q="b">1</span>. Look at its y at x = <span data-q="x">3</span>. Its slope is <span data-q="w">2</span>.</span>
+        </p>
         <div class="part" data-part="a">
-          <p>(क) y कितना है?</p>
-          <p data-reply="no-b"><span data-q="product">6</span> तो केवल ढाल × x है। <span data-q="b">1</span> जोड़ना शेष है।</p>
-          <p data-reply="other">फिर प्रयास कीजिए: पहले गुणा कीजिए, फिर जोड़िए।</p>
+          <p><span class="hi">(क) y कितना है?</span><span class="en">(a) How much is y?</span></p>
+          <p data-reply="no-b">
+            <span class="hi"><span data-q="product">6</span> तो केवल ढाल × x है। <span data-q="b">1</span> जोड़ना शेष है।</span>
+            <span class="en"><span data-q="product">6</span> is only slope × x. <span data-q="b">1</span> still has to be added.</span>
+          </p>
+          <p data-reply="other">
+            <span class="hi">फिर प्रयास कीजिए: पहले गुणा कीजिए, फिर जोड़िए।</span>
+            <span class="en">Try again: multiply first, then add.</span>
+          </p>
         </div>
         <div class="part" data-part="b">
-          <p>(ख) ढाल कितनी है?</p>
-          <p data-reply="other">प्रश्न की अंतिम पंक्ति फिर से पढ़िए।</p>
+          <p><span class="hi">(ख) ढाल कितनी है?</span><span class="en">(b) What is the slope?</span></p>
+          <p data-reply="other">
+            <span class="hi">प्रश्न की अंतिम पंक्ति फिर से पढ़िए।</span>
+            <span class="en">Read the last line of the question again.</span>
+          </p>
         </div>
-        <p class="hint-line">पहले गुणा कीजिए, फिर जोड़िए।</p>
+        <p class="hint-line"><span class="hi">पहले गुणा कीजिए, फिर जोड़िए।</span><span class="en">Multiply first, then add.</span></p>
         <div class="solution">
-          <p><span data-q="w">2</span> × <span data-q="x">3</span> = <span data-q="product">6</span>, फिर <span data-q="product">6</span> + <span data-q="b">1</span> = <span data-q="y">7</span></p>
+          <p>
+            <span class="hi"><span data-q="w">2</span> × <span data-q="x">3</span> = <span data-q="product">6</span>, फिर <span data-q="product">6</span> + <span data-q="b">1</span> = <span data-q="y">7</span></span>
+            <span class="en"><span data-q="w">2</span> × <span data-q="x">3</span> = <span data-q="product">6</span>, then <span data-q="product">6</span> + <span data-q="b">1</span> = <span data-q="y">7</span></span>
+          </p>
         </div>
       </div>
     </section>
 
     <section class="piece" id="ai-mein">
-      <h2>मॉडल का मानचित्र</h2>
+      <h2><span class="hi">मॉडल का मानचित्र</span><span class="en">Map of the model</span></h2>
       <div data-lit="slopes"></div>
     </section>
 
     <section class="piece" id="video">
-      <h2>वीडियो</h2>
+      <h2><span class="hi">वीडियो</span><span class="en">Videos</span></h2>
       <div class="video" data-video="9vKqVkMQHKk"></div>
     </section>
 
     <section class="piece" id="jaanch">
-      <h2>जाँच</h2>
+      <h2><span class="hi">जाँच</span><span class="en">Check</span></h2>
       <div class="question" data-question>
-        <p>सपाट रेखा की ढाल कितनी होती है?</p>
+        <p><span class="hi">सपाट रेखा की ढाल कितनी होती है?</span><span class="en">What is the slope of a flat line?</span></p>
         <ul class="options">
-          <li><button class="option" type="button"><span data-n="one">1</span></button><p class="why">ढाल <span data-n="one">1</span> वाली रेखा ऊपर चढ़ती है, वह सपाट नहीं है।</p></li>
-          <li><button class="option" type="button" data-right><span data-n="zero">0</span></button><p class="why">x बढ़ने पर y नहीं बदलता, इसलिए ढाल <span data-n="zero">0</span> है।</p></li>
+          <li><button class="option" type="button"><span data-n="one">1</span></button><p class="why">
+            <span class="hi">ढाल <span data-n="one">1</span> वाली रेखा ऊपर चढ़ती है, वह सपाट नहीं है।</span>
+            <span class="en">A line with slope <span data-n="one">1</span> goes up, so it is not flat.</span>
+          </p></li>
+          <li><button class="option" type="button" data-right><span data-n="zero">0</span></button><p class="why">
+            <span class="hi">x बढ़ने पर y नहीं बदलता, इसलिए ढाल <span data-n="zero">0</span> है।</span>
+            <span class="en">As x grows, y does not change, so the slope is <span data-n="zero">0</span>.</span>
+          </p></li>
         </ul>
       </div>
     </section>
 
     <section class="piece" id="rang">
-      <h2>रंग और चिह्न</h2>
+      <h2><span class="hi">रंग और चिह्न</span><span class="en">Colours and signs</span></h2>
       <p class="row" id="marks"></p>
       <p class="row" id="statuses"></p>
-      <p class="row"><button class="button primary" type="button">मुख्य बटन</button> <button class="button" type="button">दूसरा बटन</button> <button class="button" type="button" disabled>बंद बटन</button></p>
-      <p class="closing-line">हाथ की लिखावट: छोटी टिप्पणी और अंतिम पंक्ति के लिए।</p>
+      <p class="row"><button class="button primary" type="button"><span class="hi">मुख्य बटन</span><span class="en">Main button</span></button> <button class="button" type="button">
+        <span class="hi">दूसरा बटन</span>
+        <span class="en">Second button</span>
+      </button> <button class="button" type="button" disabled>
+        <span class="hi">बंद बटन</span>
+        <span class="en">Button switched off</span>
+      </button></p>
+      <p class="closing-line">
+        <span class="hi">हाथ की लिखावट: छोटी टिप्पणी और अंतिम पंक्ति के लिए।</span>
+        <span class="en">Handwriting: for short notes and closing lines.</span>
+      </p>
     </section>
   </main>
   <footer id="site-foot"></footer>

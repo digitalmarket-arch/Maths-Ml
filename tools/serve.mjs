@@ -11,6 +11,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const BASE = '/ganit-marg/';
 
+// Lets a page of the browser start in a language, as if the reader had chosen it on an earlier visit.
+export function startIn(language, context) {
+  return context.addInitScript((choice) => {
+    try {
+      localStorage.getItem('ganit-marg:language') ?? localStorage.setItem('ganit-marg:language', choice);
+    } catch { /* an empty page has no storage */ }
+  }, language);
+}
+
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

@@ -13,11 +13,11 @@ const withoutGender = (cell) => cell.replace(/ \((स्त्री|पुं)\
 test('every term is copied from part B', () => {
   const rows = new Map(planTable(text, 'B').map((row) => [row[0], row]));
   for (const term of TERMS) {
-    const [, english, hindi, gloss, , note, , , first] = rows.get(term.key) ?? assert.fail(`no row for ${term.key}`);
+    const [, english, hindi, gloss, , note, , , first, englishGloss, englishNote] = rows.get(term.key) ?? assert.fail(`no row for ${term.key}`);
     assert.equal(term.hindi, withoutGender(hindi));
     assert.ok(english.startsWith(term.english), `${term.key}: ${term.english}`);
-    assert.equal(term.gloss, gloss);
-    assert.equal(term.note ?? '', note.replace(' [care]', ''));
+    assert.deepEqual(term.gloss, { hi: gloss, en: englishGloss });
+    assert.deepEqual(term.note ?? { hi: '', en: '' }, { hi: note.replace(' [care]', ''), en: englishNote });
     assert.equal(term.first, first);
   }
 });
@@ -25,14 +25,16 @@ test('every term is copied from part B', () => {
 test('every symbol is copied from part D and every formula from part E', () => {
   const symbols = new Map(planTable(text, 'D').map((row) => [row[1], row]));
   for (const s of SYMBOLS) {
-    const [, , meaning, first] = symbols.get(s.say) ?? assert.fail(`no row that says «${s.say}»`);
-    assert.equal(s.meaning, meaning);
+    const [, , meaning, first, englishSay, englishMeaning] = symbols.get(s.say.hi) ?? assert.fail(`no row that says «${s.say.hi}»`);
+    assert.equal(s.say.en, englishSay);
+    assert.deepEqual(s.meaning, { hi: meaning, en: englishMeaning });
     assert.equal(s.first, first);
   }
   const formulas = new Map(planTable(text, 'E').map((row) => [row[1], row]));
   for (const f of FORMULAS) {
-    const [, , meaning] = formulas.get(f.say) ?? assert.fail(`no row that says «${f.say}»`);
-    assert.equal(f.meaning, meaning);
+    const [, , meaning, englishSay, englishMeaning] = formulas.get(f.say.hi) ?? assert.fail(`no row that says «${f.say.hi}»`);
+    assert.equal(f.say.en, englishSay);
+    assert.deepEqual(f.meaning, { hi: meaning, en: englishMeaning });
   }
 });
 

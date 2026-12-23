@@ -1,6 +1,7 @@
 // The glossary pop-up: a tap on <span data-term="derivative"> shows the word's plain meaning.
 import { termByKey } from '../../data/glossary.js';
 import { make, makeButton } from './html.js';
+import { language, onLanguage } from './language.js';
 import { pageAddress } from './link.js';
 import { WORDS } from './words.js';
 
@@ -29,18 +30,24 @@ function place() {
   box.style.top = `${top + scrollY}px`;
 }
 
-// Opens the pop-up of one word.
+// The name of a word in one language, marked for screen readers.
+function nameIn(term, lang) {
+  const name = make('span', '', lang === 'en' ? term.english : term.hindi);
+  name.lang = lang;
+  return name;
+}
+
+// Opens the pop-up of one word: its name in the reader's language, the same word in the other one, its meaning.
 function open(word) {
   const term = termByKey(word.dataset.term);
-  const english = make('span', 'term-english', term.english);
-  english.lang = 'en';
+  const [name, other] = language() === 'en' ? [nameIn(term, 'en'), nameIn(term, 'hi')] : [nameIn(term, 'hi'), nameIn(term, 'en')];
+  other.className = 'term-other';
 
-  box = make('div', 'term-box',
-    make('p', 'term-name', term.hindi, ' ', english),
-    make('p', 'term-gloss', term.gloss));
+  box = make('div', 'term-box', make('p', 'term-name', name, ' ', other), make('p', 'term-gloss', term.gloss));
   box.setAttribute('role', 'dialog');
-  box.setAttribute('aria-label', term.hindi);
-  if (term.heard) box.append(make('p', 'term-heard', `${WORDS.alsoHeard}: ${term.heard}`));
+  box.setAttribute('aria-label', name.textContent);
+  // Which other Hindi words a video may say helps only someone who learns in Hindi.
+  if (term.heard) box.append(make('p', 'term-heard hi', `${WORDS.alsoHeard.hi}: ${term.heard}`));
 
   const link = make('a', 'text-link', WORDS.glossary);
   link.href = pageAddress('glossary', term.key);
@@ -72,8 +79,9 @@ export function initTerms(root = document) {
   }
 }
 
-// Escape or a tap outside closes the pop-up.
+// Escape, a tap outside or another language closes the pop-up.
 export function closeTermsFromOutside() {
+  onLanguage(() => close());
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(true); });
   document.addEventListener('pointerdown', (event) => {
     if (box && !box.contains(event.target) && !opener.contains(event.target)) close();

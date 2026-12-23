@@ -1,6 +1,7 @@
 // The page shell: everything that every page of the site has.
 import { LESSONS, PAGES, lessonById } from '../../data/lessons.js';
-import { make, makeButton, prepareVoice } from './html.js';
+import { announce, make, makeButton, prepareVoice } from './html.js';
+import { language, pair, setInBoth, setLanguage } from './language.js';
 import { fillLinks, lessonAddress, mapAddress, pageAddress, siteAddress } from './link.js';
 import { lessMotion } from './motion.js';
 import { canStore, mark, summary } from './progress.js';
@@ -8,12 +9,21 @@ import { icon } from './svg.js';
 import { closeTermsFromOutside, initTerms } from './term.js';
 import { WORDS } from './words.js';
 
-// Remembers a small choice of the reader (theme, motion). An empty value forgets it.
+// Remembers a small choice of the reader (language, theme, motion). An empty value forgets it.
 function keep(key, value) {
   try {
     if (value) localStorage.setItem(`ganit-marg:${key}`, value);
     else localStorage.removeItem(`ganit-marg:${key}`);
   } catch { /* the choice then lasts only for this page */ }
+}
+
+// The remembered choice, or null.
+function kept(key) {
+  try {
+    return localStorage.getItem(`ganit-marg:${key}`);
+  } catch {
+    return null;
+  }
 }
 
 // Writes every computed number into its place in the text: <span data-n="key">.
@@ -40,10 +50,21 @@ export function tickRow(ticks, withNames = false) {
     const item = make('li', done ? 'is-done' : (seen ? 'is-seen' : ''),
       ...(done ? [icon('tick')] : [make('i', 'ring')]),
       make('span', withNames ? '' : 'only-read', name),
-      make('span', withNames && seen ? '' : 'only-read', ` ${seen && withNames ? `(${state})` : state}`));
+      make('span', withNames && seen ? '' : 'only-read', ...(seen && withNames ? [' (', state, ')'] : [' ', state])));
     row.append(item);
   }
   return row;
+}
+
+// The button that changes the language. It carries the name of the other language, written in that language.
+function languageButton() {
+  const button = makeButton('language-button', WORDS.otherLanguage, () => {
+    setLanguage(language() === 'en' ? 'hi' : 'en');
+    keep('language', language());
+    announce(WORDS.nowInLanguage);
+  });
+  button.querySelector('.hi').lang = 'en';
+  return button;
 }
 
 // The button that changes between the light and the dark theme.
@@ -56,8 +77,8 @@ function themeButton() {
   }, 'theme');
   function name() {
     const next = root.dataset.theme === 'dark' ? WORDS.light : WORDS.dark;
-    button.lastChild.textContent = next;
-    button.title = next;
+    button.lastChild.replaceWith(make('span', '', next));
+    setInBoth(button, 'title', next);
   }
   name();
   return button;
@@ -78,12 +99,12 @@ function motionSwitch() {
   return button;
 }
 
-// The header: site name (already in the page), where we are, theme, and a small menu.
+// The header: site name (already in the page), where we are, language, theme, and a small menu.
 function drawHead(lessonId) {
   const head = document.getElementById('site-head');
   if (lessonId) {
     const { part, number } = lessonById(lessonId);
-    head.append(make('p', 'crumb', `${WORDS.part} ${part} · ${WORDS.lesson} ${number}`));
+    head.append(make('p', 'crumb', pair((l) => `${WORDS.part[l]} ${part} · ${WORDS.lesson[l]} ${number}`)));
     let ticks = tickRow(summary().lessons[lessonId]);
     head.append(ticks);
     document.addEventListener('progress', () => {
@@ -96,7 +117,7 @@ function drawHead(lessonId) {
   map.href = mapAddress();
   const menu = make('nav', 'site-menu', map);
   menu.id = 'site-menu';
-  menu.setAttribute('aria-label', WORDS.menu);
+  setInBoth(menu, 'aria-label', WORDS.menu);
   const glossary = PAGES.find((page) => page.id === 'glossary');
   if (glossary.built) {
     const link = make('a', '', glossary.title);
@@ -122,7 +143,7 @@ function drawHead(lessonId) {
     setMenu(false);
     opener.focus();
   });
-  head.append(themeButton(), opener, menu);
+  head.append(languageButton(), themeButton(), opener, menu);
 }
 
 // The footer: links to the pages that are built.
@@ -136,13 +157,13 @@ function drawFoot() {
   const home = make('a', '', WORDS.home);
   home.href = siteAddress('index.html');
   const row = make('nav', 'foot-links', home, ...links);
-  row.setAttribute('aria-label', WORDS.site);
+  setInBoth(row, 'aria-label', WORDS.site);
   foot.append(row);
 }
 
 // One neighbour of a lesson: a link, or its name with «शीघ्र आ रहा है».
 function neighbour(lesson, name, side) {
-  const inside = [make('span', 'side', name), make('span', '', `${lesson.number} ${lesson.plain}`)];
+  const inside = [make('span', 'side', name), make('span', '', `${lesson.number} `, lesson.plain)];
   if (!lesson.built) return make('p', `neighbour ${side}`, ...inside, make('span', 'soon', WORDS.comingSoon));
   const link = make('a', `neighbour ${side}`, ...inside);
   link.href = lessonAddress(lesson.id);
@@ -155,7 +176,7 @@ function drawNeighbours(lessonId) {
   const home = make('a', 'neighbour home', WORDS.home);
   home.href = siteAddress('index.html');
   const row = make('nav', 'neighbours');
-  row.setAttribute('aria-label', `${WORDS.previousLesson}, ${WORDS.nextLesson}`);
+  setInBoth(row, 'aria-label', pair((l) => `${WORDS.previousLesson[l]}, ${WORDS.nextLesson[l]}`));
   if (LESSONS[here - 1]) row.append(neighbour(LESSONS[here - 1], WORDS.previousLesson, 'before'));
   row.append(home);
   if (LESSONS[here + 1]) row.append(neighbour(LESSONS[here + 1], WORDS.nextLesson, 'after'));
@@ -216,6 +237,10 @@ function tellAboutStorage() {
 
 // Sets up the shell. lessonId: only on lesson pages; numbers: the texts for the data-n places.
 export function initPage({ lessonId = null, numbers = {} } = {}) {
+  setLanguage(language()); // theme-first.js has chosen it: now the attributes follow
+  addEventListener('pageshow', (event) => { // back to a page that the browser had kept: the choice may be a new one
+    if (event.persisted && (kept('language') ?? language()) !== language()) setLanguage(kept('language'));
+  });
   prepareVoice();
   fillNumbers(numbers);
   fillLinks();
