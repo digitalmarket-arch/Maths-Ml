@@ -224,7 +224,7 @@ Stage 1
 - [x] 1b Shared pieces and «नमूना पृष्ठ» (`pages/kit/`)
 - [x] 1c Lesson 2.1
 - [x] 1d Home page: machine, doors, map
-- [ ] 1e «शब्दावली और प्रतीक», `404.html`, `README.md`, publishing
+- [x] 1e «शब्दावली और प्रतीक», `404.html`, `README.md`, publishing
 
 Stage 2
 - [ ] «आरंभ से पहले»
@@ -293,3 +293,8 @@ The builder adds one line here for each place where the plan was wrong and what 
 - Stage 1, `plan/0-shared.md` 12: the line «पिछली बार आप … पर रुके थे» stands at the top of the page, not above the map: one tap instead of a long scroll.
 - Stage 1, `plan/0-shared.md` 12: words that the page needs but the plan did not have were written and are now in section 12: what त्रुटि, w and b are, the texts of the three tasks, the line above the doors, the notes at the map, the box «प्रगति कोड».
 - Stage 1, `plan/0-shared.md` 2: the home page has code of its own, so it got a folder, `home/`, built like a lesson (numbers apart from drawing, with tests).
+- Stage 1, `plan/0-shared.md` 5: the table of shared pieces now shows the calls of the finished code. A few small files were added so that each file keeps one job (`lesson-page.js`, `guess.js`, `readout.js`, `link.js`, `html.js`). `remind.js` was not needed: a `<details>` card opens without a script.
+- Stage 1, `plan/0-shared.md` 7: `lesson.js` also gives `readings` (the live numbers) and `STEPS`; three more kinds of number places exist (`data-live`, `data-q`, `data-time`), all of them compared with the code by the tests.
+- Stage 1, `plan/0-shared.md` 11: the progress code has 24 signs, not about 21. The last two notice a slip in typing.
+- Stage 1, `plan/2-calculus.md` 2.1: the plain meaning of हानि now reads as in the glossary, which decides.
+- Stage 1, `plan/glossary.md` C: the words that the interface needed and the list did not have were added at its end (search, menu, progress code, model map).

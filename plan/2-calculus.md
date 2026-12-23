@@ -203,7 +203,7 @@ Model map with the station `slopes` lit.
 > ढाल ऊपर की ओर हो, तो प्राचल घटाया जाता है। ढाल नीचे की ओर हो, तो बढ़ाया जाता है। ढाल जितनी बड़ी, परिवर्तन उतना बड़ा।
 > मुख्य पृष्ठ की मशीन में «w की ढाल» और «b की ढाल» यही अवकलज हैं।
 
-The last sentence links to the home page. Plain meanings at first use come through the glossary pop-ups: प्राचल «मॉडल की सीखी जाने वाली संख्या», हानि «एक संख्या जो बताती है कि मॉडल कितना चूका».
+The last sentence links to the home page. Plain meanings at first use come through the glossary pop-ups: प्राचल «मॉडल की सीखी जाने वाली संख्या», हानि «उत्तर कितना बुरा, इसकी एक संख्या».
 
 ### 7. Videos (वीडियो)
 

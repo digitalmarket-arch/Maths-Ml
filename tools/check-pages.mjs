@@ -6,11 +6,12 @@
 import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { FORMULAS, SYMBOLS, TERMS } from '../assets/data/glossary.js';
 import { LESSONS } from '../assets/data/lessons.js';
 import { toCode } from '../assets/js/ui/progress.js';
 import { writeGiven } from '../assets/js/ui/practice.js';
 import { WORDS } from '../assets/js/ui/words.js';
-import { ROOT, allPages, codeOf } from '../tests/pages.js';
+import { ROOT, allPages, codeOf, read } from '../tests/pages.js';
 import { BASE, startServer } from './serve.mjs';
 
 const SHOTS = fileURLToPath(new URL('shots/', ROOT));
@@ -287,6 +288,8 @@ async function checkSmallPieces(page, fault) {
   const box = await page.locator('.term-box').boundingBox();
   const width = page.viewportSize().width;
   if (!box || box.x < 0 || box.x + box.width > width) fault('the glossary pop-up does not fit on the screen');
+  const link = await page.locator('.term-box a').evaluate((a) => a.href);
+  if (!link.endsWith(`${BASE}pages/glossary/index.html#${await word.getAttribute('data-term')}`)) fault(`the glossary pop-up leads to ${link}`);
   await page.keyboard.press('Escape');
   if (await page.locator('.term-box').count()) fault('Escape does not close the glossary pop-up');
 }
@@ -434,6 +437,57 @@ async function checkHome(page, code, fault) {
   await checkMap(page, fault);
 }
 
+/* ---------- the glossary, and an address that does not exist ---------- */
+
+// Every word and symbol is there, the search keeps only what fits, and #tangent leads to that word.
+async function checkGlossary(page, address, fault) {
+  const words = () => page.locator('.word:visible').evaluateAll((all) => all.map((e) => e.id).sort().join(' '));
+  const everything = TERMS.map((term) => term.key).sort().join(' ');
+  const field = page.getByRole('searchbox');
+  if ((await words()) !== everything) fault('the page does not show every word of the glossary');
+  if ((await page.locator('.sign').count()) !== SYMBOLS.length) fault('the page does not show every symbol');
+  if ((await page.locator('.whole-formula').count()) !== FORMULAS.length) fault('the page does not show every formula');
+
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  if ((await page.locator('.search').boundingBox()).y < -1) fault('the search field does not follow the reader down the page');
+  for (const [typed, wanted] of [['slope', 'slope'], ['स्लोप', 'slope'], ['रेखा', 'secant tangent'], ['डेल्टा', ''], ['zzz', '']]) {
+    await field.fill('');
+    await field.focus();
+    await page.keyboard.type(typed);
+    if ((await words()) !== wanted) fault(`the search for «${typed}» finds «${await words()}»`);
+    if (wanted) {
+      const row = await page.locator('.word:visible').first().boundingBox();
+      if (row.y < 0 || row.y > page.viewportSize().height / 2) fault(`the search for «${typed}» leaves its result outside the screen`);
+    }
+  }
+  if (!(await page.locator('.found').innerText()).includes('सूची में नहीं है')) fault('a search without result says nothing');
+  if (await page.locator('main h2:visible').count()) fault('a search without result leaves empty headings');
+  await field.fill('डेल्टा');
+  if ((await page.locator('.sign:visible').count()) !== 1) fault('the search does not find the symbol «डेल्टा»');
+  await field.fill('');
+  if ((await words()) !== everything) fault('an empty search does not bring all words back');
+
+  await page.goto(`${address}#tangent`, { waitUntil: 'networkidle' });
+  const [row, search] = [await page.locator('.word.is-wanted#tangent').boundingBox(), await page.locator('.search').boundingBox()];
+  if (!row || row.y < search.y + search.height - 1 || row.y > page.viewportSize().height / 2) fault('#tangent does not lead to the word');
+}
+
+// A missing address, however deep, shows 404.html. Its link leads home, also on a github.io address.
+async function checkMissing(context, origin, fault) {
+  await context.route('https://someone.github.io/**', (route) => route.fulfill({ status: 404, contentType: 'text/html; charset=utf-8', body: read('404.html') }));
+  const tab = await context.newPage();
+  for (const [address, home] of [
+    [`${origin}${BASE}lessons/9-9-nothing/deeper/index.html`, `${origin}/`],
+    ['https://someone.github.io/Some-Site/a/b/c.html', 'https://someone.github.io/Some-Site/'],
+  ]) {
+    await tab.goto(address);
+    const link = tab.getByRole('link', { name: 'मुख्य पृष्ठ पर जाइए' });
+    const leads = (await link.count()) ? await link.evaluate((a) => a.href) : 'nowhere';
+    if (leads !== home) fault(`on ${address} the link home leads to ${leads}`);
+  }
+  await tab.close();
+}
+
 /* ---------- one page, one way ---------- */
 
 async function tryPage(browser, origin, page, way) {
@@ -469,6 +523,8 @@ async function tryPage(browser, origin, page, way) {
     await checkExperiment(tab, way.phone ? await context.newCDPSession(tab) : null, fault);
     await checkSmallPieces(tab, fault);
     if (isHome) await checkHome(tab, code, fault);
+    if (page.path === 'pages/glossary/index.html') await checkGlossary(tab, address, fault);
+    if (page.path === '404.html') await checkMissing(context, origin, fault);
     await checkTasks(tab, fault);
     await checkSteps(tab, fault);
     await checkPractice(tab, code, fault);

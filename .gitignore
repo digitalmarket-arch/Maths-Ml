@@ -1,2 +1,3 @@
-# Pictures made by tools/check-pages.mjs
+# Pictures made by tools/check-pages.mjs, and the browser driver it needs
 shots/
+node_modules/

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>यह पृष्ठ नहीं मिला | गणित मार्ग</title>
+  <style>
+    /* This page appears at any address, so it cannot find site.css. It brings its own few styles. */
+    :root { color-scheme: light dark; --paper: #eef3f9; --ink: #16213a; }
+    @media (prefers-color-scheme: dark) { :root { --paper: #151c1f; --ink: #eef0e8; } }
+    body { margin: 0; padding: 48px 16px; background: var(--paper); color: var(--ink); font: 400 18px/1.7 "Noto Sans Devanagari", sans-serif; }
+    main { max-width: 640px; margin-inline: auto; }
+    h1 { margin: 0 0 16px; font-size: 28px; line-height: 1.35; }
+    a { display: inline-block; padding: 7px 20px; border-radius: 22px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>यह पृष्ठ नहीं मिला।</h1>
+    <a id="home">मुख्य पृष्ठ पर जाइए</a>
+  </main>
+  <script>
+    // On github.io the site stands in a folder: the first one of the address. Anywhere else it stands at the top.
+    const folder = location.hostname.endsWith('.github.io') ? `${location.pathname.split('/')[1]}/` : '';
+    document.getElementById('home').href = `/${folder}`;
+  </script>
+</body>
+</html>

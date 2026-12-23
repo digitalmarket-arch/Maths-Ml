@@ -299,7 +299,7 @@ export const LESSONS = [
 // Pages that are not lessons. `path` starts at the folder of the site.
 export const PAGES = [
   { id: 'start', title: 'आरंभ से पहले', path: 'pages/start/', stage: 2, built: false },
-  { id: 'glossary', title: 'शब्दावली और प्रतीक', path: 'pages/glossary/', stage: 1, built: false },
+  { id: 'glossary', title: 'शब्दावली और प्रतीक', path: 'pages/glossary/', stage: 1, built: true },
   { id: 'sources', title: 'स्रोत', path: 'pages/sources/', stage: 3, built: false },
   { id: 'check', title: 'अपनी जाँच', path: 'pages/check/', stage: 9, built: false },
   { id: 'next', title: 'आगे क्या', path: 'pages/next/', stage: 9, built: false },

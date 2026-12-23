@@ -32,7 +32,7 @@ Every lesson in `plan/1-…` to `plan/8-…` has the same ten items: (1) goal an
 ```
 index.html                 home page: the learning machine, the doors, the map
 home/                      the home page's own code: machine.js (pure: numbers, steps, tasks), machine.test.js, lab.js (picture, buttons, doors), visit.js (a reader who comes back)
-404.html                   «यह पृष्ठ नहीं मिला» + link home (relative links only)
+404.html                   «यह पृष्ठ नहीं मिला» + link home (its own few styles; a small script finds the site's folder, section 15)
 .nojekyll                  empty; tells GitHub Pages to serve files as they are
 package.json               { "type": "module", "private": true, "scripts": { "test": "node --test" } }  no dependencies
 README.md                  how to open the site on a computer, run the tests, publish
@@ -41,6 +41,7 @@ assets/
   css/site.css             all styles: tokens, type, layout, pieces (one file, sections marked by comments)
   fonts/                   Mukta-Regular.woff2, Mukta-SemiBold.woff2, Baloo2-Bold.woff2, Kalam-Regular.woff2, OFL-*.txt
   vendor/katex/            katex.min.js, katex.min.css, fonts/*.woff2, LICENSE   (KaTeX 0.19.1, copied unchanged)
+  icon.svg                 the small picture in the browser tab
   data/
     lessons.js             the 36 lessons and the extra pages (section 11)
     glossary.js            the terms of plan/glossary.md, part B
@@ -59,7 +60,7 @@ lessons/
   …one folder per lesson, named as in PLAN.md
 pages/
   start/                   «आरंभ से पहले»: short check of school basics (spec in plan/1-foundations.md)
-  glossary/                «शब्दावली और प्रतीक»: every term, and how to read each symbol aloud
+  glossary/                «शब्दावली और प्रतीक»: every term, and how to read each symbol aloud (list.js draws it from glossary.js, search.js finds words)
   check/                   «अपनी जाँच»: the four hand skills, after lesson 8.3 (spec in plan/8-putting-it-together.md)
   next/                    «आगे क्या»: Python on the sister course, then the Zero to Hero videos
   sources/                 «स्रोत»
@@ -68,10 +69,13 @@ tests/
   site.test.js             structure checks over every page (section 14)
   hindi.test.js            word and punctuation rules over every Hindi text (section 14)
   plan.test.js             the ticks in PLAN.md agree with the folders and with lessons.js (section 14)
+  glossary.test.js         glossary.js says exactly what plan/glossary.md says (parts B, D, E)
+  pages.js, html.js, hindi-rules.js, plan-tables.js, nearly.js   helpers of the tests; *.test.js beside them test the helpers and the tools
 tools/
   serve.mjs                tiny static server for http://localhost:8000/ganit-marg/ (Node built-ins only)
   check-pages.mjs          opens every built page in a browser and tries it (section 14); a checking tool, not part of the site
   check-videos.mjs         asks YouTube's oEmbed for every id in videos.js (section 10)
+  write-preloads.mjs       writes the <link rel="modulepreload"> lines into every page; run it after a new page or a changed import
 ```
 
 Names to avoid: `node --test` also runs any file called `test.js`, `test-*.js`, `*-test.js`, `*_test.js` and every file in a folder called `test`. So a tool is never called `test-videos.mjs`, and no folder is called `test`.
@@ -275,31 +279,37 @@ Four font files, all SIL Open Font License 1.1, stored in `assets/fonts/` with t
 
 ## 5. Shared interface pieces (`assets/js/ui/`)
 
-Each piece is one file with one job. The example call shows the shape; the builder writes the body. All pieces work by touch, mouse and keyboard and carry Hindi labels for screen readers.
+Each piece is one file with one job. **The calls below are those of the finished code** (stage 1). The sample page (`pages/kit/`) uses every piece once; lesson 2.1 shows them working together, so a new lesson starts as a copy of its four files. All Hindi text stands in `index.html`; a piece only brings it to life. All pieces work by touch, mouse and keyboard and carry Hindi labels for screen readers.
 
-| File | Job | Example call |
+| File | Job | Call |
 |---|---|---|
-| `page.js` | Page shell on every page: header (site name to home, part and lesson, theme switch, motion switch, link to the map), footer (glossary and symbols, sources, sample page), previous and next lesson from `lessons.js`, the three progress ticks, filling of `data-n`, glossary pop-ups, "you stopped here last time". | `initPage({ lessonId: '2-1', numbers: N() })` |
-| `stage.js` | Graph paper as SVG. Keeps 1 SVG unit = 1 CSS pixel (it redraws when the box changes size), so text sizes are true. Draws grid, axes, tick labels, axis names; gives scale functions and named layers. | `const st = makeStage(svg, { x: [0, 8], y: [0, 25], grid: { x: 1, y: 5 }, names: { x: 'समय t (सेकंड)', y: 'दूरी s (मीटर)' } })` then `st.X(3)`, `st.Y(9)`, `st.fromX(px)`, `st.layer('curve')`, `st.onResize(draw)` |
-| `drag.js` | A draggable handle on a stage: a 44 px hit area, finger, mouse and keys, snapping, `role="slider"`. Built by the recipe under this table. | `makeHandle(st, { id: 'P', role: 'input', label: 'बिंदु P', at: () => [state.t, d.p], move: (x, y) => set({ t: x }), snap: { x: 0.1 }, keys: { step: 0.1, big: 1 }, limits: { x: [0, 7] } })` |
-| `slider.js` | A styled native range input with its label and live value in label form («दर: 0.1»). | `makeSlider(el, { label: 'सीखने की दर', min: 0, max: 1.2, step: 0.05, value: 0.1, format: v => formatShort(v), onInput: v => set({ rate: v }) })` |
-| `chips.js` | A row of pill buttons where one is chosen (a radio group). Used for exact values that a finger cannot set by dragging. | `makeChips(el, { label: 'h', options: [{ value: 1, text: 'h = 1' }, { value: 0.5, text: 'h = 0.5' }], value: 1, onPick: v => set({ h: v }) })` |
-| `stepper.js` | The step-by-step player: one step of text at a time, «पीछे» and «अगला चरण», a counter «चरण 2/5». A step may set the experiment to a state. A step may first ask for a number and reveal its line only after an answer (right or wrong: it then shows the line). | `makeStepper(el, { steps: [{ html, state: { t: 3, h: 1 } }, { html, ask: { answer: 6.1, places: 1 } }], onState: set })` |
-| `tasks.js` | The task list of an experiment: three rows, all visible, each with its text, a state mark, its feedback line, a «संकेत» button and, after the hint was opened, «दिखाइए» (the page then plays the task's witness states). Tasks complete in order: task 2 is watched only once task 1 is done. The experiment itself is never locked. | `const tasks = initTasks(el, { lessonId: '2-1', tasks: TASKS, witness: WITNESS, apply: set })`; after every change: `tasks.check(state, d)` |
-| `formula.js` | Renders a formula with KaTeX (section 8), adds the reading for screen readers, and patches live numbers. | `renderFormula(el)`; `setValues(el, { slope: '6.1', h: '0.1' })` |
-| `practice.js` | Hand practice: shows the worked example line by line («अगली पंक्ति दिखाइए»); checks typed answers (digits in either script, commas, rounding rule of section 9); answers a named mistake with its own line; offers «संकेत», then «हल दिखाइए»; «एक और प्रश्न» where the lesson has a generator. | `initPractice(el, { lessonId: '2-1', make: PRACTICE.make, seed: 1 })` |
-| `quiz.js` | Three questions; each option is a button; pressing it shows that option's own explanation and a status chip. Any number of tries. | `initQuiz(section, { lessonId: '2-1' })` (the text and the right option are in the HTML: `data-right` on the right button) |
-| `video.js` | The video box (section 10). | `initVideos()` finds every `<div class="video" data-video="ID">` |
-| `remind.js` | Reminder cards: question first, tap to show two lines and a link. | `initReminders()` |
-| `ruleslip.js` | «नियमों की पर्ची»: the card of slope rules that lesson 2.2 introduces, folded in later lessons (component name `ruleSlip`). Built with 2.2. | `initRuleSlip(el, { open: true })` |
-| `term.js` | A glossary pop-up for `<span data-term="derivative">`: Hindi name, English, English in Devanagari, plain meaning, link to the glossary page. | `initTerms()` |
-| `modelmap.js` | The model map: two rows of stations with one lit. Running: `पाठ → टोकन → सदिश → [अवधान + छोटा नेटवर्क] × कई परतें → स्कोर → सॉफ़्टमैक्स → अगला टोकन`. Training: `हानि → ढालें पीछे की ओर → छोटा कदम → दोहराइए`. Each station links to its lesson. | `drawModelMap(el, { lit: 'slopes' })`; station ids: `text, tokens, vectors, attention, network, scores, softmax, next, loss, slopes, step, memory` |
-| `progress.js` | Reads and writes progress (section 11). | `mark('2-1', 'lab', 0)`; `summary()`; `toCode()`; `fromCode(text)` |
-| `map.js` | The map of lessons on the home page (section 12). | `drawMap(el, summary())` |
-| `words.js` | Every interface word that more than one page uses (button names, status words, labels), copied from `plan/glossary.md` part C. Pieces take their Hindi from here, so a button has one name everywhere. | `import { WORDS } from './words.js'` then `WORDS.hint`, `WORDS.reset` |
-| `field.js` | A field for a typed number: a text input with `inputmode="decimal"`, its label and the button «जाँचिए». Reads with `parseNumber`, compares with `sameAnswer` (section 6.1). Used by `practice.js` and `stepper.js`. | `makeNumberField(el, { label: 'उत्तर', places: 1, onAnswer: value => … })` |
-| `svg.js` | Small helpers for drawing: make an SVG element; write a label as **one** `<text>` (one `<tspan>` per letter breaks Devanagari); measure a label only after `document.fonts.ready`. | `el('circle', { cx, cy, r })`; `label(layer, 'ढाल', x, y, { role: 'slope' })` |
-| `motion.js` | One place that knows whether motion is wanted. | `lessMotion()`; `tween(400, draw)` jumps to the end when `lessMotion()` is true; `ticker(400, step)` for «अपने-आप चलाइए» |
+| `lesson-page.js` | Everything on a lesson page except its experiment: the page shell, the guess, formulas, practice, quiz, videos and the model map. | `const { guess } = initLessonPage({ lessonId: '2-1', numbers: N(), practice: PRACTICE.make })`; `guess()` gives the chosen value or null |
+| `page.js` | The shell of every page: header (site name to home, the lesson's three ticks, theme switch, motion switch, map, glossary), footer (the pages that are built), previous and next lesson, filling of `data-n` and `data-time`, links, glossary pop-ups, the place where the reader stopped. The page holds `<header id="site-head">` with the site's name, `<main>` and `<footer id="site-foot">`. | `initPage({ numbers: N() })` on a page that is not a lesson |
+| `stage.js` | Graph paper as SVG. 1 SVG unit = 1 CSS pixel (it redraws when the box changes size), so text sizes are true. Draws grid, axes, numbers and axis names; gives scale functions and named layers. | `const st = makeStage(svg, { x: [0, 8], y: [0, 25], grid: { x: 1, y: 5 }, names: { x: 'समय t (सेकंड)', y: 'दूरी s (मीटर)' }, format: { x: v => … }, area: (width, height) => ({ left, top, right, bottom }) })`; then `st.X(3)`, `st.Y(9)`, `st.fromX(px)`, `st.fromY(px)`, `st.box`, `st.layer('curve', { clip: true })`, `st.curve(f)` (the path of a function), `st.light(['curve'])` (dims the other layers; `null` lights all), `st.onResize(draw)`. `format: { x: null }` writes no numbers on that axis. |
+| `drag.js` | A handle on a stage: a 44 px hit area, finger, mouse and keys, snapping, `role="slider"`. Built by the recipe under this table. A handle whose point leaves the picture waits at its edge. | `const handle = makeHandle(st, { role: 'input', label: 'बिंदु P', at: () => [state.t, d.p], move: (x, y) => set({ t: x }), limits: { x: [0, 7] }, snap: { x: 0.1 }, keys: { step: 0.1, big: 1 }, say: () => 't = 3 सेकंड', onStart: byHand })`; `handle.update()` after every change |
+| `slider.js` | A native range input with its label and live value in label form («दर: 0.1»). | `makeSlider(el, { label: 'सीखने की दर', min: 0, max: 1.2, step: 0.05, value: 0.1, format: v => formatShort(v), onInput: v => set({ rate: v }) })` |
+| `chips.js` | A row of pill buttons where one is chosen (a radio group). For exact values that a finger cannot set by dragging. | `const chips = makeChips(el, { label: 'h, सेकंड में', options: [{ value: 1, text: 'h = 1' }, { value: 0.5, text: '0.5' }], value: 1, onPick: h => set({ h }) })`; `chips.set(0.5)` |
+| `readout.js` | The live numbers above the picture: every `<span data-live="slope">`. A screen reader hears them at most once in a second. | `const show = initReadouts(el)`; `show(readings(state))` |
+| `tasks.js` | The task list: `<ol class="tasks">` with three `<li data-task>`, each with its text, a `.hint-line` and a `.done-line` (or several with `data-when`, one for each prediction made in a `data-predict` group). It adds the state mark, «संकेत» and, after the hint was opened, «दिखाइए» (plays the witness), and writes «कार्य 1 पूर्ण:» itself. Tasks complete in order. The experiment is never locked. | `const tasks = initTasks(el, { tasks: TASKS, witness: WITNESS, lessonId: '2-1', apply: set, onDone: draw })`; after every change `tasks.check(state, d)`; `tasks.isDone(0)`. On the home page `inOrder: false`. |
+| `stepper.js` | The step player of «क्या हुआ»: one text at a time from `<ol class="step-texts">`, «पीछे» and «अगला चरण», a counter «चरण 2/5». A step may set a state, choose one of its lines (`pick`), or first ask for a number and show its line `.after-answer` after any answer (`ask`). | `makeStepper(el, { steps: [{ state: { t: 3, h: 1 } }, { ask: { answer: 6.1, places: 1 } }, { pick: () => guess() ?? 'none' }], onStep: step => set(step.state) })` |
+| `guess.js` | The guess at the start: after the tap the question shrinks to one line. Nothing is said about right or wrong. | started by `lesson-page.js` |
+| `formula.js` | Draws every `data-tex` with KaTeX (section 8), adds the reading for screen readers, puts live numbers into `\val`. | started by `lesson-page.js`; `setValues({ slope: '6.01', h: '0.01' })` |
+| `practice.js` | Hand practice: opens the worked example line by line; fills `data-q`; checks a typed answer (digits in either script, commas, the rounding rule of section 9) or a pressed option; answers a named mistake with its own `<p data-reply="…">`; «संकेत», then «हल दिखाइए»; «एक और प्रश्न». | started by `lesson-page.js`; the numbers come from `PRACTICE.make(seed)` (section 7) |
+| `quiz.js` | Three questions `<div data-question>`; each option is a button with its explanation `<p class="why">`; `data-right` marks the right one. Any number of tries. | started by `lesson-page.js` |
+| `video.js` | The video box (section 10): every `<div class="video" data-video="ID">`. | started by `lesson-page.js` |
+| `term.js` | A glossary pop-up for `<span data-term="derivative">`: Hindi name, English, English in Devanagari, plain meaning, link to the word on the glossary page. | started by `page.js` |
+| `modelmap.js` | The model map: two rows of stations with one lit. Running: `पाठ → टोकन → सदिश → [अवधान + छोटा नेटवर्क] × कई परतें → स्कोर → सॉफ़्टमैक्स → अगला टोकन`. Training: `हानि → ढालें पीछे की ओर → छोटा कदम → दोहराइए`. Each station links to its lesson. | `<div data-lit="slopes"></div>` in «AI में कहाँ»; station ids: `text, tokens, vectors, attention, network, scores, softmax, next, loss, slopes, step, memory` |
+| `link.js` | Links between pages. `<a data-lesson="1-2">`, `<a data-lesson="1-2#jaanch">` and `<a data-page="glossary">` get their address; when the target is not built, the words «(शीघ्र आ रहा है)» follow instead. | filled by `page.js`; in code: `lessonAddress('2-1', 'sutra')`, `pageAddress('glossary', 'slope')`, `mapAddress()` |
+| `progress.js` | Reads and writes progress (section 11). Fires the event `progress` on the document. | `mark('2-1', 'lab', 0)`; `summary()`; `toCode()`; `addCode(text)` |
+| `map.js` | The map of lessons on the home page (section 12). | `drawMap(el, summary().lessons)`; `drawShortRoad(el)` |
+| `words.js` | Every interface word that more than one page uses, copied from `plan/glossary.md` part C, and the names of the nine pieces. | `WORDS.hint`, `WORDS.reset`, `PIECES`, `stepCount(2, 5)` |
+| `field.js` | A field for a typed number with its label and «जाँचिए». Used by `practice.js` and `stepper.js`. | `makeNumberField(el, { label: 'उत्तर', onAnswer: value => … })` |
+| `svg.js` | Helpers for drawing: an SVG element; a label as **one** `<text>` (one `<tspan>` per letter breaks Devanagari); the marks of section 4.2. | `el('circle', { cx, cy, r })`; `label(layer, 'ढाल', x, y, { role: 'slope', anchor: 'end', hand: true })`; `marker('param', x, y)`; `errorBar(x, y1, y2)`; `stair(x1, y1, x2, y2)`; `hideCovered(notes, others)`; `icon('tick')` |
+| `html.js` | Helpers for parts of a page. | `make('p', 'note', 'text')`; `makeButton('button', WORDS.reset, onPress, 'again')`; `makeStatus('right', 'सही')`; `announce(text)` for screen readers |
+| `motion.js` | One place that knows whether motion is wanted. With less motion `tween` jumps to the end. | `lessMotion()`; `tween(400, part => …, done)`; `ticker(400, step)`; both give a function or object that stops them |
+| `ruleslip.js` | «नियमों की पर्ची»: the card of slope rules that lesson 2.2 introduces, folded in later lessons. **Built with 2.2.** | `initRuleSlip(el, { open: true })` |
+
+A reminder card needs no script: `<details class="remind"><summary>याद कीजिए: …?</summary>…</details>`.
 
 **Dragging: the recipe that was tested** (mouse, touch and keyboard, in a headless browser while planning; real phones were not tested):
 
@@ -510,8 +520,12 @@ export const TASKS = [                             // three, in order
 ];
 export const WITNESS = [ [state, state, …], […], […] ];   // for each task, states that complete it when fed in order
 export function N() { … }                          // every number the text shows: { key: 'formatted text' }, built from GIVEN with assets/js/maths
-export const PRACTICE = { make(seed) { … } };      // optional: { given, answer, places, lines, mistakes: [{ value, key }] }; `first` (used in 2.6) holds the question shown before any new one
+export function readings(state) { … }              // the live numbers above the picture, as texts: { slope: '6.01' } fills <span data-live="slope">
+export const STEPS = [ { state, … }, … ];          // what each step of «क्या हुआ» does to the picture; its texts stand in index.html
+export const PRACTICE = { make(seed) { … } };      // question number `seed`: { given, parts }, see below
 ```
+
+`PRACTICE.make(seed)` gives `given`, the numbers of the question (they fill every `<span data-q="name">`), and `parts`, one entry for each `<div data-part="a">`: `{ answer, places, mistakes: [{ value, reply }] }`, plus `options: […]` when the reader presses a number instead of typing it. Each `reply` names a `<p data-reply="…">` in that part; `other` answers everything else. `make(1)` is the question that stands in the page. (Where a lesson spec says `key`, write `reply`.)
 
 In the lesson files, bare names in "Done when" (`bits === 4 && right === 60`) are fields of `state`, of what `derive` returns, or of `memo` where that is written.
 
@@ -519,7 +533,7 @@ In the lesson files, bare names in "Done when" (`bits === 4 && right === 60`) ar
 
 **`lesson.test.js`** holds, at least: every row of item 9 (each `N()` key against its expected text; each known answer of `derive`); "no task is done at `START`"; "each witness completes its task"; for a lesson with a generator, the answers for the seeds that item 9 lists.
 
-**`index.html`** holds all Hindi text: the nine sections, task texts and their feedback lines, hints, quiz options with their explanations, worked-example lines. Numbers in the text are `<span data-n="key">fallback</span>`: the fallback is the expected text, so the file reads well and works for a moment without code; `page.js` overwrites it from `N()`; `tests/site.test.js` fails when a fallback differs from `N()` or when a digit stands in the Hindi text outside such a span. (Allowed outside: lesson numbers in headings and links, list numbers, digits inside `data-tex`, times inside the video box, which come from `videos.js`.)
+**`index.html`** holds all Hindi text: the nine sections, task texts and their feedback lines, hints, quiz options with their explanations, worked-example lines. Numbers in the text are `<span data-n="key">fallback</span>`: the fallback is the expected text, so the file reads well and works for a moment without code; `page.js` overwrites it from `N()`; `tests/site.test.js` fails when a fallback differs from `N()` or when a digit stands in the Hindi text outside such a span. Three more spans work the same way: `data-live` (from `readings(START)`), `data-q` (from `PRACTICE.make(1)`) and `data-time` (minutes, from `lessons.js`). (Allowed outside: lesson numbers in headings and links, list numbers, digits inside `data-tex`, times inside the video box, which come from `videos.js`.)
 
 ---
 
@@ -615,8 +629,8 @@ The full word rules are in `plan/glossary.md` (part F). The rules a builder trip
 - Shape: `{ lessons: { '2-1': { lab: [true, false, false], hand: 'done' | 'seen' | null, quiz: [true, true, false], guess: '6', at: '2026-12-23' } }, last: { lesson: '2-1', piece: 'sutra' } }`.
 - **Three ticks per lesson:** प्रयोग (all three tasks), हाथ से (the practice question answered; opening the solution gives the softer mark «हल देखा»), जाँच (all three questions answered right, in any number of tries). A lesson is complete with three ticks. Nothing is ever locked.
 - The home page says «पिछली बार आप पाठ 2.1 के ‘सूत्र’ पर रुके थे» with a link, and offers «दोहराइए: पाठ 1.2 की जाँच» for a lesson completed seven or more days ago.
-- **Moving progress between phone and laptop:** «प्रगति कोड». `toCode()` packs the ticks into a short text (about 21 characters); `fromCode(text)` merges it (a tick is never removed). Both are pure and tested (round trip, bad input returns null).
-- `assets/data/lessons.js`: one row per lesson: `{ id: '2-1', number: '2.1', folder: '2-1-derivative', part: 2, plain: 'इसी क्षण की चाल', term: 'अवकलज', english: 'derivative', englishDev: 'डेरिवेटिव', road: 'main' | 'side', short: false, needs: ['1-2'], minutes: { doing: 25, watching: 12 }, stage: 1, built: true }`. A lesson with `built: false` shows on the map as «शीघ्र आ रहा है» and is not a link, so the published site never has a dead link.
+- **Moving progress between phone and laptop:** «प्रगति कोड». `toCode()` packs the ticks into a short text (24 signs in six groups of four); `fromCode(text)` merges it (a tick is never removed). Both are pure and tested (round trip, bad input returns null).
+- `assets/data/lessons.js`: one row per lesson: `{ id: '2-1', number: '2.1', folder: '2-1-derivative', part: 2, title: 'इसी क्षण की चाल: अवकलज', plain: 'इसी क्षण की चाल', term: 'अवकलज', english: 'derivative', englishDev: 'डेरिवेटिव', road: 'main' | 'side', short: false, needs: ['1-2'], minutes: { doing: 25, watching: 12 }, stage: 1, built: true }`. A lesson with `built: false` shows on the map as «शीघ्र आ रहा है» and is not a link, so the published site never has a dead link.
 
 ---
 
@@ -701,7 +715,7 @@ Folded honesty line «यह x क्या है?»: «x = उस दिन �
 | Page | When built | What it is |
 |---|---|---|
 | `pages/kit/` «नमूना पृष्ठ» | stage 1 | Every shared piece once (stage with each role mark, handle, slider, chips, step player, formula box, video box, quiz, task list, status chips), in both themes. For checking the look and for later regression. |
-| `pages/glossary/` «शब्दावली और प्रतीक» | stage 1 (what the built lessons use), grows each stage | Two lists from `glossary.js`. «शब्द» (id `shabd`): Hindi name, English, the line «यह भी सुनेंगे: …» with the English word in Devanagari, plain meaning, Sanskrit note, first lesson; a search box filters as you type. «प्रतीक» (id `prateek`): symbol, how to say it, meaning, first lesson (from the glossary's parts D and E). |
+| `pages/glossary/` «शब्दावली और प्रतीक» | stage 1 (what the built lessons use), grows each stage | Two lists from `glossary.js`. «शब्द» (id `shabd`), in dictionary order: Hindi name, English, the line «यह भी सुनेंगे: …» with the English word in Devanagari, plain meaning, Sanskrit note, first lesson («परिचय: पाठ 2.1», a link once that lesson is built). «प्रतीक» (id `prateek`): symbol, how to say it, meaning, first lesson (the glossary's part D), then «पूरे सूत्र» (part E). A search box filters as you type, by Hindi, English or the English word in Devanagari. Each word's id is its key, so the pop-up in a lesson leads to `#slope` and that word is marked. To add a word, add its row to `glossary.js`: the page needs no change. |
 | `pages/sources/` «स्रोत» | stage 3, grows | From `sources.js`: what each page of parts 7 and 8 can be checked against, the licences of the fonts and of KaTeX, the makers of the videos. |
 | `pages/start/` «आरंभ से पहले» | stage 2 | Seven small checks of school basics; spec in `plan/1-foundations.md`. |
 | `pages/check/` «अपनी जाँच» | stage 9 | The four hand skills on fresh numbers; spec in `plan/8-putting-it-together.md`. |
@@ -712,12 +726,12 @@ Folded honesty line «यह x क्या है?»: «x = उस दिन �
 
 ## 14. Tests and tools
 
-- `node --test` (Node 20 or newer, no packages) runs every `*.test.js`. It must pass before any stage is called ready.
+- `node --test` (Node 22 or newer, no packages) runs every `*.test.js`. It must pass before any stage is called ready.
 - **`tests/site.test.js`** reads the HTML files as text (no browser) and checks, for every lesson folder: the nine section ids in order with the right headings; exactly three tasks and three quiz questions; every quiz option has an explanation; every `data-n` key exists in the lesson's `N()` and its fallback equals the value; every `\val{key}{fallback}` likewise; no digit in Hindi text outside the allowed places (section 7); every `data-term` exists in `glossary.js`; every `data-video` exists in `videos.js` for that lesson; all `href` and `src` are relative, except links to the allowed outside sites (YouTube, the sister course, the sources in `sources.js`); the lesson is in `lessons.js` with `built: true`; no built page links to an unbuilt lesson; every module a page imports, directly or through another module, has its `<link rel="modulepreload">`; the weight limits below.
 - **`tests/hindi.test.js`** reads all Hindi text of every page and fails on: a word from the avoid lists of `plan/glossary.md` (parts B and C; the English notes in those cells are stripped first); Devanagari digits; a `।` straight after a digit or Latin letter; `.` used as a sentence end in Hindi; a hyphen used as a minus sign; an exclamation mark. It prints, as a warning list and not a failure, every sentence longer than 18 words.
 - **`tests/plan.test.js`** reads `PLAN.md` and fails when: a ticked stage comes after an unticked one; a ticked lesson has no folder or has `built: false`; a built lesson is not ticked; the lesson table of `PLAN.md` and `lessons.js` disagree on a number, folder, road or stage.
 - **`tools/serve.mjs`**: a static file server using only Node built-ins. It serves the repository at `http://localhost:8000/ganit-marg/`, matches the case of file names exactly (as the published site does), sends `Cache-Control: no-store`, answers a missing path with `404.html`, and sends the right content types for `.html`, `.js`, `.mjs`, `.css`, `.woff2`, `.svg`, `.json`, `.png`.
-- **`tools/check-pages.mjs`** is the builder's own eyes, written in stage 1 and used in every stage. It needs a browser driver (Playwright) on the machine; it is not a part of the site and `package.json` names no dependency (load it with `createRequire(import.meta.url)('playwright')`; if that fails, print `NOT CHECKED: no browser on this machine` and end with exit code 3). For every built page, at 360 × 640 and 1280 × 800, light and dark, it: waits for the fonts; fails on a console error from the site's own files; fails on sideways scroll (`scrollWidth > clientWidth` of the root); fails on a button, chip, handle or link in the experiment smaller than 44 × 44 px; fails on an empty `data-n`; works every control by mouse, by touch and by keys (section 5); presses through the step player; and saves a screenshot to `shots/` (listed in `.gitignore`). The builder then **looks at the screenshots**: nothing overlaps, nothing is cut, labels sit beside their things, both themes are readable.
+- **`tools/check-pages.mjs`** is the builder's own eyes, written in stage 1 and used in every stage. It needs a browser driver (Playwright) on the machine; it is not a part of the site and `package.json` names no dependency (load it with `createRequire(import.meta.url)('playwright')`; if that fails, print `NOT CHECKED: no browser on this machine` and end with exit code 3). For every built page, at 360 × 640 and 1280 × 800, light and dark, it: waits for the fonts; fails on a console error from the site's own files; fails on sideways scroll (`scrollWidth > clientWidth` of the root); fails on a button, chip, handle or link in the experiment smaller than 44 × 44 px; fails on an empty `data-n`; works every control by mouse, by touch and by keys (section 5); presses through the step player, the practice question, the quiz and the video boxes; tries the home page, the glossary and a missing address in their own ways; and saves a screenshot to `shots/` (listed in `.gitignore`). The builder then **looks at the screenshots**: nothing overlaps, nothing is cut, labels sit beside their things, both themes are readable.
 - `tools/check-videos.mjs`: section 10.
 
 **Slow connection.** The first screen must be usable on a slow phone connection.

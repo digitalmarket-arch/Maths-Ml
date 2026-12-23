@@ -375,6 +375,15 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 |no good Hindi video|इस पाठ के लिए अच्छा हिंदी वीडियो नहीं मिला। नीचे का वीडियो अंग्रेज़ी में है; चित्र देखकर भी बात समझ आती है।||
 |the lesson is whole without the video|पाठ वीडियो के बिना भी पूरा है। वीडियो वही बात दूसरे ढंग से दिखाते हैं।||
 |page not found|यह पृष्ठ नहीं मिला।||
+|menu (button on a phone)|सूची|मेन्यू|
+|nothing was typed (number field)|यहाँ संख्या लिखिए।||
+|the two rows of the model map|उत्तर देते समय; सीखते समय||
+|search (glossary)|खोजिए|सर्च|
+|the lesson that introduces a word|परिचय: पाठ 2.1||
+|whole formulas (glossary)|पूरे सूत्र||
+|nothing found (glossary)|यह अभी सूची में नहीं है। शब्द का केवल एक भाग लिखकर देखिए।||
+|copy; add (progress code)|कॉपी कीजिए; जोड़िए||
+|answers of the progress code|कोड कॉपी हो गया।; कोड चुना हुआ है। अब इसे कॉपी कीजिए।; प्रगति जुड़ गई।; यह प्रगति कोड नहीं है। हर अक्षर फिर से देखिए।||
 
 **Plain word to use / word not to use**
 
