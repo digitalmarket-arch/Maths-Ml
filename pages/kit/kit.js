@@ -1,5 +1,5 @@
 // The sample page: every shared piece once, joined to one small experiment.
-import { formatShort } from '../../assets/js/maths/numbers.js';
+import { clamp, formatShort } from '../../assets/js/maths/numbers.js';
 import { makeChips } from '../../assets/js/ui/chips.js';
 import { makeHandle } from '../../assets/js/ui/drag.js';
 import { initFormulas, setValues } from '../../assets/js/ui/formula.js';
@@ -13,7 +13,7 @@ import { initReadouts } from '../../assets/js/ui/readout.js';
 import { makeSlider } from '../../assets/js/ui/slider.js';
 import { makeStage } from '../../assets/js/ui/stage.js';
 import { makeStepper } from '../../assets/js/ui/stepper.js';
-import { el, errorBar, hideCovered, label, marker, stair } from '../../assets/js/ui/svg.js';
+import { el, errorBar, freeLabel, hideCovered, label, marker, stair } from '../../assets/js/ui/svg.js';
 import { initTasks } from '../../assets/js/ui/tasks.js';
 import { initVideos } from '../../assets/js/ui/video.js';
 import { WORDS } from '../../assets/js/ui/words.js';
@@ -106,22 +106,24 @@ function draw(d) {
   layers.line.append(el('path', { d: st.curve(d.f), class: 'line is-output' }));
 
   const { x, dot } = state;
+  const end = clamp(d.f(dot[0]), 0, 12); // the error bar may leave the picture, its name may not
   layers.slope.append(stair(st.X(x), st.Y(d.y), st.X(x + 1), st.Y(d.f(x + 1))));
-  const slopeName = label(layers.slope, 'ढाल', st.X(x + 1) + 8, st.Y(d.f(x + 0.5)) + 5, { role: 'slope' });
   layers.error.append(errorBar(st.X(dot[0]), st.Y(dot[1]), st.Y(d.f(dot[0]))));
-  const errorName = label(layers.error, 'त्रुटि', st.X(dot[0]) - 8, st.Y((dot[1] + d.f(dot[0])) / 2) + 5, { role: 'error', anchor: 'end' });
   layers.marks.append(
     el('path', { d: `M${st.X(x)} ${st.Y(0)}V${st.Y(d.y)}`, class: 'line is-input' }), marker('output', st.X(x), st.Y(d.y)),
     marker('class-a', st.X(GIVEN.classA[0]), st.Y(GIVEN.classA[1])), marker('class-b', st.X(GIVEN.classB[0]), st.Y(GIVEN.classB[1])));
-  const names = [
-    label(layers.marks, 'x', st.X(x) + 12, st.Y(0) - 10, { role: 'input' }),
-    label(layers.marks, 'y', st.X(x) - 12, st.Y(d.y) - 10, { role: 'output', anchor: 'end' }),
-    label(layers.marks, 'b', st.X(0) + 16, st.Y(state.b) + 5, { role: 'param' }),
-    label(layers.marks, 'क', st.X(GIVEN.classA[0]) + 10, st.Y(GIVEN.classA[1]) + 6),
-    label(layers.marks, 'ख', st.X(GIVEN.classB[0]) + 10, st.Y(GIVEN.classB[1]) + 6),
-  ];
+
+  // The fixed names come first. Each moving name then takes the first place where it covers no other word.
+  const underStair = st.Y(d.y) - st.Y(d.f(x + 0.5)) + 20;
+  label(layers.marks, 'क', st.X(GIVEN.classA[0]) + 10, st.Y(GIVEN.classA[1]) + 6);
+  label(layers.marks, 'ख', st.X(GIVEN.classB[0]) + 10, st.Y(GIVEN.classB[1]) + 6);
+  freeLabel(layers.marks, 'b', [st.X(0), st.Y(state.b)], [[16, 5], [16, 22], [16, -14]], { role: 'param' });
+  freeLabel(layers.marks, 'x', [st.X(x), st.Y(0)], [[12, -10], [-12, -10], [12, -32], [-12, -32]], { role: 'input' });
+  freeLabel(layers.marks, 'y', [st.X(x), st.Y(d.y)], [[-12, -10], [14, 22], [-12, 22]], { role: 'output' });
+  freeLabel(layers.slope, 'ढाल', [st.X(x + 1), st.Y(d.f(x + 0.5))], [[8, 5], [-4, underStair], [st.X(x) - st.X(x + 1) - 12, underStair]], { role: 'slope' });
+  freeLabel(layers.error, 'त्रुटि', [st.X(dot[0]), st.Y((dot[1] + end) / 2)], [[-8, 5], [8, 5], [-8, 24], [8, 24]], { role: 'error' });
   const note = label(layers.notes, 'हाथ से लिखी', st.X(5), st.Y(1.6), { hand: true });
-  hideCovered([note], [...names, slopeName, errorName]);
+  hideCovered([note]);
 }
 
 st.onResize(() => draw(derive(state)));

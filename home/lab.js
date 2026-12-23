@@ -8,7 +8,7 @@ import { lessMotion, ticker, tween } from '../assets/js/ui/motion.js';
 import { initPage } from '../assets/js/ui/page.js';
 import { initReadouts } from '../assets/js/ui/readout.js';
 import { makeStage } from '../assets/js/ui/stage.js';
-import { el, errorBar, icon, label, marker } from '../assets/js/ui/svg.js';
+import { el, errorBar, freeLabel, icon, label, marker } from '../assets/js/ui/svg.js';
 import { initTasks } from '../assets/js/ui/tasks.js';
 import { WORDS } from '../assets/js/ui/words.js';
 import { GIVEN, LIGHTS, N, START, TASKS, derive, errorText, moved, pressed, readings, settled } from './machine.js';
@@ -70,12 +70,12 @@ function draw() {
     layers.dots.append(marker('data', X(x), Y(y)));
   }
 
+  label(layers.inputs, 'काल्पनिक संख्याएँ', box.left + 38, 18, { hand: true });
   const { next } = derive({ ...shown, trail: state.trail });
   drawHandle('b', placeOfB(shown), placeOfB(next));
   drawHandle('w', placeOfW(shown), placeOfW(next));
   if (settled(shown)) label(layers.arrows, 'ढाल लगभग 0', X(0) - 16, Y(shown.b) - 7, { role: 'slope', anchor: 'end' });
   for (const handle of handles) handle.update();
-  label(layers.inputs, 'काल्पनिक संख्याएँ', box.left + 38, 18, { hand: true });
 }
 
 // The axis of the spend: rupees, and under them the same days as x.
@@ -104,7 +104,8 @@ function drawHandle(name, [x, y], [, nextY]) {
   const out = Math.sign(at - Y(y)); // 1 above the picture, −1 below it
   const under = out > 0 || (!out && shown.w > 0 && at < box.bottom - 22);
   const text = out ? `${name}: ${formatShort(shown[name])}` : name;
-  label(layers.names, text, X(x) + 14, at + (under ? 18 : -4) + 10 * out, { role: 'param' });
+  const places = out ? [[14, out > 0 ? 28 : -14], [14, -26]] : [[14, under ? 18 : -4], [14, under ? -4 : 18]];
+  freeLabel(layers.names, text, [X(x), at], places, { role: 'param' });
   if (out) layers.names.append(el('path', { d: `M${X(x) + 16} ${at + 11 * out}l6 ${-6 * out}l6 ${6 * out}`, class: 'line is-param' }));
 
   if (settled(shown) || Math.abs(tip - at) < 0.1) return;

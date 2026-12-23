@@ -298,3 +298,4 @@ The builder adds one line here for each place where the plan was wrong and what 
 - Stage 1, `plan/0-shared.md` 11: the progress code has 24 signs, not about 21. The last two notice a slip in typing.
 - Stage 1, `plan/2-calculus.md` 2.1: the plain meaning of हानि now reads as in the glossary, which decides.
 - Stage 1, `plan/glossary.md` C: the words that the interface needed and the list did not have were added at its end (search, menu, progress code, model map).
+- Stage 1, `plan/0-shared.md` 5 and 14: words in a picture may not lie on each other. A name that moves tries several places (`freeLabel`), a note by hand gives way (`hideCovered`), and `check-pages` tries every handle position. `hindi.test.js` now also fails when a word is explained only after its first use.

@@ -10,7 +10,7 @@ import { tween } from '../../assets/js/ui/motion.js';
 import { initReadouts } from '../../assets/js/ui/readout.js';
 import { makeStage } from '../../assets/js/ui/stage.js';
 import { makeStepper } from '../../assets/js/ui/stepper.js';
-import { el, hideCovered, label, marker, stair } from '../../assets/js/ui/svg.js';
+import { el, freeLabel, hideCovered, label, marker, stair } from '../../assets/js/ui/svg.js';
 import { initTasks } from '../../assets/js/ui/tasks.js';
 import { WORDS } from '../../assets/js/ui/words.js';
 import { GIVEN, N, PRACTICE, START, STEPS, TASKS, WITNESS, derive, formulaValues, readings, trip, visit } from './lesson.js';
@@ -121,8 +121,8 @@ function slideTo(h) {
 function draw() {
   const d = derive({ ...state, h: gap });
   for (const layer of Object.values(layers)) layer.replaceChildren();
+  if (gap <= 0.1) drawLens(d); // first, so that the names of the ride keep clear of its words
   drawRide(d);
-  if (gap <= 0.1) drawLens(d);
   drawStrip(d);
   document.querySelector('.two-graphs').classList.toggle('is-open', stripWanted || tasks.isDone(0));
 }
@@ -145,32 +145,31 @@ function drawRide({ p, q, run, rise, slope }) {
   }
 
   // The line through P and Q, or the line that touches the curve at P.
-  const names = [];
   if (named === 'tangent') {
     const touch = derivative(trip, p[0]);
     layers.tangent.append(across(p, touch, 'is-whole'));
-    names.push(label(layers.points, 'स्पर्श रेखा', X(p[0] + (12 - p[1]) / touch) + 12, Y(12) + 5, { role: 'slope' }));
+    label(layers.points, 'स्पर्श रेखा', X(p[0] + (12 - p[1]) / touch) + 12, Y(12) + 5, { role: 'slope' });
   } else layers.secant.append(across(p, slope));
   if (named === 'secant') {
-    names.push(label(layers.points, 'छेदक रेखा', X(p[0] + (24 - p[1]) / slope) - 12, Y(24) + 5, { role: 'slope', anchor: 'end' }));
+    label(layers.points, 'छेदक रेखा', X(p[0] + (24 - p[1]) / slope) - 12, Y(24) + 5, { role: 'slope', anchor: 'end' });
   }
 
   // The staircase from P to Q: h along, then the difference in distance.
   if (qx - px >= 1) layers.stair.append(stair(px, py, qx, qy));
   if (run > 0.1) {
     const below = py + 22 < box.bottom; // near the lower edge the letter stands above its line
-    names.push(label(layers.stair, 'h', below ? (px + qx) / 2 : qx - 10, below ? py + 18 : py - 3, { role: 'slope', anchor: 'middle' }));
-    if (py - qy > 6) names.push(nameOfRise(qx, (py + qy) / 2, py));
+    label(layers.stair, 'h', below ? (px + qx) / 2 : qx - 10, below ? py + 18 : py - 3, { role: 'slope', anchor: 'middle' });
+    if (py - qy > 6) nameOfRise(qx, (py + qy) / 2, py);
   }
 
   layers.points.append(el('circle', { cx: qx, cy: qy, r: 5, class: 'mark mark-near' }));
-  names.push(label(layers.points, 'P', px - 9, py - 11, { role: 'input', anchor: 'end' }));
-  if (qx - px >= 14) names.push(label(layers.points, 'Q', qx - 8, qy - 9, { role: 'input', anchor: 'end' }));
+  freeLabel(layers.points, 'P', [px, py], [[-9, -11], [10, 24]], { role: 'input' });
+  if (qx - px >= 14) freeLabel(layers.points, 'Q', [qx, qy], [[-8, -9], [8, -11]], { role: 'input' });
 
   const notes = [['तेज़ होती है', 2.7, 3], ['ब्रेक', 4.7, 15], ['खड़ी है', 6.3, 20]]
     .map(([text, t, s]) => label(layers.notes, text, X(t), Y(s), { hand: true }));
   for (const note of notes) stepAside(note, px);
-  hideCovered(notes, names);
+  hideCovered(notes);
 }
 
 // Moves a note to one side of the thin line under P.

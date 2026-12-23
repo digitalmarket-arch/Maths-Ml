@@ -175,11 +175,75 @@ async function checkControls(page, fault) {
   await page.locator('.dock').getByRole('button', { name: WORDS.reset }).click();
 }
 
-async function checkExperiment(page, cdp, fault) {
+// Runs in the page, as window.badWords(): the words of the pictures that lie on each other or are cut off at the edge.
+function badWords() {
+  // Where the letters stand: a text box also holds empty space above and below them.
+  function placeOf(text) {
+    const { left, right, top, height } = text.getBoundingClientRect();
+    return { left, right, top: top + height * 0.28, bottom: top + height * 0.78 };
+  }
+  const isOver = (p, q) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 2 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 2;
+  return [...document.querySelectorAll('.stage svg')].flatMap((picture) => {
+    const box = picture.getBoundingClientRect();
+    if (box.height < 20 || Math.abs(picture.viewBox.baseVal.height - box.height) > 1) return []; // it opens later, or it is opening now
+    const texts = [...picture.querySelectorAll('text')]
+      .filter((t) => t.textContent.trim() && t.checkVisibility({ visibilityProperty: true })).map((t) => [t.textContent, placeOf(t)]);
+    return texts.flatMap(([a, p], i) => [
+      ...(p.left < box.left - 1 || p.right > box.right + 1 || p.top < box.top || p.bottom > box.bottom + 3 ? [`«${a}» is cut off at the edge of the picture`] : []),
+      ...texts.slice(i + 1).filter(([, q]) => isOver(p, q)).map(([b]) => `«${a}» and «${b}» lie on each other`),
+    ]);
+  });
+}
+
+// Puts the handles into every place, alone and in pairs, once for each chip, and looks at the words each time.
+// Only where less motion is asked for: there every change is at its end at once.
+async function checkWords(page, fault) {
+  if (!(await page.locator('.stage svg').count())) return;
+  const faults = await page.evaluate((resetName) => {
+    const found = new Map();
+    const valueOf = (handle) => handle.getAttribute('aria-valuetext');
+    const press = (handle, key, shiftKey) => handle.dispatchEvent(new KeyboardEvent('keydown', { key, shiftKey, bubbles: true, cancelable: true }));
+    // Moves a handle from one end to the other, in small or in big steps.
+    function walk(handle, isBig, visit) {
+      const more = handle.getAttribute('aria-orientation') === 'vertical' ? 'ArrowUp' : 'ArrowRight';
+      press(handle, 'Home');
+      for (let last = null, step = 0; valueOf(handle) !== last && step < 400; step++) {
+        last = valueOf(handle);
+        visit();
+        press(handle, more, isBig);
+      }
+    }
+    const reset = [...document.querySelectorAll('.dock button')].find((b) => b.textContent.trim() === resetName);
+    const chips = [...document.querySelectorAll('.controls .chip input')];
+    const handles = [...document.querySelectorAll('.handle')];
+    for (const chip of chips.length ? chips : [null]) {
+      const start = () => { reset.click(); chip?.click(); };
+      const look = () => {
+        for (const bad of window.badWords()) {
+          if (!found.has(bad)) found.set(bad, `${bad}: ${[...handles.map(valueOf), chip?.closest('.chip').textContent.trim()].filter(Boolean).join(', ')}`);
+        }
+      };
+      handles.forEach((one, i) => {
+        start();
+        walk(one, false, look);
+        for (const other of handles.slice(i + 1)) {
+          start();
+          walk(one, true, () => walk(other, true, look));
+        }
+      });
+    }
+    reset.click();
+    return [...found.values()];
+  }, WORDS.reset);
+  faults.forEach(fault);
+}
+
+async function checkExperiment(page, way, cdp, fault) {
   if (!(await page.locator('.stage svg').count())) return;
   const start = await numbersOf(page);
   for (const handle of await page.locator('.handle').all()) await checkHandle(page, cdp, handle, fault);
   await checkControls(page, fault);
+  if (way.theme === 'dark') await checkWords(page, fault);
   if ((await numbersOf(page)) !== start) fault(`«${WORDS.reset}» does not bring back the first numbers`);
   if (cdp) await checkPaper(page, cdp, fault);
 }
@@ -202,7 +266,7 @@ async function checkTasks(page, fault) {
 }
 
 // Walks through the step player, answers its questions, and walks back.
-async function checkSteps(page, fault) {
+async function checkSteps(page, way, fault) {
   for (const player of await page.locator('.stepper').all()) {
     await player.getByRole('button', { name: WORDS.start }).click();
     const all = await player.locator('.step-texts > li').count();
@@ -217,6 +281,7 @@ async function checkSteps(page, fault) {
         if (!(await now.locator('.after-answer').isVisible())) fault(`step ${i} does not answer`);
       }
       await page.waitForTimeout(80);
+      if (way.theme === 'dark') for (const bad of await page.evaluate(() => window.badWords())) fault(`step ${i}: ${bad}`);
       if (i < all) await player.getByRole('button', { name: WORDS.nextStep }).click();
     }
     await player.getByRole('button', { name: WORDS.back }).click();
@@ -499,6 +564,7 @@ async function tryPage(browser, origin, page, way) {
   });
   // The players themselves are not tried here: an empty page stands in for YouTube.
   await context.route('https://www.youtube-nocookie.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<title>player</title>' }));
+  await context.addInitScript({ content: `window.badWords = ${badWords};` });
   const tab = await context.newPage();
   tab.setDefaultTimeout(5000);
   const asked = [];
@@ -520,15 +586,16 @@ async function tryPage(browser, origin, page, way) {
     await checkTargets(tab, fault);
     await checkTexts(tab, fault);
     await checkHead(tab, way, fault);
-    await checkExperiment(tab, way.phone ? await context.newCDPSession(tab) : null, fault);
+    await checkExperiment(tab, way, way.phone ? await context.newCDPSession(tab) : null, fault);
     await checkSmallPieces(tab, fault);
     if (isHome) await checkHome(tab, code, fault);
     if (page.path === 'pages/glossary/index.html') await checkGlossary(tab, address, fault);
     if (page.path === '404.html') await checkMissing(context, origin, fault);
     await checkTasks(tab, fault);
-    await checkSteps(tab, fault);
+    await checkSteps(tab, way, fault);
     await checkPractice(tab, code, fault);
     await checkQuiz(tab, fault);
+    if (way.theme === 'dark') await checkWords(tab, fault); // again, now that every graph is open
     await checkTargets(tab, fault);
     await checkWidth(tab, way, fault);
     await tab.evaluate(() => scrollTo(0, 0));

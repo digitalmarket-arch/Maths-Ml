@@ -21,6 +21,30 @@ export function label(layer, text, x, y, { role = '', hand = false, anchor = 'st
   return element;
 }
 
+// Where the letters of a text stand: its box also holds empty space above and below them.
+function lettersOf(text) {
+  const { x, y, width, height } = text.getBBox();
+  return { left: x - 2, right: x + width + 2, top: y + height * 0.24, bottom: y + height * 0.82 };
+}
+
+const covers = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+// Like label(), but it tries several places around a point and takes the first one where it covers no other word.
+// places: steps from the point to the right and down, best first: [[12, -10], [-12, -10]].
+// A step to the left puts the whole word to the left. When no place is free, the word is left out.
+export function freeLabel(layer, text, [x, y], places, look = {}) {
+  const picture = layer.ownerSVGElement;
+  const others = [...picture.querySelectorAll('text')].map(lettersOf);
+  for (const [right, down] of places) {
+    const word = label(layer, text, x + right, y + down, { ...look, anchor: right < 0 ? 'end' : 'start' });
+    const here = lettersOf(word);
+    const isInside = here.left >= 0 && here.top >= 0 && here.right <= picture.clientWidth && here.bottom <= picture.clientHeight;
+    if (isInside && !others.some((other) => covers(here, other))) return word;
+    word.remove();
+  }
+  return null;
+}
+
 // The marker shape of each role, drawn around the point (x, y).
 // Every role has its own shape, so that colour is never the only cue.
 export function marker(role, x = 0, y = 0) {
@@ -54,13 +78,11 @@ export function stair(x1, y1, x2, y2) {
   return step;
 }
 
-// Hides each note that would lie over something more important. Call it after drawing.
-export function hideCovered(notes, others) {
-  const boxes = others.filter((o) => o && o.isConnected).map((o) => o.getBBox());
+// Hides each note that would lie over another word of the picture. Call it last, when every word is there.
+export function hideCovered(notes) {
+  const others = [...notes[0].ownerSVGElement.querySelectorAll('text')].filter((text) => !notes.includes(text)).map(lettersOf);
   for (const note of notes) {
-    const a = note.getBBox();
-    const covered = boxes.some((b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height);
-    note.style.visibility = covered ? 'hidden' : '';
+    note.style.visibility = others.some((other) => covers(lettersOf(note), other)) ? 'hidden' : '';
   }
 }
 

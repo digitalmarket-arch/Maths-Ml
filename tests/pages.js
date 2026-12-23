@@ -61,7 +61,7 @@ const BLOCKS = new Set(['p', 'li', 'h1', 'h2', 'h3', 'td', 'th', 'dt', 'dd', 'bu
 const HINDI = /[\u0900-\u097F]/;
 
 // True for an element whose text is its own line, with no smaller block inside.
-function isLine(node) {
+export function isLine(node) {
   return BLOCKS.has(node.tag) && findAll(node, (e) => BLOCKS.has(e.tag) && e.tag !== 'a').length === 0
     && !(node.tag === 'a' && insideBlock(node));
 }
