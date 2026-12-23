@@ -464,7 +464,7 @@ Station `network`.
 | Role | ID | Title | Maker | Language | Length | Watch | इसमें क्या देखना है | Known from |
 |---|---|---|---|---|---|---|---|---|
 | main, Hindi | `ZX5SKNE6sws` | #Regression (hindi) \|\| प्रतिगमन समाश्रयण \|\| Difference between Correlation & Regression | STUDY 24 Udaipur | हिंदी | 14:13 | whole | «अंतर पहचानिए: सहसंबंध बताता है कितना मज़बूत, समाश्रयण बताता है कौन-सी रेखा।» | title only |
-| main, animated | `PaFPbb66DxQ` | The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares and Linear Regression.) | StatQuest with Josh Starmer | अंग्रेज़ी | 9:22 | 1:09 to 5:56 | «देखिए कि रेखा तब तक घूमती है जब तक त्रुटियों के वर्गों का योग सबसे कम न हो जाए।» | chapter titles |
+| main, animated | `PaFPbb66DxQ` | The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares and Linear Regression.) | StatQuest with Josh Starmer | अंग्रेज़ी | 9:22 | 1:09 to 5:56 | «देखिए कि रेखा घूमते-घूमते वहाँ रुकती है जहाँ त्रुटियों के वर्गों का योग सबसे कम है।» | chapter titles |
 | extra | `xZ_z8KWkhXE` | Pearson's Correlation, Clearly Explained!!! | StatQuest with Josh Starmer | अंग्रेज़ी | 19:13 | 1:30 to 4:26 | «देखिए कि सहसंबंध का अर्थ कारण नहीं होता।» | chapter titles |
 | extra | `DmAzT-Mz51g` | Linear Regression: Explained in HINDI | SaghirTeach | हिंदी-उर्दू | 6:13 | whole | «रैखिक समाश्रयण का छोटा परिचय।» | title only |
 | extra | `bZAHcsIw1wQ` | Hindi Machine Learning Tutorial 2 - Linear Regression Single Variable | codebasics Hindi | हिंदी (अंग्रेज़ी शब्दों के साथ) | 14:29 | whole | «वही विचार कोड लिखकर, कोड जानने वालों के लिए।» | title only |
