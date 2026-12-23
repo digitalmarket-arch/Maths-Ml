@@ -268,7 +268,10 @@ async function checkQuiz(page, fault) {
 
 // Opens a glossary word, a reminder and the guess buttons, and closes what can be closed.
 async function checkSmallPieces(page, fault) {
-  for (const card of await page.locator('details:not([open]) > summary').all()) await card.click();
+  for (const card of await page.locator('details').all()) {
+    if (await card.getAttribute('open') === null) await card.locator('> summary').click();
+    if (await card.getAttribute('open') === null) fault(`«${await card.locator('> summary').innerText()}» does not open`);
+  }
   const guess = page.locator('.guess-buttons button').first();
   if (await guess.count() && await guess.isVisible()) {
     await guess.click();
@@ -342,6 +345,7 @@ async function tryPage(browser, origin, page, way) {
   // The players themselves are not tried here: an empty page stands in for YouTube.
   await context.route('https://www.youtube-nocookie.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<title>player</title>' }));
   const tab = await context.newPage();
+  tab.setDefaultTimeout(5000);
   const asked = [];
   tab.on('request', (r) => { if (!r.url().startsWith(origin) && !/^(data|blob):/.test(r.url())) asked.push(r.url()); });
   tab.on('response', (r) => { if (r.status() >= 400 && page.path !== '404.html') fault(`${r.url()} answers ${r.status()}`); });

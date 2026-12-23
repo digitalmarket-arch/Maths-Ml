@@ -43,10 +43,11 @@ export function initTasks(element, { tasks, witness = [], apply, lessonId = null
 
   /* ---------- how a row looks ---------- */
 
-  const signs = rows.map((row) => {
+  const signs = rows.map((row, i) => {
     const sign = make('span', 'task-mark');
     row.classList.add('task');
     row.prepend(sign);
+    for (const line of row.querySelectorAll('.done-line')) line.prepend(make('strong', '', `${taskDone(i + 1)}: `));
     return sign;
   });
 

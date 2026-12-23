@@ -16,7 +16,8 @@ export function makeStage(svg, { x, y, grid, names = {}, format = {}, area = who
   const frame = el('rect');
   const paper = el('g', { class: 'paper', 'aria-hidden': 'true' }); // screen readers hear the live numbers instead
   const layers = el('g', { class: 'layers' });
-  svg.append(el('clipPath', { id: clipId }, frame), paper, layers);
+  const axisNames = el('g', { class: 'axis-names', 'aria-hidden': 'true' }); // on top, so that no line runs through them
+  svg.append(el('clipPath', { id: clipId }, frame), paper, layers, axisNames);
 
   const named = new Map();
   const redraws = [];
@@ -54,6 +55,7 @@ export function makeStage(svg, { x, y, grid, names = {}, format = {}, area = who
   // Draws the grid, the axes and the numbers beside them.
   function drawPaper() {
     paper.replaceChildren();
+    axisNames.replaceChildren();
     const xs = marks(x, grid.x);
     const ys = marks(y, grid.y);
     for (const v of xs) line(X(v), box.top, X(v), box.bottom, v === 0 ? 'axis' : 'grid-line');
@@ -68,8 +70,9 @@ export function makeStage(svg, { x, y, grid, names = {}, format = {}, area = who
     const every = Math.max(1, Math.ceil(19 / (Y(ys[0]) - Y(ys[1]))));
     ys.forEach((v, i) => { if (i % every === 0) tick(write('y', v), box.left - 6, Y(v) + 5, 'end'); });
 
-    if (names.x) label(paper, names.x, box.right - 2, box.bottom - 7, { anchor: 'end' }).classList.add('axis-name');
-    if (names.y) label(paper, names.y, box.left + 7, box.top + 16).classList.add('axis-name');
+    if (names.x) label(axisNames, names.x, box.right - 2, box.bottom - 7, { anchor: 'end' }).classList.add('axis-name');
+    const above = box.top >= 22; // the upright axis has its name above the graph, if there is room
+    if (names.y) label(axisNames, names.y, box.left + (above ? 0 : 7), box.top + (above ? -8 : 16)).classList.add('axis-name');
   }
 
   function line(x1, y1, x2, y2, name) {

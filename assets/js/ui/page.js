@@ -24,6 +24,12 @@ function fillNumbers(numbers) {
   }
 }
 
+// Writes the honest time of a lesson into its place: <span data-time="doing"> and <span data-time="watching">.
+function fillTimes(lessonId) {
+  const { minutes } = lessonById(lessonId);
+  for (const place of document.querySelectorAll('[data-time]')) place.textContent = minutes[place.dataset.time];
+}
+
 // The three ticks of a lesson. With names they are a list to read; without, three small signs.
 export function tickRow(ticks, withNames = false) {
   const row = make('ul', withNames ? 'ticks with-names' : 'ticks');
@@ -162,6 +168,7 @@ export function initPage({ lessonId = null, numbers = {} } = {}) {
   initTerms();
   closeTermsFromOutside();
   if (lessonId) {
+    fillTimes(lessonId);
     drawNeighbours(lessonId);
     rememberPlace(lessonId);
   }

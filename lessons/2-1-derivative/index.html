@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>2.1 इसी क्षण की चाल: अवकलज | गणित मार्ग</title>
+  <meta name="description" content="एक ही क्षण पर गाड़ी की चाल कितनी है? दो बिंदुओं को पास लाकर अवकलज स्वयं खोजिए।">
+  <script src="../../assets/js/theme-first.js"></script>
+  <link rel="preload" href="../../assets/fonts/Mukta-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="modulepreload" href="../../assets/data/glossary.js">
+  <link rel="modulepreload" href="../../assets/data/lessons.js">
+  <link rel="modulepreload" href="../../assets/data/videos.js">
+  <link rel="modulepreload" href="../../assets/js/maths/calculus.js">
+  <link rel="modulepreload" href="../../assets/js/maths/functions.js">
+  <link rel="modulepreload" href="../../assets/js/maths/numbers.js">
+  <link rel="modulepreload" href="../../assets/js/ui/chips.js">
+  <link rel="modulepreload" href="../../assets/js/ui/drag.js">
+  <link rel="modulepreload" href="../../assets/js/ui/field.js">
+  <link rel="modulepreload" href="../../assets/js/ui/formula.js">
+  <link rel="modulepreload" href="../../assets/js/ui/guess.js">
+  <link rel="modulepreload" href="../../assets/js/ui/html.js">
+  <link rel="modulepreload" href="../../assets/js/ui/lesson-page.js">
+  <link rel="modulepreload" href="../../assets/js/ui/link.js">
+  <link rel="modulepreload" href="../../assets/js/ui/modelmap.js">
+  <link rel="modulepreload" href="../../assets/js/ui/motion.js">
+  <link rel="modulepreload" href="../../assets/js/ui/page.js">
+  <link rel="modulepreload" href="../../assets/js/ui/practice.js">
+  <link rel="modulepreload" href="../../assets/js/ui/progress.js">
+  <link rel="modulepreload" href="../../assets/js/ui/quiz.js">
+  <link rel="modulepreload" href="../../assets/js/ui/readout.js">
+  <link rel="modulepreload" href="../../assets/js/ui/stage.js">
+  <link rel="modulepreload" href="../../assets/js/ui/stepper.js">
+  <link rel="modulepreload" href="../../assets/js/ui/svg.js">
+  <link rel="modulepreload" href="../../assets/js/ui/tasks.js">
+  <link rel="modulepreload" href="../../assets/js/ui/term.js">
+  <link rel="modulepreload" href="../../assets/js/ui/video.js">
+  <link rel="modulepreload" href="../../assets/js/ui/words.js">
+  <link rel="modulepreload" href="lesson.js">
+  <script type="module" src="lab.js"></script>
+</head>
+<body>
+  <header id="site-head"><a class="site-name" href="../../index.html">गणित मार्ग</a></header>
+  <main>
+    <h1><span class="number">2.1</span> इसी क्षण की चाल: अवकलज</h1>
+    <p class="names">अवकलज · derivative · डेरिवेटिव</p>
+    <p class="time">लगभग <span data-time="doing">25</span> मिनट करने में, <span data-time="watching">17</span> मिनट देखने में</p>
+
+    <details class="remind">
+      <summary>याद कीजिए: सीधी रेखा की ढाल कैसे निकालते हैं?</summary>
+      <div class="with-drawing">
+        <svg class="drawing" viewBox="0 0 96 124" aria-hidden="true">
+          <path class="line is-output" d="M14 119L60 4"/>
+          <g class="stair"><path d="M22 99H53V21"/><path class="head" d="M48.5 29L53 21L57.5 29"/></g>
+          <circle class="mark mark-data" cx="22" cy="99" r="5"/><circle class="mark mark-data" cx="53" cy="21" r="5"/>
+          <text class="label is-slope" x="38" y="118" text-anchor="middle" data-n="on">2</text>
+          <text class="label is-slope" x="63" y="66" data-n="up">6</text>
+        </svg>
+        <div>
+          <p><span data-term="graph">ग्राफ़</span> (graph) का हर बिंदु दो संख्याएँ बताता है: आड़ी रेखा पर समय, खड़ी रेखा पर दूरी।</p>
+          <p><span data-term="slope">ढाल</span> (slope) = ऊपर की दूरी ÷ आगे की दूरी। बिंदु <span class="no-break">(<span data-n="ax">1</span>, <span data-n="ay">2</span>)</span> से <span class="no-break">(<span data-n="bx">3</span>, <span data-n="by">8</span>)</span> तक: <span data-n="up">6</span> ऊपर, <span data-n="on">2</span> आगे, इसलिए ढाल <span data-n="rem">3</span> है।</p>
+        </div>
+      </div>
+      <p><a data-lesson="1-2">पूरा पाठ: 1.2</a></p>
+    </details>
+
+    <section class="piece" id="prashna">
+      <h2>प्रश्न</h2>
+      <div class="guess-question">
+        <p>एक ऑटो-रिक्शा खड़ी थी। फिर वह चली और उसकी चाल बढ़ती गई। पहले <span data-n="t3">3</span> सेकंड में वह <span data-n="s3">9</span> मीटर चली।</p>
+        <p>ठीक <span data-n="t3">3</span> सेकंड पूरे होने के क्षण पर उसका स्पीडोमीटर कितनी चाल दिखा रहा था? पहले अनुमान लगाइए।</p>
+        <div class="guess-buttons">
+          <button class="button" type="button" value="3"><span data-n="avg">3</span> मीटर प्रति सेकंड</button>
+          <button class="button" type="button" value="6"><span data-n="d3">6</span> मीटर प्रति सेकंड</button>
+          <button class="button" type="button" value="9"><span data-n="s3">9</span> मीटर प्रति सेकंड</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="lab">
+      <div class="dock">
+        <div class="readouts">
+          <div>
+            <p><span class="is-input">t: <span data-live="t">1</span> सेकंड</span> · <span class="is-slope">h: <span data-live="h">1</span> सेकंड</span></p>
+            <p><span class="is-slope">दूरी का अंतर: <span data-live="rise">3</span> मीटर</span></p>
+            <p><span class="is-slope">ढाल: <span data-live="slope">3</span> मीटर प्रति सेकंड</span></p>
+          </div>
+        </div>
+        <div class="stage two-graphs" role="group" aria-label="ऑटो की यात्रा का ग्राफ़: समय के साथ दूरी। उस पर दो बिंदु P और Q हैं। पहले कार्य के बाद नीचे हर क्षण की ढाल का ग्राफ़ खुलता है।">
+          <svg class="picture" id="trip"></svg>
+          <svg class="picture" id="speed"></svg>
+          <p class="stage-wait">प्रयोग नहीं चल रहा? पृष्ठ को फिर से खोलिए। इसे वेबसाइट के पते से खोलना है, फ़ाइल पर दो बार क्लिक करके नहीं।</p>
+        </div>
+        <div class="controls"><div id="gaps"></div></div>
+      </div>
+
+      <div class="lab-text">
+        <section class="piece" id="prayog">
+          <h2>प्रयोग</h2>
+          <p>बिंदु P को पकड़कर खिसकाइए। बिंदु Q उससे h सेकंड आगे है। h को चित्र के नीचे के बटनों से बदलिए।</p>
+          <ol class="tasks">
+            <li data-task>
+              <p>P को t = <span data-n="t3">3</span> पर रखिए। अब h को छोटा करते जाइए और देखिए कि <span data-term="slope">ढाल</span> किस संख्या के पास ठहरती है।</p>
+              <p class="hint-line">नीचे h के बटन दबाइए: <span data-n="h05">0.5</span>, फिर <span data-n="h01">0.1</span>, फिर <span data-n="h001">0.01</span> वाला।</p>
+              <p class="done-line">ढाल <span data-n="a1">7</span>, <span data-n="a05">6.5</span>, <span data-n="a01">6.1</span>, <span data-n="a001">6.01</span> होती गई। वह <span data-n="d3">6</span> के पास ठहरती है। <span data-n="t3">3</span> सेकंड के क्षण पर चाल <span data-n="d3">6</span> मीटर प्रति सेकंड है।</p>
+            </li>
+            <li data-task>
+              <p>अब ऑटो ब्रेक लगा रही है। t = <span data-n="t5">5</span> पर ढाल कितनी होगी? पहले चुनिए, फिर P को वहाँ ले जाकर जाँचिए।</p>
+              <div class="chips" data-predict role="radiogroup" aria-label="आपका अनुमान">
+                <label class="chip"><input type="radio" name="guess-2" value="4">लगभग <span data-n="d5">4</span></label>
+                <label class="chip"><input type="radio" name="guess-2" value="6">लगभग <span data-n="d3">6</span></label>
+                <label class="chip"><input type="radio" name="guess-2" value="8">लगभग <span data-n="d4">8</span></label>
+              </div>
+              <p class="hint-line">पहले तीन में से एक अनुमान चुनिए। फिर P को <span data-n="t5">5</span> पर ले जाइए और h = <span data-n="h001">0.01</span> रखिए।</p>
+              <p class="done-line" data-when="4">ढाल <span data-n="b5">3.98</span>, अर्थात् लगभग <span data-n="d5">4</span>, जैसा आपने चुना था। ब्रेक लगने पर वक्र कम खड़ा है, इसलिए ढाल घटी।</p>
+              <p class="done-line" data-when="6">ढाल <span data-n="b5">3.98</span> निकली, अर्थात् <span data-n="d5">4</span> के पास। ढाल <span data-n="d3">6</span> तो t = <span data-n="t3">3</span> पर थी, जब ऑटो तेज़ हो रही थी।</p>
+              <p class="done-line" data-when="8">ढाल <span data-n="b5">3.98</span> निकली, अर्थात् <span data-n="d5">4</span> के पास। ढाल <span data-n="d4">8</span> तो t = <span data-n="t4">4</span> पर थी। ब्रेक लगने के बाद वह घटने लगी।</p>
+            </li>
+            <li data-task>
+              <p>वह क्षण खोजिए जब ऑटो सबसे दूर है, पर उसकी चाल <span data-n="d7">0</span> है।</p>
+              <p class="hint-line">ऊपर के ग्राफ़ में वह भाग देखिए जहाँ वक्र सपाट है।</p>
+              <p class="done-line">यहाँ दूरी <span data-n="s6">24</span> मीटर है, पर ढाल <span data-n="d7">0</span> है: ऑटो खड़ी है। ढाल ऊँचाई नहीं है। ढाल बताती है कि ऊँचाई कितनी तेज़ी से बदल रही है।</p>
+            </li>
+          </ol>
+          <p class="small">काल्पनिक संख्याएँ: ऑटो <span data-n="t4">4</span> सेकंड तक तेज़ होती है, <span data-n="brakesFor">2</span> सेकंड ब्रेक लगाती है और <span data-n="s6">24</span> मीटर पर रुक जाती है।</p>
+          <p class="small">सरल किया गया चित्र: h कभी ठीक <span data-n="zero">0</span> नहीं होता। हम केवल देखते हैं कि ढाल किस संख्या के पास ठहरती है।</p>
+        </section>
+
+        <section class="piece" id="kya-hua">
+          <h2>क्या हुआ</h2>
+          <div class="stepper">
+            <ol class="step-texts">
+              <li><p><span data-term="curve">वक्र</span> पर दो बिंदु P और Q लिए। उनसे होकर जाती सीधी रेखा <span data-term="secant">छेदक रेखा</span> (secant) है। उसकी ढाल बताती है कि उस बीच ऑटो की औसत चाल कितनी रही: <span data-n="a1">7</span> मीटर प्रति सेकंड।</p></li>
+              <li><p>Q को P के पास लाते गए। ढाल <span data-n="a1">7</span> से <span data-n="a01">6.1</span>, फिर <span data-n="a001">6.01</span> हुई। अंतर जितना छोटा, ढाल उतनी ही <span data-n="d3">6</span> के पास।</p></li>
+              <li><p>जिस संख्या के पास ढाल ठहरती है, वही उस क्षण की चाल है। इसका नाम <span data-term="derivative">अवकलज</span> (derivative) है। ग्राफ़ पर यह P पर वक्र की ढाल है। वहाँ वक्र को छूती रेखा <span data-term="tangent">स्पर्श रेखा</span> (tangent) है।</p></li>
+              <li><p>हर क्षण की अपनी ढाल है। नीचे की पट्टी में वे सब बिंदु हैं: चाल पहले बढ़ी, ब्रेक पर घटी, फिर <span data-n="d7">0</span> हो गई। ऊपर का ग्राफ़ दूरी दिखाता है, नीचे का चाल। अर्थात् अवकलज स्वयं भी एक <span data-term="function">फलन</span> है।</p></li>
+              <li>
+                <p data-when="3">आपका अनुमान <span data-n="avg">3</span> मीटर प्रति सेकंड था। यह पूरे <span data-n="t3">3</span> सेकंड की औसत चाल है: <span data-n="s3">9</span> ÷ <span data-n="t3">3</span> = <span data-n="avg">3</span> मीटर प्रति सेकंड। आरंभ में चाल कम थी और अंत में अधिक। <span data-n="t3">3</span> सेकंड के क्षण पर चाल <span data-n="d3">6</span> मीटर प्रति सेकंड थी।</p>
+                <p data-when="6">आपका अनुमान <span data-n="d3">6</span> मीटर प्रति सेकंड था, और ऑटो की चाल उस क्षण <span data-n="d3">6</span> मीटर प्रति सेकंड ही थी।</p>
+                <p data-when="9">आपका अनुमान <span data-n="s3">9</span> था। <span data-n="s3">9</span> मीटर तय की हुई दूरी है, चाल नहीं। उस क्षण की चाल <span data-n="d3">6</span> मीटर प्रति सेकंड थी।</p>
+                <p data-when="none"><span data-n="t3">3</span> सेकंड के क्षण पर चाल <span data-n="d3">6</span> मीटर प्रति सेकंड थी: न <span data-n="avg">3</span> (वह औसत है), न <span data-n="s3">9</span> (वह दूरी है)।</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="piece" id="sutra">
+          <h2>सूत्र</h2>
+          <div class="formula" data-tex="\slp{\hi{औसत ढाल}} = \dfrac{\out{s(t+h)} - \out{s(t)}}{h}" data-read="औसत ढाल बराबर: ऊपर, टी धन एच पर एस, ऋण एस टी; नीचे एच"></div>
+          <p>अब h को शून्य के पास लाइए:</p>
+          <div class="formula" data-tex="\slp{\dfrac{ds}{dt}} = \lim_{h \to 0} \dfrac{\out{s(t+h)} - \out{s(t)}}{h}" data-read="डी एस बाई डी टी बराबर सीमा, जब एच शून्य की ओर जाता है: ऊपर, टी धन एच पर एस, ऋण एस टी; नीचे एच"></div>
+          <p><strong>ऐसे पढ़िए:</strong> डी एस बाई डी टी बराबर सीमा, जब एच शून्य की ओर जाता है: ऊपर, टी धन एच पर एस, ऋण एस टी; नीचे एच।</p>
+          <p>समय में बहुत छोटा अंतर लीजिए। उतने में दूरी जितनी बदली, उसे समय के अंतर से भाग दीजिए। अंतर जितना छोटा, उत्तर उतना ही उस क्षण की चाल के पास।</p>
+          <h3>हर प्रतीक का अर्थ</h3>
+          <table class="symbols">
+            <tr><td><span data-tex="t">t</span></td><td>समय, सेकंड में: इनपुट</td></tr>
+            <tr><td><span data-tex="s(t)" data-read="एस टी">s(t)</span></td><td>t सेकंड में तय दूरी, मीटर में: आउटपुट</td></tr>
+            <tr><td><span data-tex="h">h</span></td><td>समय का छोटा अंतर</td></tr>
+            <tr><td><span data-tex="s(t+h) - s(t)" data-read="टी धन एच पर एस, ऋण एस टी">s(t + h) − s(t)</span></td><td>उतने समय में दूरी का अंतर</td></tr>
+            <tr><td><span data-tex="\dfrac{ds}{dt}" data-read="डी एस बाई डी टी">ds/dt</span></td><td>अवकलज: t के बदलने पर s के बदलने की दर। ‘ds’ एक साथ पढ़िए: s में बहुत छोटा अंतर। इसी को <span data-tex="f'(x)" data-read="एफ़ डैश एक्स">f'(x)</span> भी लिखते हैं: ‘एफ़ डैश एक्स’</td></tr>
+            <tr><td><span data-tex="\lim_{h \to 0}" data-read="सीमा, जब एच शून्य की ओर जाता है">lim</span></td><td><span data-term="limit">सीमा</span> (limit): h को शून्य के पास, और पास लाने पर ढाल जिस संख्या के पास ठहरे। h कभी ठीक शून्य नहीं होता।</td></tr>
+          </table>
+          <h3>इन संख्याओं के साथ</h3>
+          <div class="formula" data-tex="\dfrac{\out{\val{sq}{9.0601}} - \out{\val{sp}{9}}}{\val{h}{0.01}} = \slp{\val{slope}{6.01}}" data-read="ऊपर दूरी का अंतर, नीचे समय का अंतर, बराबर ढाल"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="piece" id="haath-se">
+      <h2>हाथ से</h2>
+      <div class="example">
+        <p>पहले <span data-n="t4">4</span> सेकंड में ऑटो का नियम s = t² है। t = <span data-n="t3">3</span> सेकंड के क्षण पर उसकी चाल निकालिए।</p>
+        <ol class="example-lines">
+          <li>P पर दूरी: s(<span data-n="t3">3</span>) = <span data-n="t3">3</span> × <span data-n="t3">3</span> = <span data-n="s3">9</span> मीटर।</li>
+          <li>थोड़ा आगे, h = <span data-n="h01">0.1</span> लेकर: s(<span data-n="t31">3.1</span>) = <span data-n="t31">3.1</span> × <span data-n="t31">3.1</span> = <span data-n="s31">9.61</span> मीटर।</li>
+          <li>दूरी का अंतर: <span data-n="s31">9.61</span> − <span data-n="s3">9</span> = <span data-n="d01">0.61</span> मीटर। समय का अंतर <span data-n="h01">0.1</span> सेकंड।</li>
+          <li>औसत ढाल: <span data-n="d01">0.61</span> ÷ <span data-n="h01">0.1</span> = <span data-n="a01">6.1</span> मीटर प्रति सेकंड।</li>
+          <li>और पास, h = <span data-n="h001">0.01</span> लेकर: s(<span data-n="t301">3.01</span>) = <span data-n="s301">9.0601</span> मीटर। अंतर <span data-n="d001">0.0601</span> मीटर। ढाल: <span data-n="d001">0.0601</span> ÷ <span data-n="h001">0.01</span> = <span data-n="a001">6.01</span> मीटर प्रति सेकंड।</li>
+          <li>h = <span data-n="h1">1</span>, <span data-n="h01">0.1</span> और <span data-n="h001">0.01</span> पर ढाल <span data-n="a1">7</span>, <span data-n="a01">6.1</span> और <span data-n="a001">6.01</span> आई। ये <span data-n="d3">6</span> के पास ठहरती हैं। इसलिए t = <span data-n="t3">3</span> पर अवकलज <span data-n="d3">6</span> मीटर प्रति सेकंड है, अर्थात् <span data-n="kmh">21.6</span> किलोमीटर प्रति घंटा।</li>
+        </ol>
+      </div>
+      <div class="practice">
+        <h3>अभ्यास</h3>
+        <p>ऊँची इमारत की छत से एक गेंद छोड़ी गई। t सेकंड में वह लगभग <span data-n="ball">5</span>t² मीटर गिरती है। t = <span data-q="T">3</span> सेकंड के क्षण पर उसकी चाल निकालिए।</p>
+        <p class="small"><span data-n="ball">5</span>t² एक अच्छा अनुमान है। ठीक मान <span data-n="ballExact">4.9</span>t² के पास है।</p>
+        <div class="part" data-part="a">
+          <p>(क) h = <span data-n="h01">0.1</span> लेकर औसत ढाल निकालिए।</p>
+          <p data-reply="gap">यह दूरी का अंतर है। इसे h = <span data-n="h01">0.1</span> से भाग देना शेष है।</p>
+          <p data-reply="distance">यह <span data-q="T1">3.1</span> सेकंड तक गिरी दूरी है, ढाल नहीं। इसमें से <span data-q="T">3</span> सेकंड की दूरी घटाइए, फिर <span data-n="h01">0.1</span> से भाग दीजिए।</p>
+          <p data-reply="limit">यह अवकलज है, जब h बहुत छोटा हो। h = <span data-n="h01">0.1</span> पर उत्तर इससे थोड़ा अधिक आता है।</p>
+          <p data-reply="no-five"><span data-n="ball">5</span> से गुणा करना रह गया: दूरी <span data-n="ball">5</span>t² है, t² नहीं।</p>
+          <p data-reply="other">फिर प्रयास कीजिए: <span data-q="T1">3.1</span> सेकंड की दूरी में से <span data-q="T">3</span> सेकंड की दूरी घटाइए, फिर उसे <span data-n="h01">0.1</span> से भाग दीजिए।</p>
+        </div>
+        <div class="part" data-part="b">
+          <p>(ख) उस क्षण का अवकलज कितना है?</p>
+          <p data-reply="average"><span data-q="ps">45</span> ÷ <span data-q="T">3</span> = <span data-q="pavg">15</span> तो पूरे <span data-q="T">3</span> सेकंड की औसत चाल है। उस क्षण की चाल के लिए h छोटा कीजिए।</p>
+          <p data-reply="gap-slope"><span data-q="pa">30.5</span> तो h = <span data-n="h01">0.1</span> की औसत ढाल है। h को और छोटा कीजिए: ढाल किस संख्या के पास ठहरती है?</p>
+          <p data-reply="distance"><span data-q="ps">45</span> मीटर गिरी हुई दूरी है, चाल नहीं।</p>
+        </div>
+        <p class="hint-line"><span data-q="T">3</span> और <span data-q="T1">3.1</span> सेकंड की दूरी अलग-अलग निकालिए। फिर उनके अंतर को <span data-n="h01">0.1</span> से भाग दीजिए।</p>
+        <div class="solution">
+          <p><span data-q="T">3</span> सेकंड में दूरी: <span data-n="ball">5</span> × <span data-q="T">3</span> × <span data-q="T">3</span> = <span data-q="ps">45</span> मीटर। <span data-q="T1">3.1</span> सेकंड में: <span data-n="ball">5</span> × <span data-q="T1">3.1</span> × <span data-q="T1">3.1</span> = <span data-q="ps1">48.05</span> मीटर।</p>
+          <p>अंतर <span data-q="pd">3.05</span> मीटर। औसत ढाल: <span data-q="pd">3.05</span> ÷ <span data-n="h01">0.1</span> = <span data-q="pa">30.5</span> मीटर प्रति सेकंड।</p>
+          <p>h = <span data-n="h001">0.01</span> पर ढाल <span data-q="pa2">30.05</span> आती है। संख्याएँ <span data-q="pdv">30</span> के पास ठहरती हैं, इसलिए अवकलज <span data-q="pdv">30</span> मीटर प्रति सेकंड है।</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="piece" id="ai-mein">
+      <h2>AI में कहाँ</h2>
+      <div data-lit="slopes"></div>
+      <p>सीखते समय मॉडल अपनी हर संख्या के लिए एक ही प्रश्न पूछता है: ‘इस <span data-term="parameter">प्राचल</span> (parameter) को थोड़ा बढ़ाऊँ, तो <span data-term="loss">हानि</span> (loss) बढ़ेगी या घटेगी, और कितनी?’</p>
+      <p>इसका उत्तर अवकलज है: प्राचल के बदलने पर हानि के बदलने की दर।</p>
+      <p>ढाल ऊपर की ओर हो, तो प्राचल घटाया जाता है। ढाल नीचे की ओर हो, तो बढ़ाया जाता है। ढाल जितनी बड़ी, परिवर्तन उतना बड़ा।</p>
+      <p><a href="../../index.html">मुख्य पृष्ठ की मशीन</a> में ‘w की ढाल’ और ‘b की ढाल’ यही अवकलज हैं।</p>
+    </section>
+
+    <section class="piece" id="video">
+      <h2>वीडियो</h2>
+      <div class="video" data-video="1OgbZOmj-DQ"></div>
+      <div class="video" data-video="9vKqVkMQHKk"></div>
+      <details>
+        <summary>अतिरिक्त वीडियो</summary>
+        <div class="video" data-video="l030s9juTRs"></div>
+        <div class="video" data-video="WUvTyaaNkzM"></div>
+      </details>
+    </section>
+
+    <section class="piece" id="jaanch">
+      <h2>जाँच</h2>
+      <div class="question" data-question>
+        <p>s = t² पर t = <span data-n="t2">2</span> और h = <span data-n="h01">0.1</span> लीजिए। औसत ढाल कितनी है?</p>
+        <ul class="options">
+          <li><button class="option" type="button"><span data-n="q1lim">4</span></button><p class="why"><span data-n="q1lim">4</span> अवकलज है: h बहुत छोटा होने पर ढाल यहाँ ठहरती है। h = <span data-n="h01">0.1</span> पर उत्तर इससे थोड़ा अधिक है।</p></li>
+          <li><button class="option" type="button"><span data-n="q1d">0.41</span></button><p class="why">यह केवल दूरी का अंतर है। इसे h = <span data-n="h01">0.1</span> से भाग देना शेष है।</p></li>
+          <li><button class="option" type="button" data-right><span data-n="q1">4.1</span></button><p class="why">s(<span data-n="t21">2.1</span>) = <span data-n="q1s">4.41</span> और s(<span data-n="t2">2</span>) = <span data-n="q1p">4</span> है। अंतर <span data-n="q1d">0.41</span> है, और <span data-n="q1d">0.41</span> ÷ <span data-n="h01">0.1</span> = <span data-n="q1">4.1</span> मीटर प्रति सेकंड।</p></li>
+          <li><button class="option" type="button"><span data-n="q1s">4.41</span></button><p class="why">यह s(<span data-n="t21">2.1</span>) है: दूरी, ढाल नहीं।</p></li>
+        </ul>
+      </div>
+      <div class="question" data-question>
+        <p>t = <span data-n="t7">7</span> सेकंड पर ऑटो <span data-n="s6">24</span> मीटर दूर खड़ी है। उस क्षण का अवकलज कितना है?</p>
+        <ul class="options">
+          <li><button class="option" type="button"><span data-n="s6">24</span> मीटर प्रति सेकंड</button><p class="why"><span data-n="s6">24</span> मीटर दूरी है: ग्राफ़ की ऊँचाई। अवकलज ऊँचाई नहीं, ढाल है, और वहाँ ग्राफ़ सपाट है।</p></li>
+          <li><button class="option" type="button" data-right><span data-n="d7">0</span> मीटर प्रति सेकंड</button><p class="why">ऑटो खड़ी है, इसलिए दूरी बदल नहीं रही। ग्राफ़ वहाँ सपाट है, और सपाट रेखा की ढाल <span data-n="d7">0</span> होती है।</p></li>
+          <li><button class="option" type="button"><span data-n="avg7">3.43</span> मीटर प्रति सेकंड</button><p class="why">यह <span data-n="s6">24</span> ÷ <span data-n="t7">7</span> है: पूरी यात्रा की औसत चाल। अवकलज एक क्षण की चाल है, और उस क्षण ऑटो खड़ी है।</p></li>
+        </ul>
+      </div>
+      <div class="question" data-question>
+        <p>ds/dt को कैसे पढ़ते हैं, और इसका अर्थ क्या है?</p>
+        <ul class="options">
+          <li><button class="option" type="button" data-right>डी एस बाई डी टी: समय के बहुत छोटे अंतर में दूरी का जो अंतर आए, उसे समय के उसी अंतर से भाग दीजिए।</button><p class="why">यही अवकलज है: उस क्षण पर दूरी के बदलने की दर।</p></li>
+          <li><button class="option" type="button">d गुणा s को d गुणा t से भाग। ऊपर-नीचे का d कट जाता है और s ÷ t बचता है।</button><p class="why">यहाँ d कोई संख्या नहीं है जिसे काटा जाए। ‘ds’ एक साथ पढ़िए: s में बहुत छोटा अंतर।</p></li>
+          <li><button class="option" type="button">कुल दूरी भाग कुल समय।</button><p class="why">वह पूरी यात्रा की औसत चाल है। ds/dt एक ही क्षण की चाल बताता है।</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="piece" id="ek-pankti">
+      <h2>एक पंक्ति में</h2>
+      <p class="closing-line">अवकलज बताता है कि ठीक एक क्षण पर कोई मात्रा किस दर से बदल रही है। ग्राफ़ पर यह उस बिंदु पर वक्र की ढाल है।</p>
+      <p class="root-word"><strong>शब्द का मूल:</strong> अवकलज = अवकल (अव + कल्, गिनना) + ज (से जन्मा) - "अवकलन से मिला फलन" (आधुनिक शब्द)</p>
+      <p><strong>अगले पाठ में:</strong> बिना नापे ढाल कैसे निकालें।</p>
+    </section>
+  </main>
+  <footer id="site-foot"></footer>
+</body>
+</html>

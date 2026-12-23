@@ -70,7 +70,7 @@ export const LESSONS = [
 
   // भाग 2
   {
-    id: '2-1', number: '2.1', folder: '2-1-derivative', part: 2, stage: 1, built: false,
+    id: '2-1', number: '2.1', folder: '2-1-derivative', part: 2, stage: 1, built: true,
     title: 'इसी क्षण की चाल: अवकलज',
     plain: 'इसी क्षण की चाल',
     term: 'अवकलज', english: 'derivative', englishDev: 'डेरिवेटिव',

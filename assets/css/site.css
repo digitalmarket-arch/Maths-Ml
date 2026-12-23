@@ -88,6 +88,7 @@ button, input { font: inherit; color: inherit; }
 
 .small { font-size: var(--small); line-height: 1.6; color: var(--muted); }
 .num, [data-live] { font-variant-numeric: tabular-nums; }
+.no-break { white-space: nowrap; }
 .soon { font-size: var(--small); color: var(--muted); }
 .notice { margin-top: 24px; padding: 8px 12px; border: 1px dashed var(--s-neutral); border-radius: 6px; }
 
@@ -233,6 +234,7 @@ section.piece > h2::before {
 }
 h2 .aside { margin-left: auto; font: 400 var(--small)/1.4 var(--text); color: var(--muted); }
 
+.guess-question > * + * { margin-top: 8px; }
 .guess-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .guess-buttons .button { padding: 5px 8px; border-radius: 14px; }
 .guess-line { justify-content: space-between; }
@@ -250,6 +252,10 @@ h2 .aside { margin-left: auto; font: 400 var(--small)/1.4 var(--text); color: va
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px var(--side) 0; }
 .lab-text > section { scroll-margin-top: var(--dock-height, 0px); }
 .lab-text :is(a, button, input, summary, [tabindex]) { scroll-margin: calc(var(--dock-height, 0px) + 12px) 0 12px; }
+
+/* Two graphs that share one axis. The lower one is closed until it is needed. */
+.two-graphs { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 0fr); transition: grid-template-rows 0.4s; }
+.two-graphs.is-open { grid-template-rows: minmax(0, 62fr) minmax(0, 38fr); }
 
 /* Shown only when the scripts of the page did not start. */
 .stage-wait { position: absolute; inset: 0; margin: auto; height: fit-content; padding: 16px; visibility: hidden; animation: show 0s 5s forwards; }
@@ -290,6 +296,7 @@ h2 .aside { margin-left: auto; font: 400 var(--small)/1.4 var(--text); color: va
 .label.is-slope { fill: var(--c-slope-ink); }
 .label.is-error { fill: var(--c-error-ink); }
 .label.axis-name { fill: var(--muted); font-weight: 400; }
+.axis-names { pointer-events: none; }
 .label.by-hand { fill: var(--muted); font: 400 18px var(--hand); }
 
 .line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
@@ -308,6 +315,10 @@ h2 .aside { margin-left: auto; font: 400 var(--small)/1.4 var(--text); color: va
 .mark-data { fill: var(--c-truth); stroke: var(--stage); stroke-width: 2; }
 .mark-class-a { fill: var(--c-class-a); stroke: var(--stage); stroke-width: 1.5; }
 .mark-class-b { fill: var(--c-class-b); stroke: var(--c-truth); stroke-width: 1.5; stroke-linejoin: round; }
+.mark-near { fill: var(--c-input); stroke: var(--stage); stroke-width: 1.5; }
+.mark-now { fill: var(--stage); stroke: var(--c-slope); stroke-width: 2.5; }
+.lens { fill: var(--stage); }
+.lens-rim { fill: none; stroke: var(--line); stroke-width: 1.5; }
 .stair { fill: none; stroke: var(--c-slope); stroke-width: 2; }
 .stair path:first-child { stroke-dasharray: 6 4; }
 .error-bar { fill: none; stroke: var(--c-error); stroke-width: 2.5; stroke-linecap: round; }
@@ -373,7 +384,7 @@ h2 .aside { margin-left: auto; font: 400 var(--small)/1.4 var(--text); color: va
 
 /* ---------- 10 By hand and quiz ---------- */
 
-.example-lines { display: grid; gap: 4px; margin-top: 8px; }
+.example-lines { display: grid; gap: 4px; margin-block: 8px; }
 .example-lines > li { padding: 4px 0 4px 12px; border-left: 3px solid var(--grid-strong); }
 .practice, .question { padding-top: 12px; border-top: 1px solid var(--grid-strong); }
 .practice > * + *, .question > * + *, .part > * + *, .solution > * + * { margin-top: 12px; }
@@ -421,7 +432,7 @@ details > * + * { margin-top: 8px; }
 .remind { margin-top: 8px; padding-inline: 12px; background: var(--raised); border: 1px solid var(--border); border-radius: 6px; }
 .remind[open] { padding-bottom: 12px; }
 .remind .with-drawing { display: flex; gap: 16px; align-items: center; }
-.remind svg.drawing { flex: none; width: 96px; height: 116px; }
+.remind svg.drawing { flex: none; width: 96px; height: 124px; }
 
 [data-term] { font-weight: 600; text-decoration: underline dotted var(--line) 2px; text-underline-offset: 0.25em; cursor: help; }
 .term-box {

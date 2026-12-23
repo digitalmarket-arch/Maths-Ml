@@ -61,12 +61,12 @@ The curve is smooth: the slope is 8 on both sides of t = 4 and 0 on both sides o
 - Point **P** on the curve at time `t` (input ring, the handle) and point **Q** on the curve at time `t + h` (small filled dot), both with their letters.
 - The straight line through P and Q, drawn across the whole graph in the slope colour, dashed: the secant.
 - A staircase from P to Q in the slope colour: a flat piece labelled «h» and a standing piece labelled «दूरी का अंतर».
-- A round lens (about 96 px) in the free top-left corner, shown when `h ≤ 0.1`. On a phone 0.1 second is under 5 px wide and 0.01 is under 1 px, so without the lens nothing would be seen to move. The lens shows the curve and the line near P, enlarged so that Q always sits a quarter of the lens away from P. Label: «P के पास का बड़ा चित्र». As `h` shrinks, the curve inside the lens looks straighter and the line lies along it.
+- A round lens (about 96 px) in the free top-left corner, shown when `h ≤ 0.1`. On a phone 0.1 second is under 5 px wide and 0.01 is under 1 px, so without the lens nothing would be seen to move. The lens shows the curve and the line near P, enlarged so that Q always sits a quarter of the lens away from P. Label, in two short lines to the right of the lens: «P के पास का बड़ा चित्र». As `h` shrinks, the curve inside the lens looks straighter and the line lies along it.
 - Lower strip: the same time axis; slope from 0 to 10, named «ढाल = चाल (मीटर प्रति सेकंड)». It is closed at first and opens when task 1 is done; from then on the upper graph takes about 62% of the stage height and the strip the rest. A hollow dot at (`t`, current slope) follows the reader. While `h ≤ 0.01`, every visited `t` leaves a filled dot that stays (the trail).
 
-**What the reader moves** (three controls).
+**What the reader moves** (three controls). First line of the section: «बिंदु P को पकड़कर खिसकाइए। बिंदु Q उससे h सेकंड आगे है। h को चित्र के नीचे के बटनों से बदलिए।»
 
-1. **P**: «बिंदु P को पकड़कर खिसकाइए». `t` runs from 0 to 7 in steps of 0.1 (the handle follows only the left-right movement of the finger). Keys: ← → move 0.1; with Shift, 1; Home and End go to 0 and 7.
+1. **P**: `t` runs from 0 to 7 in steps of 0.1 (the handle follows only the left-right movement of the finger). Keys: ← → move 0.1; with Shift, 1; Home and End go to 0 and 7.
 2. **h chips** under the stage: «h = 1», «0.5», «0.1», «0.01», «0.001». One is always chosen. On a press Q slides along the curve to its new place (it jumps when motion is reduced). `h` can never be 0, and Q is not dragged: its useful positions are too close for a finger.
 3. «पहले जैसा» returns to the start and clears the trail.
 
@@ -89,17 +89,17 @@ Small line under the stage: «काल्पनिक संख्याएँ:
 | # | Task text | Done when | Witness (states in order) | Line shown when done |
 |---|---|---|---|---|
 | 1 | «P को t = 3 पर रखिए। अब h को छोटा करते जाइए और देखिए कि ढाल किस संख्या के पास ठहरती है।» | `t === 3 && h <= 0.01` | `{t:3,h:1}`, `{t:3,h:0.1}`, `{t:3,h:0.01}` | «कार्य 1 पूर्ण: ढाल {a1=7}, {a05=6.5}, {a01=6.1}, {a001=6.01} होती गई। वह 6 के पास ठहरती है। 3 सेकंड के क्षण पर चाल 6 मीटर प्रति सेकंड है।» |
-| 2 | «अब ऑटो ब्रेक लगा रही है। t = 5 पर ढाल कितनी होगी? पहले चुनिए, फिर P को वहाँ ले जाकर जाँचिए।» with prediction chips «लगभग 4», «लगभग 6», «लगभग 8» | `memo.predicted !== undefined && t === 5 && h <= 0.01` | predicted `4`; `{t:5,h:0.01}` | By prediction. 4: «कार्य 2 पूर्ण: ढाल {b5=3.98}, अर्थात् लगभग 4, जैसा आपने चुना था। ब्रेक लगने पर वक्र कम खड़ा है, इसलिए ढाल घटी।» 6: «कार्य 2 पूर्ण: ढाल {b5=3.98} निकली, लगभग 4। ढाल 6 तो t = 3 पर थी, जब ऑटो तेज़ हो रही थी।» 8: «कार्य 2 पूर्ण: ढाल {b5=3.98} निकली, लगभग 4। ढाल 8 तो t = 4 पर थी; ब्रेक लगने के बाद वह घटने लगी।» |
+| 2 | «अब ऑटो ब्रेक लगा रही है। t = 5 पर ढाल कितनी होगी? पहले चुनिए, फिर P को वहाँ ले जाकर जाँचिए।» with prediction chips «लगभग 4», «लगभग 6», «लगभग 8» | `memo.predicted !== undefined && t === 5 && h <= 0.01` | predicted `4`; `{t:5,h:0.01}` | By prediction. 4: «कार्य 2 पूर्ण: ढाल {b5=3.98}, अर्थात् लगभग 4, जैसा आपने चुना था। ब्रेक लगने पर वक्र कम खड़ा है, इसलिए ढाल घटी।» 6: «कार्य 2 पूर्ण: ढाल {b5=3.98} निकली, अर्थात् 4 के पास। ढाल 6 तो t = 3 पर थी, जब ऑटो तेज़ हो रही थी।» 8: «कार्य 2 पूर्ण: ढाल {b5=3.98} निकली, अर्थात् 4 के पास। ढाल 8 तो t = 4 पर थी। ब्रेक लगने के बाद वह घटने लगी।» |
 | 3 | «वह क्षण खोजिए जब ऑटो सबसे दूर है, पर उसकी चाल 0 है।» | `t >= 6 && Math.abs(slope) < 1e-9` | `{t:6.5,h:0.01}` | «कार्य 3 पूर्ण: यहाँ दूरी {s6=24} मीटर है, पर ढाल 0 है: ऑटो खड़ी है। ढाल ऊँचाई नहीं है। ढाल बताती है कि ऊँचाई कितनी तेज़ी से बदल रही है।» |
 
-Hints (the «संकेत» button of each task): 1 «नीचे h के बटन दबाइए: 0.5, फिर 0.1, फिर 0.01।» · 2 «पहले तीन में से एक अनुमान चुनिए। फिर P को 5 पर ले जाइए और h = 0.01 रखिए।» · 3 «ऊपर के ग्राफ़ में वह भाग देखिए जहाँ वक्र सपाट है।»
+Hints (the «संकेत» button of each task): 1 «नीचे h के बटन दबाइए: 0.5, फिर 0.1, फिर 0.01 वाला।» · 2 «पहले तीन में से एक अनुमान चुनिए। फिर P को 5 पर ले जाइए और h = 0.01 रखिए।» · 3 «ऊपर के ग्राफ़ में वह भाग देखिए जहाँ वक्र सपाट है।»
 
 When task 3 is done, the strip draws the whole speed line through the trail in the slope colour (it rises from 0 to 8, falls back to 0, then stays flat) with the note «चाल का ग्राफ़».
 
 **क्या हुआ** (five steps in the step player; each sets the state and lights one part of the picture).
 
 1. State `{t:3, h:1}`; lights P, Q and the line.
-   > वक्र पर दो बिंदु लिए: P और Q। उनसे होकर जाती सीधी रेखा **छेदक रेखा** (secant) है। उसकी ढाल बताती है कि उस बीच ऑटो की औसत चाल कितनी रही: {a1=7} मीटर प्रति सेकंड।
+   > वक्र पर दो बिंदु P और Q लिए। उनसे होकर जाती सीधी रेखा **छेदक रेखा** (secant) है। उसकी ढाल बताती है कि उस बीच ऑटो की औसत चाल कितनी रही: {a1=7} मीटर प्रति सेकंड।
 2. State `{t:3, h:0.01}`; lights the staircase and the lens.
    > Q को P के पास लाते गए। ढाल {a1=7} से {a01=6.1}, फिर {a001=6.01} हुई। अंतर जितना छोटा, ढाल उतनी ही 6 के पास।
 3. Same state; draws the line that touches the curve at P.
@@ -107,7 +107,7 @@ When task 3 is done, the strip draws the whole speed line through the trail in t
 4. State `{t:6.5, h:0.01}`; lights the strip.
    > हर क्षण की अपनी ढाल है। नीचे की पट्टी में वे सब बिंदु हैं: चाल पहले बढ़ी, ब्रेक पर घटी, फिर 0 हो गई। ऊपर का ग्राफ़ दूरी दिखाता है, नीचे का चाल। अर्थात् अवकलज स्वयं भी एक फलन है।
 5. Shows the opening guess again. One of four lines:
-   - guessed 3: > आपका अनुमान 3 मीटर प्रति सेकंड था। यह पूरे 3 सेकंड की औसत चाल है: 9 ÷ 3 = {avg=3}। आरंभ में चाल कम थी और अंत में अधिक। 3 सेकंड के क्षण पर चाल {d3=6} मीटर प्रति सेकंड थी।
+   - guessed 3: > आपका अनुमान 3 मीटर प्रति सेकंड था। यह पूरे 3 सेकंड की औसत चाल है: 9 ÷ 3 = {avg=3} मीटर प्रति सेकंड। आरंभ में चाल कम थी और अंत में अधिक। 3 सेकंड के क्षण पर चाल {d3=6} मीटर प्रति सेकंड थी।
    - guessed 6: > आपका अनुमान 6 मीटर प्रति सेकंड था, और ऑटो की चाल उस क्षण {d3=6} मीटर प्रति सेकंड ही थी।
    - guessed 9: > आपका अनुमान 9 था। 9 मीटर तय की हुई दूरी है, चाल नहीं। उस क्षण की चाल {d3=6} मीटर प्रति सेकंड थी।
    - no guess made: > 3 सेकंड के क्षण पर चाल {d3=6} मीटर प्रति सेकंड थी: न 3 (वह औसत है), न 9 (वह दूरी है)।
@@ -170,7 +170,7 @@ First the average over a gap, then the derivative. TeX (macros of `plan/0-shared
 > (क) h = 0.1 लेकर औसत ढाल निकालिए।
 > (ख) उस क्षण का अवकलज कितना है?
 
-Small note under it: «5t² एक अच्छा अनुमान है; ठीक मान 4.9t² के पास है।»
+Small note under it: «5t² एक अच्छा अनुमान है। ठीक मान 4.9t² के पास है।» Hint: «3 और 3.1 सेकंड की दूरी अलग-अलग निकालिए। फिर उनके अंतर को 0.1 से भाग दीजिए।»
 
 (क) is a typed number: right answer {pa=30.5}. (ख) is four buttons: «{pavg=15}», «{pdv=30}», «{pa=30.5}», «{ps=45}»; right answer {pdv=30}.
 
@@ -184,7 +184,7 @@ Replies to named mistakes in (क):
 | {pno5=6.1} | «5 से गुणा करना रह गया: दूरी 5t² है, t² नहीं।» |
 | anything else | «फिर प्रयास कीजिए: 3.1 सेकंड की दूरी में से 3 सेकंड की दूरी घटाइए, फिर उसे 0.1 से भाग दीजिए।» |
 
-Replies in (ख): {pavg=15} → «15 तो पूरे 3 सेकंड की औसत चाल है: 45 ÷ 3। उस क्षण की चाल के लिए h छोटा कीजिए।» · {pa=30.5} → «30.5 तो h = 0.1 की औसत ढाल है। h को और छोटा कीजिए: ढाल किस संख्या के पास ठहरती है?» · {ps=45} → «45 मीटर गिरी हुई दूरी है, चाल नहीं।»
+Replies in (ख): {pavg=15} → «45 ÷ 3 = 15 तो पूरे 3 सेकंड की औसत चाल है। उस क्षण की चाल के लिए h छोटा कीजिए।» · {pa=30.5} → «30.5 तो h = 0.1 की औसत ढाल है। h को और छोटा कीजिए: ढाल किस संख्या के पास ठहरती है?» · {ps=45} → «45 मीटर गिरी हुई दूरी है, चाल नहीं।»
 
 Full solution (opens after a right answer, or on «हल दिखाइए»):
 
@@ -223,7 +223,7 @@ Evidence while planning: both mains were read as transcripts (not watched); titl
 
 | Option | Right? | Explanation shown |
 |---|---|---|
-| {q1=4.1} | yes | «s(2.1) = {q1s=4.41} और s(2) = {q1p=4}। अंतर {q1d=0.41} है, और {q1d=0.41} ÷ 0.1 = {q1=4.1} मीटर प्रति सेकंड।» |
+| {q1=4.1} | yes | «s(2.1) = {q1s=4.41} और s(2) = {q1p=4} है। अंतर {q1d=0.41} है, और {q1d=0.41} ÷ 0.1 = {q1=4.1} मीटर प्रति सेकंड।» |
 | {q1lim=4} | no | «4 अवकलज है: h बहुत छोटा होने पर ढाल यहाँ ठहरती है। h = 0.1 पर उत्तर इससे थोड़ा अधिक है।» |
 | {q1d=0.41} | no | «यह केवल दूरी का अंतर है। इसे h = 0.1 से भाग देना शेष है।» |
 | {q1s=4.41} | no | «यह s(2.1) है: दूरी, ढाल नहीं।» |
@@ -243,7 +243,7 @@ Evidence while planning: both mains were read as transcripts (not watched); titl
 | Option | Right? | Explanation shown |
 |---|---|---|
 | «डी एस बाई डी टी: समय के बहुत छोटे अंतर में दूरी का जो अंतर आए, उसे समय के उसी अंतर से भाग दीजिए।» | yes | «यही अवकलज है: उस क्षण पर दूरी के बदलने की दर।» |
-| «d गुणा s, भाग d गुणा t। ऊपर-नीचे का d कट जाता है और s ÷ t बचता है।» | no | «यहाँ d कोई संख्या नहीं है जिसे काटा जाए। ‘ds’ एक साथ पढ़िए: s में बहुत छोटा अंतर।» |
+| «d गुणा s को d गुणा t से भाग। ऊपर-नीचे का d कट जाता है और s ÷ t बचता है।» | no | «यहाँ d कोई संख्या नहीं है जिसे काटा जाए। ‘ds’ एक साथ पढ़िए: s में बहुत छोटा अंतर।» |
 | «कुल दूरी भाग कुल समय।» | no | «वह पूरी यात्रा की औसत चाल है। ds/dt एक ही क्षण की चाल बताता है।» |
 
 ### 9. Known answers for the tests
@@ -289,9 +289,9 @@ More checks for `lesson.test.js`:
 >
 > **शब्द का मूल:** अवकलज = अवकल (अव + कल्, गिनना) + ज (से जन्मा) - "अवकलन से मिला फलन" (आधुनिक शब्द)
 >
-> **अगला पाठ:** 2.2 ढाल निकालने के छोटे नियम: बिना नापे ढाल कैसे निकालें।
+> **अगले पाठ में:** बिना नापे ढाल कैसे निकालें।
 
-Until stage 4 is built, the next-lesson link reads «शीघ्र आ रहा है», and the page offers the home page instead.
+The next lesson itself («2.2 ढाल निकालने के छोटे नियम») stands in the row of neighbours under it. Until stage 4 is built it reads «शीघ्र आ रहा है» there, and the page offers the home page instead.
 
 ---
 
