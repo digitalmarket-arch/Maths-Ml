@@ -17,14 +17,5 @@ export function initLessonPage({ lessonId, numbers, practice }) {
   initFormulas();
   initPractice(document.getElementById('haath-se'), { lessonId, make: practice });
   initQuiz(document.getElementById('jaanch'), { lessonId });
-  keepClearOfDock();
   return { guess: initGuess(document.getElementById('prashna'), { lessonId }) };
-}
-
-// Tells the style sheet how high the dock is, so that nothing scrolls to a place behind it.
-export function keepClearOfDock() {
-  const dock = document.querySelector('.dock');
-  const measure = () => document.documentElement.style.setProperty('--dock-height', `${dock.offsetHeight}px`);
-  new ResizeObserver(measure).observe(dock);
-  measure();
 }

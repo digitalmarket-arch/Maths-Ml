@@ -10,6 +10,7 @@ const PLAY_PAUSE = 900; // milliseconds between two states when «दिखा�
 
 // Watches the tasks and knows nothing about the page. Each task is { done: (state, d, memo) => true or false }.
 // Each task has its own memo, an object in which it may remember something, such as a prediction.
+// done() may be asked twice about the same state, so it must not count how often it is asked.
 // inOrder: a task is watched only when all tasks before it are finished.
 export function watchTasks(tasks, { finished = [], inOrder = true } = {}) {
   const done = tasks.map((_, i) => Boolean(finished[i]));
@@ -88,12 +89,12 @@ export function initTasks(element, { tasks, witness = [], apply, lessonId = null
 
   function check(state, d) {
     last = [state, d];
-    const i = watch.check(state, d);
-    if (i === -1) return;
-    announce(openLine(i, tasks[i].say?.(state, d, watch.memos[i])).textContent);
-    if (lessonId) mark(lessonId, 'lab', i);
-    refresh();
-    onDone(i);
+    for (let i = watch.check(state, d); i !== -1; i = watch.check(state, d)) { // one state may finish two tasks
+      announce(openLine(i, tasks[i].say?.(state, d, watch.memos[i])).textContent);
+      if (lessonId) mark(lessonId, 'lab', i);
+      refresh();
+      onDone(i);
+    }
   }
 
   /* ---------- predictions, hints, showing ---------- */

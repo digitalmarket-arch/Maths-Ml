@@ -6,9 +6,10 @@ export function lessMotion() {
 }
 
 // Runs draw(part) with part going smoothly from 0 to 1 in `ms` milliseconds.
-// With less motion it calls draw(1) at once. The result is a function that stops the movement.
+// With less motion, or with 0 milliseconds, it calls draw(1) at once.
+// The result is a function that stops the movement.
 export function tween(ms, draw, done = () => {}) {
-  if (lessMotion()) {
+  if (ms === 0 || lessMotion()) {
     draw(1);
     done();
     return () => {};

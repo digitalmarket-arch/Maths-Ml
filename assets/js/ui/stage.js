@@ -58,7 +58,7 @@ export function makeStage(svg, { x, y, grid, names = {}, format = {}, area = who
     axisNames.replaceChildren();
     const xs = marks(x, grid.x);
     const ys = marks(y, grid.y);
-    for (const v of xs) line(X(v), box.top, X(v), box.bottom, v === 0 ? 'axis' : 'grid-line');
+    for (const v of xs) line(X(v), box.top, X(v), box.bottom, v === 0 ? 'axis upright' : 'grid-line');
     for (const v of ys) line(box.left, Y(v), box.right, Y(v), v === 0 ? 'axis' : 'grid-line strong');
     if (x[0] > 0) line(box.left, box.top, box.left, box.bottom, 'axis');
 

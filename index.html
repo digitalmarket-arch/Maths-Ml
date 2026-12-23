@@ -3,13 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>गणित मार्ग</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>गणित मार्ग: AI के पीछे का गणित, हिंदी में</title>
+  <meta name="description" content="AI के पीछे का गणित, हिंदी में। कोडिंग नहीं चाहिए, पुराना बीजगणित भी नहीं।">
+  <script src="assets/js/theme-first.js"></script>
+  <link rel="preload" href="assets/fonts/Mukta-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="modulepreload" href="assets/data/glossary.js">
+  <link rel="modulepreload" href="assets/data/lessons.js">
+  <link rel="modulepreload" href="assets/js/maths/bits.js">
+  <link rel="modulepreload" href="assets/js/maths/learn.js">
+  <link rel="modulepreload" href="assets/js/maths/numbers.js">
+  <link rel="modulepreload" href="assets/js/maths/statistics.js">
+  <link rel="modulepreload" href="assets/js/ui/drag.js">
+  <link rel="modulepreload" href="assets/js/ui/html.js">
+  <link rel="modulepreload" href="assets/js/ui/link.js">
+  <link rel="modulepreload" href="assets/js/ui/map.js">
+  <link rel="modulepreload" href="assets/js/ui/motion.js">
+  <link rel="modulepreload" href="assets/js/ui/page.js">
+  <link rel="modulepreload" href="assets/js/ui/progress.js">
+  <link rel="modulepreload" href="assets/js/ui/readout.js">
+  <link rel="modulepreload" href="assets/js/ui/stage.js">
+  <link rel="modulepreload" href="assets/js/ui/svg.js">
+  <link rel="modulepreload" href="assets/js/ui/tasks.js">
+  <link rel="modulepreload" href="assets/js/ui/term.js">
+  <link rel="modulepreload" href="assets/js/ui/words.js">
+  <link rel="modulepreload" href="home/machine.js">
+  <link rel="modulepreload" href="home/visit.js">
+  <script type="module" src="home/lab.js"></script>
 </head>
-<body>
-  <main id="manchitra">
-    <h1>गणित मार्ग</h1>
-    <p>AI के पीछे का गणित, हिंदी में।</p>
+<body class="home">
+  <header id="site-head"><h1 class="site-name">गणित मार्ग</h1></header>
+  <main>
+    <ul class="come-back"></ul>
+    <p class="lead">AI के पीछे का गणित, हिंदी में। कोडिंग नहीं चाहिए, पुराना बीजगणित भी नहीं।</p>
+    <p class="opening"><strong>यह छोटी मशीन आपके सामने सीखेगी।</strong> <span class="no-break"><span data-n="days">8</span> बिंदु = <span data-n="days">8</span> दिन:</span> विज्ञापन पर खर्च और मिली <span data-term="lead">लीड</span>।</p>
+
+    <div class="lab">
+      <div class="dock">
+        <div class="readouts">
+          <div>
+            <p class="is-error">त्रुटि: <span data-live="error">210.5</span></p>
+            <p class="is-param saved">w: <span data-live="w">0</span> · b: <span data-live="b">0</span></p>
+          </div>
+        </div>
+        <p class="trail">त्रुटि = लाल दूरियों के वर्गों का औसत</p>
+        <div class="stage" role="group" aria-label="ग्राफ़: विज्ञापन पर खर्च के साथ मिली लीड, हर दिन का एक बिंदु। एक सीधी रेखा w और b से चलती है। हर बिंदु से रेखा तक की दूरी लाल है।">
+          <svg class="picture"></svg>
+          <p class="stage-wait">मशीन नहीं चल रही? पृष्ठ को फिर से खोलिए। इसे वेबसाइट के पते से खोलना है, फ़ाइल पर दो बार क्लिक करके नहीं।</p>
+        </div>
+        <div class="controls">
+          <button class="button primary" type="button">एक कदम सुधारिए</button>
+          <button class="button" type="button">अपने-आप चलाइए</button>
+        </div>
+      </div>
+
+      <div class="lab-text">
+        <section>
+          <h2>मशीन चलाकर देखिए</h2>
+          <p><span class="is-param">b</span> बताता है कि औसत खर्च वाले दिन कितनी लीड आती हैं। <span class="is-param">w</span> बताता है कि ₹<span data-n="thousand">1,000</span> अधिक खर्च पर कितनी लीड और आती हैं।</p>
+          <ol class="tasks">
+            <li data-task>
+              <p>w और b को पकड़कर खिसकाइए। b से रेखा ऊपर-नीचे होती है, w से झुकती है। <span data-term="error">त्रुटि</span> को जितना हो सके, घटाइए।</p>
+              <p class="done-line">हाथ से त्रुटि <span data-live="error">210.5</span> तक आई। सबसे अच्छी रेखा पर त्रुटि <span data-n="bestError">1</span> है।</p>
+            </li>
+            <li data-task>
+              <p>‘पहले जैसा’ दबाइए। फिर ‘एक कदम सुधारिए’ <span class="no-break"><span data-n="few">3</span> बार</span> दबाइए और त्रुटि को देखिए।</p>
+              <p class="done-line">हर कदम पर w और b थोड़ा बदले और त्रुटि घटी।</p>
+            </li>
+            <li data-task>
+              <p>अब ‘अपने-आप चलाइए’ दबाइए। देखिए कि मशीन कहाँ जाकर रुकती है।</p>
+              <p class="done-line">मशीन भी वहीं पहुँची: <span class="no-break">w = <span data-n="bestW">3</span>,</span> <span class="no-break">b = <span data-n="bestB">14</span></span> के पास।</p>
+            </li>
+          </ol>
+
+          <details class="remind">
+            <summary>मशीन यह कदम कैसे चुनती है?</summary>
+            <p><span data-term="slope">ढाल</span> बताती है कि संख्या को बढ़ाने पर त्रुटि कितनी तेज़ी से बढ़ती है। इसलिए मशीन उलटी दिशा में चलती है।</p>
+            <ul class="slopes">
+              <li class="is-slope">w की ढाल: <span data-live="slopeW">−9</span></li>
+              <li class="is-slope">b की ढाल: <span data-live="slopeB">−28</span></li>
+              <li>कदम = <span data-n="rate">0.1</span> × ढाल, उलटी दिशा में</li>
+            </ul>
+            <p>चित्र के बैंगनी तीर यही कदम दिखाते हैं। <a data-lesson="2-5">पूरा पाठ: 2.5</a></p>
+          </details>
+          <details class="remind">
+            <summary>यह x क्या है?</summary>
+            <p>x = उस दिन का खर्च − औसत खर्च (₹<span data-n="averageSpend">4,000</span>), हज़ार रुपयों में। ऐसा क्यों किया, यह <a data-lesson="2-5">पाठ 2.5</a> में दिखता है। रुपयों में वही रेखा है:</p>
+            <p>लीड = <span data-n="rupeeW">3</span> × (खर्च हज़ार में) + <span data-n="rupeeB">2</span></p>
+          </details>
+
+          <p class="closing-line">यही सीखना है: त्रुटि देखिए, ढाल देखिए, छोटा कदम लीजिए, दोहराइए।</p>
+          <p>बिंदु एक सीध में नहीं हैं, इसलिए त्रुटि <span data-n="bestError">1</span> पर रुकती है, <span class="no-break"><span data-n="zero">0</span> पर नहीं।</span></p>
+        </section>
+
+        <section>
+          <h2>इस मशीन के पीछे कौन-सा गणित है?</h2>
+          <p>किसी पंक्ति को छुइए। चित्र में मशीन का वही भाग उभरेगा।</p>
+          <ul class="doors">
+            <li><button class="door" type="button" value="line">रेखा y = wx + b</button><div><a data-part="1"></a></div></li>
+            <li><button class="door" type="button" value="slope">ढाल का तीर</button><div><a data-part="2"></a></div></li>
+            <li><button class="door" type="button" value="inputs">एक नहीं, अनेक इनपुट</button><div><a data-part="3"></a></div></li>
+            <li><button class="door" type="button" value="scatter">कितना पक्का?</button><div><a data-part="4"></a><a data-part="5"></a></div></li>
+            <li><button class="door" type="button" value="error">त्रुटि</button><div><a data-part="6"></a></div></li>
+            <li><button class="door" type="button" value="saved">सहेजे गए w और b: <span class="no-break"><span data-n="saved">2</span> संख्याएँ,</span> <span class="no-break"><span data-n="bytes">8</span> बाइट</span></button><div><a data-part="7"></a></div></li>
+            <li><button class="door" type="button" value="machine">पूरी मशीन</button><div><a data-part="8"></a></div></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <section id="manchitra">
+      <h2>पाठों का मानचित्र</h2>
+      <p class="map-count"></p>
+      <p class="first-time"><a data-page="start">आरंभ से पहले: स्कूल की <span data-n="schoolFacts">7</span> बातें, <span data-n="schoolMinutes">10</span> मिनट में</a></p>
+      <ul class="hours">
+        <li>पूरा मुख्य मार्ग: लगभग <span data-n="mainHours">19</span> घंटे</li>
+        <li>सब <span data-n="lessons">36</span> पाठ: लगभग <span data-n="allHours">24</span> घंटे</li>
+        <li>सप्ताह में <span data-n="weekHours">4</span> घंटे हों तो मुख्य मार्ग: <span data-n="weeksFrom">4</span> से <span data-n="weeksTo">5</span> सप्ताह</li>
+      </ul>
+      <p class="short-road">सीधा मार्ग: </p>
+      <p class="small">केवल स्मृति के पाठ चाहिए, तो सीधे मार्ग के पाठ पर्याप्त हैं।</p>
+      <ul class="roads">
+        <li class="main-road">मुख्य मार्ग: <span data-n="mainLessons">28</span> पाठ</li>
+        <li class="side-road">पगडंडी: <span data-n="sideLessons">8</span> पाठ, चाहें तो बाद में</li>
+      </ul>
+      <p>हर पाठ में <span data-n="circles">3</span> गोले भरने हैं: प्रयोग, हाथ से और जाँच।</p>
+      <div class="map"></div>
+
+      <details class="remind code-box">
+        <summary>प्रगति कोड</summary>
+        <p>आपकी प्रगति केवल इसी ब्राउज़र में रहती है। दूसरे फ़ोन या लैपटॉप पर यह कोड लिखिए, तो वहाँ भी यही प्रगति दिखेगी।</p>
+        <p class="row"><strong class="code"></strong> <button class="button" type="button">कॉपी कीजिए</button></p>
+        <div class="field"><label for="other-code">दूसरे फ़ोन या लैपटॉप का कोड:</label> <input id="other-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"> <button class="button" type="button">जोड़िए</button></div>
+        <p class="code-reply" hidden></p>
+      </details>
+    </section>
   </main>
+  <footer id="site-foot"></footer>
 </body>
 </html>

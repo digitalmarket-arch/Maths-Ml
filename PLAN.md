@@ -223,7 +223,7 @@ Stage 1
 - [x] 1a Look, page shell, the whole maths library with its known-answer tests (`assets/js/maths/`, `plan/0-shared.md` section 6), tools and tests (`site.css`, `page.js`, `serve.mjs`, `check-pages.mjs`, the three test files)
 - [x] 1b Shared pieces and «नमूना पृष्ठ» (`pages/kit/`)
 - [x] 1c Lesson 2.1
-- [ ] 1d Home page: machine, doors, map
+- [x] 1d Home page: machine, doors, map
 - [ ] 1e «शब्दावली और प्रतीक», `404.html`, `README.md`, publishing
 
 Stage 2
@@ -288,3 +288,8 @@ The builder adds one line here for each place where the plan was wrong and what 
 - Stage 1, `plan/0-shared.md` 6.3: `softmax([2, 1, 0], 2)` starts with 0.5065, not 0.5064 (the value is 0.50648…; a rounding slip).
 - Stage 1, `plan/2-calculus.md` 2.1: nine short wordings were changed because they broke the site's own text rules (a danda right after a digit or a Latin letter looks like a 1; no semicolons). Later lesson files hold the same slip in places; `tests/hindi.test.js` finds it, and a small word before the danda («वाला», «है», «के पास») cures it.
 - Stage 1, `plan/2-calculus.md` 2.1: one line that says what P, Q and h are, and a hint for the practice question, were missing. Both were added.
+- Stage 1, `plan/0-shared.md` 12: the course takes about 19 hours on the main road and 24 in all, not 17 and 22. The page adds up the minutes in the lesson files.
+- Stage 1, `plan/0-shared.md` 12: with reduced motion «अपने-आप चलाइए» goes to the best line at once, not one step per press. Otherwise two buttons would do the same and the third task would need 19 presses.
+- Stage 1, `plan/0-shared.md` 12: the line «पिछली बार आप … पर रुके थे» stands at the top of the page, not above the map: one tap instead of a long scroll.
+- Stage 1, `plan/0-shared.md` 12: words that the page needs but the plan did not have were written and are now in section 12: what त्रुटि, w and b are, the texts of the three tasks, the line above the doors, the notes at the map, the box «प्रगति कोड».
+- Stage 1, `plan/0-shared.md` 2: the home page has code of its own, so it got a folder, `home/`, built like a lesson (numbers apart from drawing, with tests).

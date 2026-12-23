@@ -6,17 +6,15 @@ import { el, marker } from './svg.js';
 // Puts a handle on a stage.
 //   role     its look: 'input' (ring), 'param' (diamond) …          label   its name for screen readers
 //   at       () => [x, y]: where it is now                           move    (x, y) => …: the reader moved it
-//   limits   { x: [0, 7] }: it moves only in the directions named here
+//   limits   { x: [0, 7] }: it moves only in the directions named here (they may change: they are read every time)
 //   snap     { x: 0.1 }: the smallest step                           keys    { step: 0.1, big: 1 }
 //   say      () => 't = 3 सेकंड': its value in words                 onStart () => …: a movement begins
 export function makeHandle(st, { role, label, at, move, limits, snap = {}, keys, say, onStart = () => {} }) {
   const ways = Object.keys(limits); // ['x'], ['y'] or ['x', 'y']
   const main = ways[0];
   const handle = el('g', { class: 'handle', tabindex: 0, role: 'slider', 'aria-label': label },
-    el('circle', { r: 22, class: 'hit' }), el('circle', { r: 17, class: 'focus-ring' }), arrows(ways), marker(role));
+    el('circle', { r: 22, class: 'hit' }), el('circle', { r: 17, class: 'focus-ring' }), el('g', { class: 'ways' }), marker(role));
   handle.setAttribute('aria-orientation', main === 'y' ? 'vertical' : 'horizontal');
-  handle.setAttribute('aria-valuemin', limits[main][0]);
-  handle.setAttribute('aria-valuemax', limits[main][1]);
   st.layer('handles').append(handle);
 
   const valueOf = (way) => at()[way === 'x' ? 0 : 1];
@@ -94,10 +92,17 @@ export function makeHandle(st, { role, label, at, move, limits, snap = {}, keys,
     return { way, slider };
   });
 
-  // Puts the handle where at() says. Call it after every change.
+  // Puts the handle where at() says, or at the edge when that place is outside the graph. Call it after every change.
   function update() {
     const [x, y] = at();
-    handle.setAttribute('transform', `translate(${st.X(x)} ${st.Y(y)})`);
+    const { left, top, right, bottom } = st.box;
+    const [px, py] = [clamp(st.X(x), left, right), clamp(st.Y(y), top, bottom)];
+    handle.setAttribute('transform', `translate(${px} ${py})`);
+    const room = { left: ways.includes('x') && px - left, right: ways.includes('x') && right - px,
+      up: ways.includes('y') && py - top, down: ways.includes('y') && bottom - py };
+    handle.querySelector('.ways')?.replaceChildren(...arrows(room));
+    handle.setAttribute('aria-valuemin', limits[main][0]);
+    handle.setAttribute('aria-valuemax', limits[main][1]);
     handle.setAttribute('aria-valuenow', valueOf(main));
     handle.setAttribute('aria-valuetext', say());
     for (const { way, slider } of helpers) slider.value = valueOf(way);
@@ -106,11 +111,8 @@ export function makeHandle(st, { role, label, at, move, limits, snap = {}, keys,
   return { element: handle, update };
 }
 
-// Small arrows beside a new handle: they show the directions in which it moves.
-function arrows(ways) {
-  const paths = {
-    x: 'M-15 -5l-5 5l5 5M15 -5l5 5l-5 5',
-    y: 'M-5 -15l5 -5l5 5M-5 15l5 5l5 -5',
-  };
-  return el('path', { d: ways.map((way) => paths[way]).join(''), class: 'ways' });
+// Small arrows beside a new handle: they show where it can move. Beside the edge of the graph there is none.
+function arrows(room) {
+  const paths = { left: 'M-15 -5l-5 5l5 5', right: 'M15 -5l5 5l-5 5', up: 'M-5 -15l5 -5l5 5', down: 'M-5 15l5 5l5 -5' };
+  return Object.entries(paths).filter(([side]) => room[side] >= 20).map(([, d]) => el('path', { d }));
 }

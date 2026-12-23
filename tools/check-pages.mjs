@@ -1,13 +1,15 @@
 // Opens every page in a real browser and tries everything on it:  node tools/check-pages.mjs
-// Only some pages, or only some screens:                           node tools/check-pages.mjs 2-1 kit phone-light
+// Only some pages, or only some screens:                           node tools/check-pages.mjs home 2-1 phone-light
 //
 // It needs a browser driver (Playwright) on the machine. It is a checking tool, not a part of the site.
 // It cannot see whether a page looks right: afterwards look at the pictures in shots/ yourself.
 import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { WORDS } from '../assets/js/ui/words.js';
+import { LESSONS } from '../assets/data/lessons.js';
+import { toCode } from '../assets/js/ui/progress.js';
 import { writeGiven } from '../assets/js/ui/practice.js';
+import { WORDS } from '../assets/js/ui/words.js';
 import { ROOT, allPages, codeOf } from '../tests/pages.js';
 import { BASE, startServer } from './serve.mjs';
 
@@ -97,6 +99,8 @@ async function checkHandle(page, cdp, handle, fault) {
     await act();
     if ((await read()) === value) fault(`«${name}» does not move by ${kind}`);
     if ((await scrolled()) !== place) fault(`the page scrolls when «${name}» is moved by ${kind}`);
+    const [{ x, y }, box] = [await middle(), await page.locator('.stage').boundingBox()];
+    if (x < box.x || x > box.x + box.width || y < box.y || y > box.y + box.height) fault(`«${name}» leaves the picture by ${kind}`);
   }
 
   await page.evaluate(() => document.querySelector('.dock').scrollIntoView({ block: 'start' }));
@@ -333,6 +337,103 @@ async function checkLinks(page, fault) {
   await place.close();
 }
 
+/* ---------- the home page ---------- */
+
+// Title, sentences, live numbers, picture and the first button are all on the first screen.
+async function checkFirstScreen(page, fault) {
+  const low = await page.evaluate(() => {
+    const seen = [...document.querySelectorAll('h1, main > p, .readouts, .stage, .controls .button.primary')];
+    return Math.max(0, ...seen.map((e) => e.getBoundingClientRect().bottom - innerHeight));
+  });
+  if (low > 0) fault(`the first screen is ${low.toFixed(0)} px too high`);
+}
+
+// Does the three things that the page asks for: by hand, step by step, by itself.
+async function checkMachine(page, fault) {
+  const done = (i) => page.locator('[data-task]').nth(i).and(page.locator('.is-done'));
+  const noticed = (i, ms) => done(i).waitFor({ timeout: ms }).catch(() => fault(`task ${i + 1} is not noticed`));
+  const [step, run] = await page.locator('.controls .button').all();
+  const reset = page.locator('.dock').getByRole('button', { name: WORDS.reset });
+
+  await reset.click();
+  for (const [name, presses] of [['b', 14], ['w', 6]]) {
+    await page.getByRole('slider', { name, exact: true }).focus();
+    for (let i = 0; i < presses; i++) await page.keyboard.press('ArrowUp');
+  }
+  await noticed(0, 500);
+  if (!(await page.locator('[data-task]').first().innerText()).includes('त्रुटि 1 तक')) fault('task 1 does not say how small the error became');
+
+  await reset.click();
+  for (let i = 0; i < 3; i++) await step.click();
+  await noticed(1, 500);
+  if (!(await page.locator('.trail').innerText()).includes('53.968')) fault('the trail does not list the error of the third press');
+
+  await reset.click();
+  await run.click();
+  await noticed(2, 12000);
+  if ((await run.innerText()).trim() === WORDS.pause) await run.click();
+  const rest = await numbersOf(page);
+  await page.waitForTimeout(700);
+  if ((await numbersOf(page)) !== rest) fault(`«${WORDS.pause}» does not stop the machine`);
+  await reset.click();
+}
+
+// Each door lights its own parts of the picture and leads to a place on the map.
+async function checkDoors(page, lights, fault) {
+  const doors = await page.locator('.door').all();
+  if (doors.length !== 7) fault(`${doors.length} doors instead of 7`);
+  for (const door of doors) {
+    const name = await door.innerText();
+    await door.click();
+    const lit = await page.locator('.stage .layer:not(.is-dim)').evaluateAll((all) => all.map((e) => e.dataset.layer));
+    const wanted = lights[await door.getAttribute('value')].filter((part) => part !== 'numbers');
+    if (String(lit.sort()) !== String(wanted.sort())) fault(`«${name}» lights ${lit} instead of ${wanted}`);
+  }
+}
+
+// The map shows every lesson once; only a built lesson is a link.
+async function checkMap(page, fault) {
+  const count = (selector) => page.locator(`#manchitra ${selector}`).count();
+  const built = LESSONS.filter((lesson) => lesson.built).length;
+  const sides = LESSONS.filter((lesson) => lesson.road === 'side').length;
+  const wanted = { '.stop': LESSONS.length, '.stop a': built, '.stop .soon': LESSONS.length - built, '.stop.is-side': sides, '.stop .ticks': built };
+  for (const [selector, number] of Object.entries(wanted)) {
+    if ((await count(selector)) !== number) fault(`the map has ${await count(selector)} × ${selector} instead of ${number}`);
+  }
+}
+
+// A reader who comes back finds the place where they stopped, and can bring ticks from another device.
+async function checkReturn(page, fault) {
+  const has = async (text) => (await page.locator('main').innerText()).includes(text);
+  if (!(await has('आरंभ से पहले'))) fault('a first-time reader does not see «आरंभ से पहले»');
+  await page.evaluate(() => localStorage.setItem('ganit-marg:v1', JSON.stringify({ lessons: {}, last: { lesson: '2-1', piece: 'sutra' } })));
+  await page.reload({ waitUntil: 'networkidle' });
+  if (!(await has('पिछली बार आप पाठ 2.1 के ‘सूत्र’ पर रुके थे'))) fault('the place where the reader stopped is not shown');
+
+  const all = { lab: [true, true, true], hand: 'done', quiz: [true, true, true], guess: null, at: '2026-01-01' };
+  const box = page.locator('.code-box');
+  await box.locator('summary').click();
+  const reply = box.locator('.code-reply');
+  await box.locator('.button').first().click();
+  await reply.waitFor({ timeout: 1000 }).catch(() => fault('the copy button of the progress code gives no answer'));
+  const field = box.locator('input');
+  await field.fill('1234');
+  await page.keyboard.press('Enter');
+  if (!(await box.locator('.not-yet').isVisible())) fault('a wrong progress code gets no answer');
+  const place = await reply.boundingBox();
+  if (place.y < 0 || place.y + place.height > page.viewportSize().height) fault('the answer to a progress code is outside the screen');
+  await field.fill(toCode({ lessons: { '1-2': all, '2-1': all }, last: null }));
+  await page.keyboard.press('Enter');
+  if (!(await box.locator('.right').isVisible())) fault('a right progress code gets no answer');
+  if (!(await has('36 में से 2 पाठ पूर्ण'))) fault('the ticks of a progress code do not arrive on the map');
+}
+
+async function checkHome(page, code, fault) {
+  await checkMachine(page, fault);
+  await checkDoors(page, code.LIGHTS, fault);
+  await checkMap(page, fault);
+}
+
 /* ---------- one page, one way ---------- */
 
 async function tryPage(browser, origin, page, way) {
@@ -355,16 +456,19 @@ async function tryPage(browser, origin, page, way) {
   const address = `${origin}${BASE}${page.path}`;
   const shot = (name, full) => tab.screenshot({ path: `${SHOTS}${page.path.replace(/\/?index\.html$/, '').replaceAll('/', '-') || 'home'}-${way.name}-${name}.png`, fullPage: full });
   const code = await codeOf(page);
+  const isHome = page.path === 'index.html';
   try {
     await tab.goto(address, { waitUntil: 'networkidle' });
     await tab.evaluate(() => document.fonts.ready);
     await shot('1-first', false);
+    if (isHome) await checkFirstScreen(tab, fault);
     await checkWidth(tab, way, fault);
     await checkTargets(tab, fault);
     await checkTexts(tab, fault);
     await checkHead(tab, way, fault);
     await checkExperiment(tab, way.phone ? await context.newCDPSession(tab) : null, fault);
     await checkSmallPieces(tab, fault);
+    if (isHome) await checkHome(tab, code, fault);
     await checkTasks(tab, fault);
     await checkSteps(tab, fault);
     await checkPractice(tab, code, fault);
@@ -375,6 +479,7 @@ async function tryPage(browser, origin, page, way) {
     await shot('2-tried', true);
     await checkVideos(tab, asked, fault);
     if (way.name === 'phone-light') await checkLinks(tab, fault);
+    if (isHome) await checkReturn(tab, fault);
     if (page.path.startsWith('lessons/')) {
       await tab.reload({ waitUntil: 'networkidle' });
       const kept = await tab.locator('.task.is-done').count();
@@ -402,7 +507,8 @@ try {
 const words = process.argv.slice(2);
 const isWay = (word) => WAYS.some((way) => way.name.includes(word));
 const ways = WAYS.filter((way) => !words.some(isWay) || words.some((word) => way.name.includes(word)));
-const pages = allPages().filter((page) => words.every(isWay) || words.some((word) => !isWay(word) && page.path.includes(word)));
+const nameOf = (page) => (page.path === 'index.html' ? 'home' : page.path);
+const pages = allPages().filter((page) => words.every(isWay) || words.some((word) => !isWay(word) && nameOf(page).includes(word)));
 await mkdir(SHOTS, { recursive: true });
 const server = await startServer(0);
 const origin = `http://localhost:${server.address().port}`;

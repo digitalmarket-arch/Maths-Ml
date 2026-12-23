@@ -22,6 +22,12 @@ export function pageAddress(id, place = '') {
   return siteAddress(`${page.path}index.html${place ? `#${place}` : ''}`);
 }
 
+// The address of the map of lessons. On the home page itself only the #place is needed, so that nothing loads again.
+export function mapAddress() {
+  const isHome = [siteAddress(''), siteAddress('index.html')].includes(location.href.split('#')[0]);
+  return `${isHome ? '' : siteAddress('index.html')}#manchitra`;
+}
+
 // Gives one <a> its address, or marks it as "coming soon".
 function complete(link, built, address) {
   if (built) {

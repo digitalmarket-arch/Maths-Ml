@@ -7,11 +7,10 @@ import { termByKey } from '../assets/data/glossary.js';
 import { SOURCES } from '../assets/data/sources.js';
 import { videoById } from '../assets/data/videos.js';
 import { writeGiven } from '../assets/js/ui/practice.js';
+import { PIECES } from '../assets/js/ui/words.js';
 import { findAll, hasClass, textOf, tidy } from './html.js';
 import { ROOT, allPages, codeOf, filesIn, modulesOf, pathOf } from './pages.js';
 
-const PIECES = [['prashna', 'प्रश्न'], ['prayog', 'प्रयोग'], ['kya-hua', 'क्या हुआ'], ['sutra', 'सूत्र'],
-  ['haath-se', 'हाथ से'], ['ai-mein', 'AI में कहाँ'], ['video', 'वीडियो'], ['jaanch', 'जाँच'], ['ek-pankti', 'एक पंक्ति में']];
 const OUTSIDE = ['https://www.youtube.com/', ...SOURCES.map((s) => s.address)];
 
 const pages = allPages();
@@ -82,7 +81,7 @@ for (const page of lessonPages) {
   test(`${page.path}: the nine pieces, three tasks and three questions`, () => {
     const sections = findAll(page.tree, (e) => e.tag === 'section' && 'id' in e.attrs);
     const found = sections.map((s) => [s.attrs.id, tidy(textOf(findAll(s, (e) => e.tag === 'h2')[0]))]);
-    assert.deepEqual(found, PIECES);
+    assert.deepEqual(found, Object.entries(PIECES));
     assert.equal(withData(page.tree, 'data-task').length, 3);
     const questions = withData(page.tree, 'data-question');
     assert.equal(questions.length, 3);

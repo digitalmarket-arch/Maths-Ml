@@ -31,6 +31,7 @@ Every lesson in `plan/1-…` to `plan/8-…` has the same ten items: (1) goal an
 
 ```
 index.html                 home page: the learning machine, the doors, the map
+home/                      the home page's own code: machine.js (pure: numbers, steps, tasks), machine.test.js, lab.js (picture, buttons, doors), visit.js (a reader who comes back)
 404.html                   «यह पृष्ठ नहीं मिला» + link home (relative links only)
 .nojekyll                  empty; tells GitHub Pages to serve files as they are
 package.json               { "type": "module", "private": true, "scripts": { "test": "node --test" } }  no dependencies
@@ -636,15 +637,21 @@ Label on the picture: «काल्पनिक संख्याएँ».
 
 **Picture.** Stage with x from −3 to 3 and y from 0 to 24. The horizontal axis shows the rupee values (₹1,000 … ₹7,000) as the main tick labels and, under them in muted text, x = −3 … 3. A dashed vertical line at x = 0 is labelled «औसत खर्च ₹4,000 (x = 0)». The eight ink dots (two dots share x = −1, x = 0 and x = 1). The line in output teal. Two parameter handles (orange diamonds): `b` on the dashed line (moves up and down, steps of 1, from 0 to 24), `w` at x = 2 (moves up and down and tilts the line about the `b` handle; `w` in steps of 0.5 from −2 to 6). Red I-beam bars from each dot to the line (the gaps). Read-outs above the stage: «w: 0», «b: 0», «त्रुटि: 210.5» (in the roles' text colours, each with its letter or word).
 
-**State.** `{ w: 0, b: 0, presses: 0, running: false }`. Error = `lineError(points, w, b)`; one press = `lineStep(points, w, b, 0.1)`.
+Violet arrows beside the two handles show where the next step will put them; at the best line the picture says «ढाल लगभग 0» instead. A handle whose value leaves the picture waits at the edge with its value and a small arrow.
 
-**Controls (under the stage).** «एक कदम सुधारिए» (primary), «अपने-आप चलाइए» / «रोकिए» (one step every 0.4 s; with reduced motion, one step per press only), «पहले जैसा». A folded line «मशीन यह कदम कैसे चुनती है?» opens: «w की ढाल: −9», «b की ढाल: −28», «कदम = 0.1 × ढाल, उलटी दिशा में» and a link to lesson 2.5.
+Under the read-outs stands one line. Before any press it says «त्रुटि = लाल दूरियों के वर्गों का औसत», afterwards it is the trail of errors.
+
+**State.** `{ w: 0, b: 0, trail: [210.5] }`: the trail holds the error at the start and after every press; moving a handle by hand starts a new trail. Error = `lineError(points, w, b)`; one press = `lineStep(points, w, b, 0.1)`.
+
+**Controls (under the stage).** «एक कदम सुधारिए» (primary), «अपने-आप चलाइए» / «रोकिए» (one step every 0.4 s until the line rests; with reduced motion the machine goes to the end at once, because nothing may move by itself), «पहले जैसा». A folded line «मशीन यह कदम कैसे चुनती है?» opens: «ढाल बताती है कि संख्या को बढ़ाने पर त्रुटि कितनी तेज़ी से बढ़ती है। इसलिए मशीन उलटी दिशा में चलती है।», «w की ढाल: −9», «b की ढाल: −28», «कदम = 0.1 × ढाल, उलटी दिशा में», «चित्र के बैंगनी तीर यही कदम दिखाते हैं।» and a link to lesson 2.5.
+
+**Words beside the machine.** Heading «मशीन चलाकर देखिए», then: «b बताता है कि औसत खर्च वाले दिन कितनी लीड आती हैं। w बताता है कि ₹1,000 अधिक खर्च पर कितनी लीड और आती हैं।»
 
 **What the reader can do** (three small things; the page notices each and shows one line):
 
-1. Move the two handles by hand until the error is as small as possible. Noticed when error ≤ 1.5. Line shown: «हाथ से त्रुटि {…} तक आई। सबसे अच्छी रेखा पर त्रुटि 1 है।»
-2. Press «पहले जैसा», then «एक कदम सुधारिए» a few times. Noticed at 3 presses. Line: «हर कदम पर w और b थोड़ा बदले और त्रुटि घटी।» A small trail under the read-outs lists the error after each press.
-3. Let it run. Noticed when the error is at most 1.05 (19 presses from the start). Line: «मशीन भी वहीं पहुँची: w = 3, b = 14 के पास।»
+1. «w और b को पकड़कर खिसकाइए। b से रेखा ऊपर-नीचे होती है, w से झुकती है। त्रुटि को जितना हो सके, घटाइए।» Noticed when error ≤ 1.5. Line shown: «हाथ से त्रुटि {…} तक आई। सबसे अच्छी रेखा पर त्रुटि 1 है।»
+2. «‘पहले जैसा’ दबाइए। फिर ‘एक कदम सुधारिए’ 3 बार दबाइए और त्रुटि को देखिए।» Noticed at 3 presses. Line: «हर कदम पर w और b थोड़ा बदले और त्रुटि घटी।» A small trail under the read-outs lists the error after each press.
+3. «अब ‘अपने-आप चलाइए’ दबाइए। देखिए कि मशीन कहाँ जाकर रुकती है।» Noticed when the error is at most 1.05 (19 presses from the start). Line: «मशीन भी वहीं पहुँची: w = 3, b = 14 के पास।»
 
 Closing lines under the machine:
 
@@ -671,7 +678,7 @@ Folded honesty line «यह x क्या है?»: «x = उस दिन �
 | in rupees, rate 0.02 | error 15.642, 2.137, 1.2 after 3 presses, then it crawls: still 1.096 after 50 and first ≤ 1.1 at press 44 (used in lesson 2.5) |
 | the two stored numbers as float32 | `bytesForWeights(2, 32)` = 8 bytes |
 
-**The doors.** Under the machine, a list of rows (each at least 48 px high). Focusing or touching a row lights the matching part of the picture.
+**The doors.** Under the machine, heading «इस मशीन के पीछे कौन-सा गणित है?», the line «किसी पंक्ति को छुइए। चित्र में मशीन का वही भाग उभरेगा।» and a list of rows (each at least 48 px high). Focusing or touching a row lights the matching part of the picture.
 
 | Row text | Lights | Goes to |
 |---|---|---|
@@ -683,7 +690,7 @@ Folded honesty line «यह x क्या है?»: «x = उस दिन �
 | सहेजे गए w और b: 2 संख्याएँ, 8 बाइट | the read-outs | भाग 7 · संख्या और स्मृति |
 | पूरी मशीन | everything | भाग 8 · संगम |
 
-**The map.** Under the doors: all 36 lessons by part, each with its plain title, its three ticks and its time. The main road (28 lessons) is drawn solid, the 8 side paths (पगडंडी) dotted with the note «चाहें तो बाद में». The short road to the memory lessons is marked «सीधा मार्ग: 1.1 → 1.3 → 7.1 → 7.2 → 7.3». Above the map: the count «36 में से {done} पाठ पूर्ण», the honest time («पूरा मुख्य मार्ग: लगभग 17 घंटे; सब 36 पाठ: लगभग 22 घंटे; सप्ताह में 4 घंटे हों तो मुख्य मार्ग 4 से 5 सप्ताह»; the builder computes these from `lessons.js`), the resume line and the review offer (section 11). A first-time reader also sees the link «आरंभ से पहले: स्कूल की 7 बातें, 10 मिनट में».
+**The map.** Under the doors: all 36 lessons by part, each with its plain title, its three ticks and its time. The main road (28 lessons) is drawn solid, the 8 side paths (पगडंडी) dotted with the note «चाहें तो बाद में». The short road to the memory lessons is marked «सीधा मार्ग: 1.1 → 1.3 → 7.1 → 7.2 → 7.3». Above the map: the count «36 में से {done} पाठ पूर्ण», the honest time in three lines («पूरा मुख्य मार्ग: लगभग 19 घंटे», «सब 36 पाठ: लगभग 24 घंटे», «सप्ताह में 4 घंटे हों तो मुख्य मार्ग: 4 से 5 सप्ताह»; computed from `lessons.js`), and three small notes: «केवल स्मृति के पाठ चाहिए, तो सीधे मार्ग के पाठ पर्याप्त हैं।», what the solid and the dotted line mean, «हर पाठ में 3 गोले भरने हैं: प्रयोग, हाथ से और जाँच।» A first-time reader also sees the link «आरंभ से पहले: स्कूल की 7 बातें, 10 मिनट में». The resume line and the review offer (section 11) stand at the very top of the page, so that a returning reader needs one tap and no scrolling. Under the map, folded: «प्रगति कोड», with the reader's own code, «कॉपी कीजिए», a field for the code of another device and «जोड़िए».
 
 **Size check.** On 360 × 640 the title, the two sentences, the read-outs and the whole stage with the step button are on the first screen.
 

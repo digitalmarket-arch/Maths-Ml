@@ -1,7 +1,7 @@
 // The page shell: everything that every page of the site has.
 import { LESSONS, PAGES, lessonById } from '../../data/lessons.js';
 import { make, makeButton } from './html.js';
-import { fillLinks, lessonAddress, pageAddress, siteAddress } from './link.js';
+import { fillLinks, lessonAddress, mapAddress, pageAddress, siteAddress } from './link.js';
 import { lessMotion } from './motion.js';
 import { canStore, mark, summary } from './progress.js';
 import { icon } from './svg.js';
@@ -93,7 +93,7 @@ function drawHead(lessonId) {
     });
   }
   const map = make('a', '', WORDS.map);
-  map.href = `${siteAddress('index.html')}#manchitra`;
+  map.href = mapAddress();
   const menu = make('nav', 'site-menu', map);
   menu.id = 'site-menu';
   menu.setAttribute('aria-label', WORDS.menu);
@@ -159,6 +159,13 @@ function rememberPlace(lessonId) {
   for (const section of document.querySelectorAll('main section[id]')) watcher.observe(section);
 }
 
+// Tells the style sheet how high the dock is, so that nothing scrolls to a place behind it.
+function keepClearOf(dock) {
+  const measure = () => document.documentElement.style.setProperty('--dock-height', `${dock.offsetHeight}px`);
+  new ResizeObserver(measure).observe(dock);
+  measure();
+}
+
 // Sets up the shell. lessonId: only on lesson pages; numbers: the texts for the data-n places.
 export function initPage({ lessonId = null, numbers = {} } = {}) {
   fillNumbers(numbers);
@@ -167,6 +174,8 @@ export function initPage({ lessonId = null, numbers = {} } = {}) {
   drawFoot();
   initTerms();
   closeTermsFromOutside();
+  const dock = document.querySelector('.dock');
+  if (dock) keepClearOf(dock);
   if (lessonId) {
     fillTimes(lessonId);
     drawNeighbours(lessonId);

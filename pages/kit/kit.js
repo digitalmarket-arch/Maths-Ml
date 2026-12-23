@@ -5,7 +5,6 @@ import { makeHandle } from '../../assets/js/ui/drag.js';
 import { initFormulas, setValues } from '../../assets/js/ui/formula.js';
 import { initGuess } from '../../assets/js/ui/guess.js';
 import { makeButton, makeStatus } from '../../assets/js/ui/html.js';
-import { keepClearOfDock } from '../../assets/js/ui/lesson-page.js';
 import { drawModelMap } from '../../assets/js/ui/modelmap.js';
 import { initPage } from '../../assets/js/ui/page.js';
 import { initPractice } from '../../assets/js/ui/practice.js';
@@ -29,7 +28,6 @@ initFormulas();
 initGuess(document.getElementById('prashna'));
 initPractice(document.getElementById('haath-se'), { make: PRACTICE.make });
 initQuiz(document.getElementById('jaanch'));
-keepClearOfDock();
 
 document.getElementById('statuses').append(
   makeStatus('right', WORDS.right), makeStatus('not-yet', WORDS.notYet), makeStatus('hint', WORDS.hint));
