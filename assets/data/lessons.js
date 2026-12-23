@@ -303,7 +303,7 @@ export const PAGES = [
   { id: 'sources', title: 'स्रोत', path: 'pages/sources/', stage: 3, built: false },
   { id: 'check', title: 'अपनी जाँच', path: 'pages/check/', stage: 9, built: false },
   { id: 'next', title: 'आगे क्या', path: 'pages/next/', stage: 9, built: false },
-  { id: 'kit', title: 'नमूना पृष्ठ', path: 'pages/kit/', stage: 1, built: false },
+  { id: 'kit', title: 'नमूना पृष्ठ', path: 'pages/kit/', stage: 1, built: true },
 ];
 
 // The lesson with this id.

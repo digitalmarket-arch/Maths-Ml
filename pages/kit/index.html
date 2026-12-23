@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>नमूना पृष्ठ | गणित मार्ग</title>
+  <meta name="description" content="पाठों में काम आने वाला हर भाग यहाँ एक बार दिखता है।">
+  <script src="../../assets/js/theme-first.js"></script>
+  <link rel="preload" href="../../assets/fonts/Mukta-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="modulepreload" href="../../assets/data/glossary.js">
+  <link rel="modulepreload" href="../../assets/data/lessons.js">
+  <link rel="modulepreload" href="../../assets/data/videos.js">
+  <link rel="modulepreload" href="../../assets/js/maths/functions.js">
+  <link rel="modulepreload" href="../../assets/js/maths/numbers.js">
+  <link rel="modulepreload" href="../../assets/js/ui/chips.js">
+  <link rel="modulepreload" href="../../assets/js/ui/drag.js">
+  <link rel="modulepreload" href="../../assets/js/ui/field.js">
+  <link rel="modulepreload" href="../../assets/js/ui/formula.js">
+  <link rel="modulepreload" href="../../assets/js/ui/guess.js">
+  <link rel="modulepreload" href="../../assets/js/ui/html.js">
+  <link rel="modulepreload" href="../../assets/js/ui/lesson-page.js">
+  <link rel="modulepreload" href="../../assets/js/ui/link.js">
+  <link rel="modulepreload" href="../../assets/js/ui/modelmap.js">
+  <link rel="modulepreload" href="../../assets/js/ui/motion.js">
+  <link rel="modulepreload" href="../../assets/js/ui/page.js">
+  <link rel="modulepreload" href="../../assets/js/ui/practice.js">
+  <link rel="modulepreload" href="../../assets/js/ui/progress.js">
+  <link rel="modulepreload" href="../../assets/js/ui/quiz.js">
+  <link rel="modulepreload" href="../../assets/js/ui/readout.js">
+  <link rel="modulepreload" href="../../assets/js/ui/slider.js">
+  <link rel="modulepreload" href="../../assets/js/ui/stage.js">
+  <link rel="modulepreload" href="../../assets/js/ui/stepper.js">
+  <link rel="modulepreload" href="../../assets/js/ui/svg.js">
+  <link rel="modulepreload" href="../../assets/js/ui/tasks.js">
+  <link rel="modulepreload" href="../../assets/js/ui/term.js">
+  <link rel="modulepreload" href="../../assets/js/ui/video.js">
+  <link rel="modulepreload" href="../../assets/js/ui/words.js">
+  <link rel="modulepreload" href="numbers.js">
+  <script type="module" src="kit.js"></script>
+</head>
+<body>
+  <header id="site-head"><a class="site-name" href="../../index.html">गणित मार्ग</a></header>
+  <main>
+    <h1>नमूना पृष्ठ</h1>
+    <p>पाठों में काम आने वाला हर भाग यहाँ एक बार दिखता है। इस पृष्ठ से हम रंग, अक्षर और बटन जाँचते हैं।</p>
+
+    <details class="remind">
+      <summary>याद कीजिए: ढाल किसे कहते हैं?</summary>
+      <p>सीधी रेखा पर x को <span data-n="one">1</span> बढ़ाइए। y जितना बदले, वही ढाल है।</p>
+      <p><a data-lesson="1-2">पूरा पाठ: 1.2</a></p>
+    </details>
+
+    <section class="piece" id="prashna">
+      <h2>प्रश्न और अनुमान</h2>
+      <div class="guess-question">
+        <p>x = <span data-n="two">2</span> पर रेखा की ऊँचाई कितनी है?</p>
+        <div class="guess-buttons">
+          <button class="button" type="button" value="2"><span data-n="two">2</span> खाने</button>
+          <button class="button" type="button" value="3"><span data-n="y">3</span> खाने</button>
+          <button class="button" type="button" value="4"><span data-n="four">4</span> खाने</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="lab">
+      <div class="dock">
+        <div class="readouts">
+          <div>
+            <p><span class="is-input">x: <span data-live="x">2</span></span> · <span class="is-output">y: <span data-live="y">3</span></span></p>
+            <p><span class="is-slope">ढाल: <span data-live="slope">1</span></span> · <span class="is-error">त्रुटि: <span data-live="gap">2</span></span></p>
+          </div>
+        </div>
+        <div class="stage" role="group" aria-label="एक सीधी रेखा, उस पर बिंदु x, और उससे दूर एक बिंदु">
+          <svg class="picture"></svg>
+          <p class="stage-wait">प्रयोग नहीं चल रहा? पृष्ठ को फिर से खोलिए। इसे वेबसाइट के पते से खोलना है, फ़ाइल पर दो बार क्लिक करके नहीं।</p>
+        </div>
+        <div class="controls"><div id="weights"></div></div>
+      </div>
+
+      <div class="lab-text">
+        <section class="piece" id="prayog">
+          <h2>कार्य</h2>
+          <div id="slider"></div>
+          <ol class="tasks">
+            <li data-task>
+              <p>x को <span data-n="target">5</span> पर रखिए।</p>
+              <p class="hint-line">नीला गोला पकड़कर खिसकाइए।</p>
+              <p class="done-line">कार्य <span data-n="one">1</span> पूर्ण: x अब <span data-n="target">5</span> पर है।</p>
+            </li>
+            <li data-task>
+              <p>नीचे सबसे बड़ी ढाल चुनेंगे। वह कितनी होगी? पहले चुनिए, फिर जाँचिए।</p>
+              <div class="chips" data-predict role="radiogroup" aria-label="आपका अनुमान">
+                <label class="chip"><input type="radio" name="guess-2" value="2"><span data-n="two">2</span></label>
+                <label class="chip"><input type="radio" name="guess-2" value="4"><span data-n="four">4</span></label>
+              </div>
+              <p class="hint-line">चित्र के नीचे सबसे दाईं ओर का बटन दबाइए।</p>
+              <p class="done-line" data-when="2">कार्य <span data-n="two">2</span> पूर्ण: ढाल <span data-n="two">2</span> है, जैसा आपने चुना था।</p>
+              <p class="done-line" data-when="4">कार्य <span data-n="two">2</span> पूर्ण: ढाल <span data-n="two">2</span> निकली, <span data-n="four">4</span> नहीं।</p>
+            </li>
+            <li data-task>
+              <p>त्रुटि को <span data-n="zero">0</span> तक लाइए।</p>
+              <p class="hint-line">नारंगी हीरे को ऊपर-नीचे खिसकाइए, या काले बिंदु को।</p>
+              <p class="done-line">कार्य पूर्ण: रेखा अब बिंदु से होकर जाती है।</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="piece" id="kya-hua">
+          <h2>चरण</h2>
+          <div class="stepper">
+            <ol class="step-texts">
+              <li>हर x पर रेखा एक y देती है। नीला गोला इनपुट है, हरा वर्ग आउटपुट।</li>
+              <li>
+                <p>अब x = <span data-n="four">4</span> है और ढाल <span data-n="one">1</span> है। y कितना है?</p>
+                <p class="after-answer">रेखा <span data-n="one">1</span> से आरंभ हुई और <span data-n="four">4</span> खाने चढ़ी। इसलिए y = <span data-n="five">5</span> है।</p>
+              </li>
+              <li>लाल डंडी बताती है कि रेखा बिंदु से कितनी दूर है। इसे <span data-term="error">त्रुटि</span> कहते हैं।</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="piece" id="sutra">
+          <h2>सूत्र</h2>
+          <div class="formula" data-tex="\out{y} = \prm{w}\,\inp{x} + \prm{b}" data-read="वाई बराबर डब्ल्यू एक्स धन बी"></div>
+          <p><strong>ऐसे पढ़िए:</strong> वाई बराबर डब्ल्यू एक्स धन बी।</p>
+          <h3>इन संख्याओं के साथ</h3>
+          <div class="formula" data-tex="\out{\val{y}{3}} = \prm{\val{w}{1}} \times \inp{\val{x}{2}} + \prm{\val{b}{1}}" data-read="ऊपर वाला सूत्र, आपकी संख्याओं के साथ"></div>
+          <div class="formula" data-tex="\slp{\hi{औसत ढाल}} = \dfrac{\out{y_2} - \out{y_1}}{\inp{x_2} - \inp{x_1}}" data-read="औसत ढाल बराबर: ऊपर वाई दो ऋण वाई एक, नीचे एक्स दो ऋण एक्स एक"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="piece" id="haath-se">
+      <h2>हाथ से</h2>
+      <div class="example">
+        <p>रेखा की ढाल <span data-n="one">1</span> है। वह <span data-n="one">1</span> से आरंभ होती है। x = <span data-n="four">4</span> पर y निकालिए।</p>
+        <ol class="example-lines">
+          <li>ढाल × x: <span data-n="one">1</span> × <span data-n="four">4</span> = <span data-n="four">4</span></li>
+          <li>अब <span data-n="one">1</span> जोड़िए: <span data-n="four">4</span> + <span data-n="one">1</span> = <span data-n="five">5</span></li>
+        </ol>
+      </div>
+      <div class="practice">
+        <h3>अभ्यास</h3>
+        <p>एक रेखा <span data-q="b">1</span> से आरंभ होती है। x = <span data-q="x">3</span> पर उसका y देखिए। उसकी ढाल <span data-q="w">2</span> है।</p>
+        <div class="part" data-part="a">
+          <p>(क) y कितना है?</p>
+          <p data-reply="no-b"><span data-q="product">6</span> तो केवल ढाल × x है। <span data-q="b">1</span> जोड़ना शेष है।</p>
+          <p data-reply="other">फिर प्रयास कीजिए: पहले गुणा कीजिए, फिर जोड़िए।</p>
+        </div>
+        <div class="part" data-part="b">
+          <p>(ख) ढाल कितनी है?</p>
+          <p data-reply="other">प्रश्न की अंतिम पंक्ति फिर से पढ़िए।</p>
+        </div>
+        <p class="hint-line">पहले गुणा कीजिए, फिर जोड़िए।</p>
+        <div class="solution">
+          <p><span data-q="w">2</span> × <span data-q="x">3</span> = <span data-q="product">6</span>, फिर <span data-q="product">6</span> + <span data-q="b">1</span> = <span data-q="y">7</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="piece" id="ai-mein">
+      <h2>मॉडल का मानचित्र</h2>
+      <div data-lit="slopes"></div>
+    </section>
+
+    <section class="piece" id="video">
+      <h2>वीडियो</h2>
+      <div class="video" data-video="9vKqVkMQHKk"></div>
+    </section>
+
+    <section class="piece" id="jaanch">
+      <h2>जाँच</h2>
+      <div class="question" data-question>
+        <p>सपाट रेखा की ढाल कितनी होती है?</p>
+        <ul class="options">
+          <li><button class="option" type="button"><span data-n="one">1</span></button><p class="why">ढाल <span data-n="one">1</span> वाली रेखा ऊपर चढ़ती है, वह सपाट नहीं है।</p></li>
+          <li><button class="option" type="button" data-right><span data-n="zero">0</span></button><p class="why">x बढ़ने पर y नहीं बदलता, इसलिए ढाल <span data-n="zero">0</span> है।</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="piece" id="rang">
+      <h2>रंग और चिह्न</h2>
+      <p class="row" id="marks"></p>
+      <p class="row" id="statuses"></p>
+      <p class="row"><button class="button primary" type="button">मुख्य बटन</button> <button class="button" type="button">दूसरा बटन</button> <button class="button" type="button" disabled>बंद बटन</button></p>
+      <p class="closing-line">हाथ की लिखावट: छोटी टिप्पणी और अंतिम पंक्ति के लिए।</p>
+    </section>
+  </main>
+  <footer id="site-foot"></footer>
+</body>
+</html>

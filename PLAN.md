@@ -221,7 +221,7 @@ The builder ticks a lesson when it is done, and a stage when all its boxes and i
 
 Stage 1
 - [x] 1a Look, page shell, the whole maths library with its known-answer tests (`assets/js/maths/`, `plan/0-shared.md` section 6), tools and tests (`site.css`, `page.js`, `serve.mjs`, `check-pages.mjs`, the three test files)
-- [ ] 1b Shared pieces and «नमूना पृष्ठ» (`pages/kit/`)
+- [x] 1b Shared pieces and «नमूना पृष्ठ» (`pages/kit/`)
 - [ ] 1c Lesson 2.1
 - [ ] 1d Home page: machine, doors, map
 - [ ] 1e «शब्दावली और प्रतीक», `404.html`, `README.md`, publishing
