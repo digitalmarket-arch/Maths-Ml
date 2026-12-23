@@ -2,6 +2,8 @@
 
 One place for every word of the site, so that a thing never has two names. The builder copies Hindi words from here and from the lesson files, and never invents a term. `assets/data/glossary.js` is made from part B; `tests/hindi.test.js` is made from the avoid cells of parts B and C.
 
+**Two languages.** The site is in Hindi and in English, and the reader chooses. Parts B to E hold the English beside the Hindi. In parts B, D and E the English columns are filled for the rows that the built pages use. A stage fills them for its new rows before it adds them to `glossary.js`; `tests/glossary.test.js` compares the two. The rules for the English text stand at the end of part F.
+
 Parts: A Rulings · B Terms · C Words of the site · D Symbols · E Formulas read aloud · F Style rules · G Not verified · H Sanskrit notes, lesson by lesson
 
 ## A. Rulings
@@ -50,6 +52,7 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 - **Sanskrit note**: copied from a note whose every dictionary quote was checked by code against digitised Sanskrit dictionaries (Monier-Williams 1899, Apte, Wilson and others). "(आधुनिक शब्द)" = the parts are old, the word is modern. "(शब्द पुराना, यह अर्थ नया)" = an old word whose maths meaning is modern. "[care]" = usable as written; add nothing. Empty = print no note. The glossary page may show these; a lesson's closing line uses part H.
 - **source**: N11, N12 = NCERT maths classes 11, 12; N10 = NCERT maths class 10 or below; N-stat, N-phys = NCERT class 11 statistics, physics; N-oth = another NCERT book; CSTT = older glossaries of the Commission for Scientific and Technical Terminology; Eng-Dev = English word in Devanagari; Latin = stays in Latin letters; everyday = common Hindi word; coined = put together for this site, "(brief)" if the brief gave it.
 - **conf**: H, M, L. Every L row is unverified as an official term.
+- **plain gloss in English**: the meaning for the English pages, at most ten words. **word origin in English**: the Sanskrit note in English, about the same Hindi word (part F, rule 11 of the English text). An empty note stays empty.
 - **first lesson**: the lesson that introduces the word (set by code from the lesson files). `-` = no lesson uses it yet: keep the row for its ruling, leave it out of the glossary page.
 
 |key|English|Hindi|plain gloss for first use|avoid|Sanskrit note|source|conf|first lesson|plain gloss in English|word origin in English|
@@ -285,105 +288,110 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 
 ## C. Words of the site
 
-|English|Hindi|avoid|
-|---|---|---|
-|section 1: question|प्रश्न|सवाल|
-|section 2: experiment|प्रयोग|परीक्षण, एक्सपेरिमेंट|
-|section 3: what happened|क्या हुआ||
-|section 4: formula|सूत्र|फ़ॉर्मूला|
-|section 5: by hand|हाथ से||
-|section 6: where in AI|AI में कहाँ|एआई में कहाँ|
-|section 7: video|वीडियो|विडियो|
-|section 8: check|जाँच|परीक्षा, क्विज़, प्रश्नोत्तरी|
-|section 9: in one line|एक पंक्ति में|संक्षेप में, सार|
-|guess (noun; button)|अनुमान; अनुमान लगाइए|अंदाज़ा, पूर्वानुमान|
-|your guess|आपका अनुमान||
-|check (button)|जाँचिए|चेक कीजिए|
-|right (status chip)|✓ सही|शाबाश, बिल्कुल सही, वाह, बधाई|
-|not yet (status chip)|↻ अभी नहीं|गलत, ✗|
-|hint|संकेत|इशारा, हिंट|
-|try again|फिर प्रयास कीजिए|दोबारा कोशिश करें|
-|next|आगे|अगला (alone)|
-|back|पीछे|वापस|
-|step (button; counter)|अगला चरण; चरण 3/8|स्टेप, कदम|
-|play|चलाइए|प्ले, शुरू करें|
-|pause|रोकिए|पॉज़|
-|reset; draw a new sample|पहले जैसा; फिर से|रीसेट|
-|start; start again|आरंभ कीजिए; फिर से आरंभ कीजिए|शुरू करें, दोबारा|
-|done (button; state)|हो गया; पूर्ण|खत्म, समाप्त|
-|task 1 of 3|3 में से कार्य 1|टास्क, प्रश्न 1|
-|task finished|कार्य 1 पूर्ण||
-|drag (a point, a handle)|पकड़कर खिसकाइए (first time); खिसकाइए|खींचिए (it means “draw” in school books), ड्रैग कीजिए|
-|slide (a slider)|सरकाइए|स्लाइड कीजिए, खींचिए|
-|tap|छुइए|टैप करें, क्लिक करें|
-|press|दबाइए|प्रेस करें|
-|turn|घुमाइए||
-|show the solution; solution seen|हल दिखाइए; हल देखा|जवाब दिखाएँ|
-|show next line|अगली पंक्ति दिखाइए|अगली लाइन|
-|your answer|आपका उत्तर|आपका जवाब|
-|correct answer|सही उत्तर|सही जवाब|
-|why?|क्यों?||
-|remember (reminder box)|याद कीजिए|रिमाइंडर, स्मरण रहे|
-|lesson; next lesson; previous lesson|पाठ; अगला पाठ; पिछला पाठ|लेसन, अध्याय|
-|part|भाग|हिस्सा, खंड|
-|home|मुख्य पृष्ठ|होम|
-|map of lessons|पाठों का मानचित्र|नक्शा, मैप|
-|progress|प्रगति; 36 में से 12 पाठ पूर्ण|प्रोग्रेस|
-|completed|पूर्ण|पूरा हुआ, कम्प्लीट|
-|light; dark|उजला रूप; गहरा रूप|लाइट मोड, डार्क मोड|
-|less motion|कम हलचल||
-|speed of the animation|चाल: धीमी, सामान्य, तेज़|गति, स्पीड|
-|glossary|शब्दावली|शब्दकोश|
-|symbols|प्रतीक|संकेत (= hint), चिह्न (= + or − sign)|
-|sources|स्रोत|स्त्रोत, सूत्र|
-|extra videos|अतिरिक्त वीडियो|और वीडियो|
-|open on YouTube|YouTube पर खोलिए||
-|watch from … to …|2:10 से 9:40 तक देखिए||
-|minutes; language|लगभग 12 मिनट; भाषा: हिंदी, भाषा: अंग्रेज़ी|मिनट्स|
-|what to look for|इसमें क्या देखना है||
-|invented numbers (label; notice)|काल्पनिक संख्याएँ; ये संख्याएँ काल्पनिक हैं।|नकली, फ़र्ज़ी, डमी|
-|simplified picture (label; notice)|सरल किया गया चित्र; इस चित्र में हमने कुछ बातें छोड़ दी हैं।|आसान तस्वीर|
-|learning rate|सीखने की दर|लर्निंग रेट|
-|error|त्रुटि|गलती, एरर|
-|example|उदाहरण|मिसाल|
-|practice|अभ्यास|प्रैक्टिस|
-|solution|हल|समाधान, सॉल्यूशन|
-|formula|सूत्र|फ़ॉर्मूला|
-|read it like this|ऐसे पढ़िए||
-|meaning; meaning of each symbol|अर्थ; हर प्रतीक का अर्थ|मतलब|
-|with these numbers|इन संख्याओं के साथ||
-|root of the word|शब्द का मूल|व्युत्पत्ति|
-|you will also hear (other names)|यह भी सुनेंगे||
-|close; open|बंद कीजिए; खोलिए||
-|one more question|एक और प्रश्न||
-|show me (after the hint)|दिखाइए||
-|approximate time of a lesson|लगभग 25 मिनट करने में, 12 मिनट देखने में||
-|main road; side path; short road|मुख्य मार्ग; पगडंडी; सीधा मार्ग|कोर, वैकल्पिक, शॉर्टकट|
-|side path note|चाहें तो बाद में||
-|coming soon (lesson not built yet)|शीघ्र आ रहा है|जल्द, कमिंग सून|
-|before you begin (page)|आरंभ से पहले|शुरू करने से पहले|
-|self-check (page)|अपनी जाँच|टेस्ट, परीक्षा|
-|what next (page)|आगे क्या||
-|sample page (all shared pieces)|नमूना पृष्ठ||
-|progress code|प्रगति कोड||
-|revise (offer on the home page)|दोहराइए||
-|you stopped here last time|पिछली बार आप पाठ 2.1 के ‘सूत्र’ पर रुके थे||
-|progress cannot be saved|इस ब्राउज़र में प्रगति सहेजी नहीं जा सकती।||
-|improve by one step (home)|एक कदम सुधारिए||
-|run by itself; stop|अपने-आप चलाइए; रोकिए|ऑटो, ऑटोप्ले|
-|Hindi audio hint (video box)|आवाज़ हिंदी में: ⚙ → ऑडियो ट्रैक → हिंदी||
-|no good Hindi video|इस पाठ के लिए अच्छा हिंदी वीडियो नहीं मिला। नीचे का वीडियो अंग्रेज़ी में है; चित्र देखकर भी बात समझ आती है।||
-|the lesson is whole without the video|पाठ वीडियो के बिना भी पूरा है। वीडियो वही बात दूसरे ढंग से दिखाते हैं।||
-|page not found|यह पृष्ठ नहीं मिला।||
-|menu (button on a phone)|सूची|मेन्यू|
-|nothing was typed (number field)|यहाँ संख्या लिखिए।||
-|the two rows of the model map|उत्तर देते समय; सीखते समय||
-|search (glossary)|खोजिए|सर्च|
-|the lesson that introduces a word|परिचय: पाठ 2.1||
-|whole formulas (glossary)|पूरे सूत्र||
-|nothing found (glossary)|यह अभी सूची में नहीं है। शब्द का केवल एक भाग लिखकर देखिए।||
-|copy; add (progress code)|कॉपी कीजिए; जोड़िए||
-|answers of the progress code|कोड कॉपी हो गया।; कोड चुना हुआ है। अब इसे कॉपी कीजिए।; प्रगति जुड़ गई।; यह प्रगति कोड नहीं है। हर अक्षर फिर से देखिए।||
+`assets/js/ui/words.js` takes its words from this table; `tests/glossary.test.js` compares the two. A cell with several names keeps the same order in both languages. "Used for" is a note for the builder, not a word of the page.
+
+|used for|Hindi|avoid|English|
+|---|---|---|---|
+|section 1: question|प्रश्न|सवाल|Question|
+|section 2: experiment|प्रयोग|परीक्षण, एक्सपेरिमेंट|Experiment|
+|section 3: what happened|क्या हुआ||What happened|
+|section 4: formula|सूत्र|फ़ॉर्मूला|Formula|
+|section 5: by hand|हाथ से||By hand|
+|section 6: where in AI|AI में कहाँ|एआई में कहाँ|Where in AI|
+|section 7: video|वीडियो|विडियो|Videos|
+|section 8: check|जाँच|परीक्षा, क्विज़, प्रश्नोत्तरी|Check|
+|section 9: in one line|एक पंक्ति में|संक्षेप में, सार|In one line|
+|guess (noun; button)|अनुमान; अनुमान लगाइए|अंदाज़ा, पूर्वानुमान|Guess; Make a guess|
+|your guess|आपका अनुमान||Your guess|
+|check (button)|जाँचिए|चेक कीजिए|Check|
+|right (status chip)|✓ सही|शाबाश, बिल्कुल सही, वाह, बधाई|✓ Right|
+|not yet (status chip)|↻ अभी नहीं|गलत, ✗|↻ Not yet|
+|hint|संकेत|इशारा, हिंट|Hint|
+|try again|फिर प्रयास कीजिए|दोबारा कोशिश करें|Try again|
+|next|आगे|अगला (alone)|Next|
+|back|पीछे|वापस|Back|
+|step (button; counter)|अगला चरण; चरण 3/8|स्टेप, कदम|Next step; Step 3/8|
+|play|चलाइए|प्ले, शुरू करें|Play|
+|pause|रोकिए|पॉज़|Pause|
+|reset; draw a new sample|पहले जैसा; फिर से|रीसेट|Reset; Again|
+|start; start again|आरंभ कीजिए; फिर से आरंभ कीजिए|शुरू करें, दोबारा|Start; Start again|
+|done (button; state)|हो गया; पूर्ण|खत्म, समाप्त|Done; done|
+|task 1 of 3|3 में से कार्य 1|टास्क, प्रश्न 1|Task 1 of 3|
+|task finished|कार्य 1 पूर्ण||Task 1 done|
+|drag (a point, a handle)|पकड़कर खिसकाइए (first time); खिसकाइए|खींचिए (it means “draw” in school books), ड्रैग कीजिए|Hold it and move it (first time); Move|
+|slide (a slider)|सरकाइए|स्लाइड कीजिए, खींचिए|Slide|
+|tap|छुइए|टैप करें, क्लिक करें|Touch|
+|press|दबाइए|प्रेस करें|Press|
+|turn|घुमाइए||Turn|
+|show the solution; solution seen|हल दिखाइए; हल देखा|जवाब दिखाएँ|Show the solution; solution seen|
+|show next line|अगली पंक्ति दिखाइए|अगली लाइन|Show the next line|
+|your answer|आपका उत्तर|आपका जवाब|Your answer|
+|correct answer|सही उत्तर|सही जवाब|Right answer|
+|why?|क्यों?||Why?|
+|remember (reminder box)|याद कीजिए|रिमाइंडर, स्मरण रहे|Remember|
+|lesson; next lesson; previous lesson|पाठ; अगला पाठ; पिछला पाठ|लेसन, अध्याय|Lesson; Next lesson; Previous lesson|
+|part|भाग|हिस्सा, खंड|Part|
+|home|मुख्य पृष्ठ|होम|Home page|
+|map of lessons|पाठों का मानचित्र|नक्शा, मैप|Map of lessons|
+|progress|प्रगति; 36 में से 12 पाठ पूर्ण|प्रोग्रेस|Progress; 12 of 36 lessons done|
+|completed|पूर्ण|पूरा हुआ, कम्प्लीट|done|
+|light; dark|उजला रूप; गहरा रूप|लाइट मोड, डार्क मोड|Light look; Dark look|
+|less motion|कम हलचल||Less motion|
+|speed of the animation|चाल: धीमी, सामान्य, तेज़|गति, स्पीड|Speed: slow, normal, fast|
+|glossary|शब्दावली|शब्दकोश|Glossary|
+|symbols|प्रतीक|संकेत (= hint), चिह्न (= + or − sign)|Symbols|
+|sources|स्रोत|स्त्रोत, सूत्र|Sources|
+|extra videos|अतिरिक्त वीडियो|और वीडियो|Extra videos|
+|open on YouTube|YouTube पर खोलिए||Open on YouTube|
+|watch from … to …|2:10 से 9:40 तक देखिए||Watch from 2:10 to 9:40|
+|minutes; language of a video|लगभग 12 मिनट; भाषा; हिंदी; अंग्रेज़ी|मिनट्स|about 12 minutes; Language; Hindi; English|
+|what to look for|इसमें क्या देखना है||What to look for|
+|invented numbers (label; notice)|काल्पनिक संख्याएँ; ये संख्याएँ काल्पनिक हैं।|नकली, फ़र्ज़ी, डमी|made-up numbers; These numbers are made up.|
+|simplified picture (label; notice)|सरल किया गया चित्र; इस चित्र में हमने कुछ बातें छोड़ दी हैं।|आसान तस्वीर|Simplified picture; We left some things out of this picture.|
+|learning rate|सीखने की दर|लर्निंग रेट|learning rate|
+|error|त्रुटि|गलती, एरर|error|
+|example|उदाहरण|मिसाल|example|
+|practice|अभ्यास|प्रैक्टिस|Practice|
+|solution|हल|समाधान, सॉल्यूशन|solution|
+|formula|सूत्र|फ़ॉर्मूला|formula|
+|read it like this|ऐसे पढ़िए||Read it like this|
+|meaning; meaning of each symbol|अर्थ; हर प्रतीक का अर्थ|मतलब|Meaning; Meaning of each symbol|
+|with these numbers|इन संख्याओं के साथ||With these numbers|
+|root of the word|शब्द का मूल|व्युत्पत्ति|Where the Hindi word comes from|
+|you will also hear (other names)|यह भी सुनेंगे||You will also hear|
+|close; open|बंद कीजिए; खोलिए||Close; Open|
+|one more question|एक और प्रश्न||One more question|
+|show me (after the hint)|दिखाइए||Show me|
+|approximate time of a lesson|लगभग 25 मिनट करने में, 12 मिनट देखने में||About 25 minutes to do, 12 minutes to watch|
+|main road; side path; short road|मुख्य मार्ग; पगडंडी; सीधा मार्ग|कोर, वैकल्पिक, शॉर्टकट|main road; side path; short road|
+|side path note|चाहें तो बाद में||later, if you like|
+|coming soon (lesson not built yet)|शीघ्र आ रहा है|जल्द, कमिंग सून|coming soon|
+|before you begin (page)|आरंभ से पहले|शुरू करने से पहले|Before you start|
+|self-check (page)|अपनी जाँच|टेस्ट, परीक्षा|Test yourself|
+|what next (page)|आगे क्या||What next|
+|sample page (all shared pieces)|नमूना पृष्ठ||Sample page|
+|progress code|प्रगति कोड||Progress code|
+|revise (offer on the home page)|दोहराइए; दोहराइए: पाठ 1.2 की जाँच||Repeat; Repeat: the check of lesson 1.2|
+|you stopped here last time|पिछली बार आप पाठ 2.1 के ‘सूत्र’ पर रुके थे||Last time you stopped at ‘Formula’ in lesson 2.1|
+|progress cannot be saved|इस ब्राउज़र में प्रगति सहेजी नहीं जा सकती।||This browser cannot save your progress.|
+|improve by one step (home)|एक कदम सुधारिए||Improve one step|
+|run by itself; stop|अपने-आप चलाइए; रोकिए|ऑटो, ऑटोप्ले|Run by itself; Pause|
+|Hindi audio hint (video box)|आवाज़ हिंदी में: ⚙ → ऑडियो ट्रैक → हिंदी||(for readers of Hindi only)|
+|no good Hindi video|इस पाठ के लिए अच्छा हिंदी वीडियो नहीं मिला। नीचे का वीडियो अंग्रेज़ी में है। चित्र देखकर भी बात समझ आती है।||(for readers of Hindi only)|
+|the lesson is whole without the video|पाठ वीडियो के बिना भी पूरा है। वीडियो वही बात दूसरे ढंग से दिखाते हैं।||The lesson is complete without the videos. They show the same idea in another way.|
+|page not found|यह पृष्ठ नहीं मिला।||This page was not found.|
+|menu (button on a phone)|सूची|मेन्यू|Menu|
+|nothing was typed (number field)|यहाँ संख्या लिखिए।||Type a number here.|
+|the two rows of the model map|उत्तर देते समय; सीखते समय||While answering; While learning|
+|search (glossary)|खोजिए|सर्च|Search|
+|the lesson that introduces a word|परिचय: पाठ 2.1||Introduced: Lesson 2.1|
+|whole formulas (glossary)|पूरे सूत्र||Whole formulas|
+|nothing found (glossary)|यह अभी सूची में नहीं है। शब्द का केवल एक भाग लिखकर देखिए।||This is not in the list yet. Try typing only a part of the word.|
+|copy; add (progress code)|कॉपी कीजिए; जोड़िए||Copy; Add|
+|answers of the progress code|कोड कॉपी हो गया।; कोड चुना हुआ है। अब इसे कॉपी कीजिए।; प्रगति जुड़ गई।; यह प्रगति कोड नहीं है। हर अक्षर फिर से देखिए।||The code is copied.; The code is selected. Now copy it.; The progress is added.; This is not a progress code. Check every letter again.|
+|name of the site|गणित मार्ग||Ganit Marg|
+|language button: the name of the language that it brings|English||हिंदी|
+|spoken after the language button was pressed|यह पृष्ठ अब हिंदी में है।||This page is now in English.|
 
 **Plain word to use / word not to use**
 
@@ -502,7 +510,7 @@ In a fraction say "ऊपर …, नीचे …" when it is long, "बटा"
 |log₂ 8 = 3|लॉग आठ, आधार दो, बराबर तीन|1 को 3 बार दुगुना करने पर 8 मिलता है।|
 |Σ xᵢwᵢ|सिग्मा, आई बराबर एक से एन तक, एक्स आई गुणा डब्ल्यू आई|हर इनपुट को उसके भार से गुणा कीजिए, फिर सब गुणनफल जोड़िए।|
 |(1 + 1/n)ⁿ → e|कोष्ठक में एक धन एक बटा एन, कोष्ठक बंद, की घात एन; एन बढ़ने पर यह ई की ओर जाता है|₹1 पर 100% ब्याज को वर्ष में n बार जोड़िए। n बढ़ाते जाइए, तो राशि लगभग ₹2.718 पर टिकती है।|
-|f′(x) = lim (h → 0) of (f(x + h) − f(x)) / h|एफ़ डैश एक्स बराबर सीमा, जब एच शून्य की ओर जाता है: ऊपर, एक्स धन एच पर एफ़, ऋण एफ़ एक्स; नीचे एच|x से h आगे जाइए। फलन का परिवर्तन h से भाग दीजिए। h को शून्य के पास लाते जाइए। भागफल जिस संख्या पर टिकता है, वही x पर ढाल है।|f dash of x equals the limit, as h goes to zero, of f of x plus h, minus f of x, all divided by h|Go h ahead of x. Divide the change of the function by h. Keep bringing h closer to zero. The number that the quotient settles near is the slope at x.|
+|f′(x) = lim (h → 0) of (f(x + h) − f(x)) / h|एफ़ डैश एक्स बराबर सीमा, जब एच शून्य की ओर जाता है: ऊपर, एक्स धन एच पर एफ़, ऋण एफ़ एक्स; नीचे एच|x से h आगे जाइए। फलन का परिवर्तन h से भाग दीजिए। h को शून्य के पास लाते जाइए। भागफल जिस संख्या पर टिकता है, वही x पर ढाल है।|f dash of x equals the limit, as h goes to zero, of f of x plus h, minus f of x, all divided by h|Go h ahead of x. Divide the change of the function by h. Keep bringing h closer to zero. The number that the result settles near is the slope at x.|
 |d(x²)/dx = 2x|डी बाई डी एक्स, एक्स का वर्ग, बराबर दो एक्स|x² की ढाल हर बिंदु पर x की दुगुनी है। x = 3 पर ढाल 6 है।|
 |dy/dx = dy/du × du/dx|डी वाई बाई डी एक्स बराबर डी वाई बाई डी यू गुणा डी यू बाई डी एक्स|x से u बनता है और u से y बनता है। दोनों कड़ियों की ढालों को गुणा कीजिए, तो पूरी शृंखला की ढाल मिलती है।|
 |∇f = (∂f/∂x, ∂f/∂y)|नाब्ला एफ़ बराबर, कोष्ठक में डेल एफ़ बाई डेल एक्स, डेल एफ़ बाई डेल वाई|प्रवणता ढालों की सूची है: एक ढाल केवल x बदलने पर, दूसरी केवल y बदलने पर।|
@@ -551,6 +559,23 @@ In a fraction say "ऊपर …, नीचे …" when it is long, "बटा"
 17. **Hearing the English word.** Videos say the English names. So each lesson's title line shows three forms: the Hindi term, the English term, and the English term in Devanagari («अवकलज · derivative · डेरिवेटिव»). The glossary page shows the third form on the line «यह भी सुनेंगे». Everywhere else only the Hindi term is used.
 18. **Sanskrit note.** Only the lines of part H, copied as they stand, under the label «शब्द का मूल:». Where part H has no line, the label is left out. No sentence about ancient India anywhere on the site.
 
+**The English text**
+
+The reader of the English pages is the same adult: at ease with money and percentages, no memory of school algebra, and English is perhaps a second language. `tests/languages.test.js` compares the two halves of every page, `tests/english.test.js` checks words and marks (its lists stand in `tests/english-rules.js`).
+
+1. **Same content, own wording.** The English says what the Hindi says, sentence by sentence, with the same numbers and the same marked words. It is not a word-for-word translation: ask what the Hindi sentence tells the reader, then say that in plain English. Add nothing and leave nothing out.
+2. **Address.** The reader is "you". Instructions are plain commands: Hold, Move, Press, Touch, Look, Find. "We" stands where the Hindi has हम. Never "he" or "she" for the reader.
+3. **Sentences.** Average at most 12 words, none over 18; one idea each; an instruction at most 8 words where it can be done. Active voice.
+4. **Plain words.** "find", not "obtain"; "use", not "utilize"; "about", not "approximately"; "result", not "quotient". No "e.g.", "i.e.", "etc.", "via". Never "click": a phone has no mouse.
+5. **British spelling**, as in Indian school books: metre, centre, colour, maths, modelling.
+6. **Terms.** Only the English column of part B, in lower case, explained by its gloss in the same or the next sentence at first use. One thing, one name: "slope", never "gradient" or "steepness" for the same thing. The Hindi name does not follow in brackets: the reader finds it under the title of the lesson, in the pop-up and in the glossary. A Hindi word stands in an English text only when the text is about that word («प्रवणता» in a video). Then its sound in Latin letters follows in brackets, and in a page it carries `lang="hi"`.
+7. **Numbers.** Digits, except "one" where nothing is counted ("one idea"). 0.7 with its zero; − for minus, × and ÷; ₹4,000; 25%; a space before a unit (8 bits, 2 GB, 10 metres). Grouping as in India: 1,00,000. For large numbers the international word leads, and the Indian one follows in brackets once per lesson: 7 billion (700 crore) parameters.
+8. **A changing number never decides the grammar.** Hindi says «1 सेकंड» and «3 सेकंड», English "1 second" and "3 seconds". So a number that can become 1 has no plural word after it: "at t = 3", not "after 3 seconds". Live numbers stand in label form ("Slope: 6.1").
+9. **Marks.** A sentence ends with a full stop. No exclamation mark, no semicolon, no dash between spaces: write two sentences or use a colon. ‘ ’ around a word or a button that is talked about. No short forms: "do not", "it is".
+10. **Tone.** The same respectful teacher. No praise ("great", "well done"), and nothing is called easy ("easy", "simple", "just", "obvious", "of course"). Feedback says what happened ("Task 2 done: The slope is 3.98, about 4.").
+11. **Word origin.** The label is "Where the Hindi word comes from:". The line explains the same Hindi word: the word, its sound in Latin letters in brackets, its parts with their meanings, the whole meaning in quotes. «(आधुनिक शब्द)» becomes "(a modern word)", «(शब्द पुराना, यह अर्थ नया)» becomes "(an old word with a new meaning)". Put the checked Hindi line into English and add no root, no meaning and no history.
+12. **Formulas.** "Read it like this:" with the readings of parts D and E: "d s by d t equals the limit, as h goes to zero, of …".
+
 ## G. Not verified
 
 - The CSTT learners' glossary and the NCERT site named in the brief could not be opened while planning (both sites were blocked). "CSTT" here means older CSTT glossaries (1962 to 1994) read as scanned text; "NCERT" means the text of ten school books read through character recognition. Rows marked M or L should be compared with the official learners' glossary when someone can open it.
@@ -570,6 +595,7 @@ Each line was copied by code from a table of 100 terms in which every dictionary
 4. Where a cell holds several lines, the lesson file says which one or two the page prints; never more than two.
 5. The site may write अंक, बिंदु, संख्या, शृंखला with the anusvara; roots keep their halant (कल्, युज्, दिश्).
 6. Part names: the same rule; a part's line may appear once, on the first lesson of the part.
+7. The English page explains the same Hindi word. For a word of part B its line stands in the last column there; for the others the builder writes it by rule 11 of the English text (part F).
 
 |Lesson|Hindi name|Line for «शब्द का मूल» (copy as it stands)|Optional lines for words inside the lesson|Note for the builder|
 |---|---|---|---|---|

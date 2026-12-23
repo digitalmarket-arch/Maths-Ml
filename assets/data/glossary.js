@@ -298,7 +298,7 @@ export const FORMULAS = [
     },
     meaning: {
       hi: 'x से h आगे जाइए। फलन का परिवर्तन h से भाग दीजिए। h को शून्य के पास लाते जाइए। भागफल जिस संख्या पर टिकता है, वही x पर ढाल है।',
-      en: 'Go h ahead of x. Divide the change of the function by h. Keep bringing h closer to zero. The number that the quotient settles near is the slope at x.',
+      en: 'Go h ahead of x. Divide the change of the function by h. Keep bringing h closer to zero. The number that the result settles near is the slope at x.',
     },
   },
 ];

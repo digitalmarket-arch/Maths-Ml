@@ -1,10 +1,10 @@
-# गणित मार्ग: plan for a Hindi site that teaches the maths behind AI
+# गणित मार्ग: plan for a site in Hindi and English that teaches the maths behind AI
 
 This file is the whole plan in short. The detail is in `plan/0-shared.md` (rules, look, shared code, home page, tests, publishing), `plan/glossary.md` (every word of the site) and `plan/1-…` to `plan/8-…` (every lesson in full).
 
 ## 1. सारांश (स्वामी के लिए)
 
-**क्या बनेगा।** «गणित मार्ग»: हिंदी की एक वेबसाइट, जो AI के पीछे का गणित सिखाती है। इसमें 8 भाग और 36 पाठ हैं। हर पाठ में एक विचार और एक प्रयोग है, जिसे पाठक उँगली से चलाता है। सूत्र उसके बाद आता है। साइट GitHub Pages पर निःशुल्क चलेगी। निर्माण 10 चरणों में होगा, और हर चरण के बाद काम आपकी स्वीकृति के लिए रुकेगा।
+**क्या बनेगा।** «गणित मार्ग»: हिंदी और अंग्रेज़ी की एक वेबसाइट, जो AI के पीछे का गणित सिखाती है। पाठक स्वयं भाषा चुनता है। इसमें 8 भाग और 36 पाठ हैं। हर पाठ में एक विचार और एक प्रयोग है, जिसे पाठक उँगली से चलाता है। सूत्र उसके बाद आता है। साइट GitHub Pages पर निःशुल्क चलेगी। निर्माण 10 चरणों में होगा, और हर चरण के बाद काम आपकी स्वीकृति के लिए रुकेगा।
 
 **क्या बदला, और क्यों।**
 
@@ -17,6 +17,7 @@ This file is the whole plan in short. The detail is in `plan/0-shared.md` (rules
 7. **वीडियो।** आपकी 64 ID में से 59 रखीं, 5 हटाईं, और 30 नए मुख्य वीडियो जोड़े। 4 पाठों के लिए अच्छा हिंदी वीडियो नहीं मिला, और वहाँ पृष्ठ यही कहता है।
 8. **अभ्यास बढ़ाया।** आरंभ में «आरंभ से पहले» (स्कूल की 7 बातें), अंत में «अपनी जाँच», और पाँच पाठों में «एक और प्रश्न»।
 9. **शब्द।** संस्कृत-मूल के शब्द चुने हैं। रोज़ के कुछ शब्द फिर भी रखे हैं (सही, गलत, कम, तेज़, कदम, खर्च, औसत), क्योंकि उनके संस्कृत रूप कठिन लगते हैं। आप कहें तो वे बदल जाएँगे।
+10. **दो भाषाएँ (आपके कहने पर जोड़ी गईं)।** हर वाक्य हिंदी और अंग्रेज़ी, दोनों में है। पृष्ठ के ऊपर का बटन भाषा बदलता है, और पाठक का किया हुआ काम बना रहता है। साइट पहले हिंदी में खुलती है। हिंदी के वाक्य वही हैं जो आपने स्वीकार किए थे। आगे के हर पाठ में अंग्रेज़ी उसी समय लिखी जाएगी।
 
 **क्या माना गया।** साइट का नाम «गणित मार्ग» है। 1 GB = 10⁹ बाइट है। साइट रिपॉज़िटरी की मुख्य शाखा (default branch) से छपेगी। बनाने वाला सत्र उसे प्रायः स्वयं नहीं छाप सकता, इसलिए वह हर चरण के अंत में एक लिंक और तीन क्लिक बताएगा।
 
@@ -24,18 +25,18 @@ This file is the whole plan in short. The detail is in `plan/0-shared.md` (rules
 
 ## 2. Learner, goals, way of teaching, language
 
-**The reader.** An adult in India who reads Hindi, is at ease with percentages and money, has forgotten school algebra, has never written code and has only a few hours a week. Examples come from everyday business numbers in India (₹, advertising spend, leads, shop sales). The site never says who owns it.
+**The reader.** An adult in India who reads Hindi or English, is at ease with percentages and money, has forgotten school algebra, has never written code and has only a few hours a week. Examples come from everyday business numbers in India (₹, advertising spend, leads, shop sales). The site never says who owns it.
 
 **Goals.** After the course the reader can:
 
-1. read a formula aloud in Hindi and say what each symbol means;
+1. read a formula aloud, in Hindi or in English, and say what each symbol means;
 2. explain how a model learns: error, slope, small step, repeat;
 3. work out by hand a dot product, a matrix times a vector, a softmax, and one training step of one neuron;
 4. work out how much memory a model needs, and what is lost when its numbers are made smaller.
 
 The reader also trains a small network in the browser (8.2) and shrinks it (8.3). Python, data work and projects are not taught here: the site links to the owner's other course, AI Marg (`https://github.com/digitalmarket-arch/AI-ML`), for those.
 
-**Way of teaching.** Top-down: see it work, move it by hand, name it, and only then the formula. Every lesson has the same nine pieces in the same order: प्रश्न, प्रयोग, क्या हुआ, सूत्र, हाथ से, AI में कहाँ, वीडियो, जाँच, एक पंक्ति में.
+**Way of teaching.** Top-down: see it work, move it by hand, name it, and only then the formula. Every lesson has the same nine pieces in the same order: प्रश्न, प्रयोग, क्या हुआ, सूत्र, हाथ से, AI में कहाँ, वीडियो, जाँच, एक पंक्ति में (Question, Experiment, What happened, Formula, By hand, Where in AI, Videos, Check, In one line).
 
 - One idea per lesson; 30 to 45 minutes with its two main videos.
 - The test of a lesson: hide all its text, and the experiment alone still gives the idea.
@@ -44,10 +45,12 @@ The reader also trains a small network in the browser (8.2) and shrinks it (8.3)
 
 **Language** (full rules and the one glossary: `plan/glossary.md`).
 
-- All page text is Hindi in Devanagari: short plain sentences (none over 18 words), आप with -इए verbs, digits 0 to 9, Indian grouping (1,00,000).
+- **Two languages, and the reader chooses.** Every text stands in Hindi and in English. A button at the top of every page shows the one or the other and keeps everything else as it is. The site opens in Hindi and remembers the choice (`plan/0-shared.md`, section 3.3).
+- The English says the same as the Hindi, sentence by sentence, in plain words: "you", short sentences, British spelling, Indian grouping of digits. It uses the English term alone, and the glossary names both.
+- The Hindi text is in Devanagari: short plain sentences (none over 18 words), आप with -इए verbs, digits 0 to 9, Indian grouping (1,00,000).
 - Sanskrit-based words are chosen over Urdu-origin ones (प्रश्न, उत्तर, उदाहरण, परिणाम); the short list of kept everyday words is in the glossary, part A. A rare word is explained at first use.
-- A technical term is given in both languages the first time in each lesson: «अवकलज (derivative)». Only names from the glossary; a thing never has two names.
-- The closing piece gives a Sanskrit note only where the glossary (part H) has a checked line. No claim about ancient India anywhere.
+- In the Hindi text a technical term is given in both languages the first time in each lesson: «अवकलज (derivative)». Only names from the glossary; a thing never has two names.
+- The closing piece gives a Sanskrit note only where the glossary (part H) has a checked line. The English page explains the same Hindi word. No claim about ancient India anywhere.
 
 ## 3. The lessons
 
@@ -109,9 +112,9 @@ Full tree and every signature: `plan/0-shared.md`, sections 2 and 5 to 7.
 - `index.html`, `404.html`, `.nojekyll`, `package.json` (`"type": "module"`, no dependencies), `README.md`.
 - `assets/css/site.css` (one style file) · `assets/fonts/` · `assets/vendor/katex/` · `assets/data/` (`lessons.js`, `glossary.js`, `videos.js`, `sources.js`).
 - `assets/js/maths/`: pure, tested functions (`numbers`, `random`, `functions`, `calculus`, `linalg`, `probability`, `statistics`, `information`, `bits`, `network`, `learn`, `tinynet`), each with its `*.test.js`.
-- `assets/js/ui/`: the shared pieces, written once: page shell, graph paper (`stage`), draggable point (`drag`), slider, chips, step-by-step player (`stepper`), task list, formula box, number field, hand practice, quiz, video box, reminder card, glossary pop-up, model map, progress, lesson map, interface words, motion.
-- `lessons/<folder>/`: `index.html` (all Hindi text), `lesson.js` (pure: numbers, start state, tasks), `lab.js` (drawing and input), `lesson.test.js`.
-- `pages/…`, `tests/` (`site`, `hindi`, `plan`), `tools/` (`serve.mjs`, `check-pages.mjs`, `check-trouble.mjs`, `check-videos.mjs`).
+- `assets/js/ui/`: the shared pieces, written once: page shell, graph paper (`stage`), draggable point (`drag`), slider, chips, step-by-step player (`stepper`), task list, formula box, number field, hand practice, quiz, video box, reminder card, glossary pop-up, model map, progress, lesson map, interface words, language, motion.
+- `lessons/<folder>/`: `index.html` (all text, in both languages), `lesson.js` (pure: numbers, start state, tasks), `lab.js` (drawing and input), `lesson.test.js`.
+- `pages/…`, `tests/` (`site`, `languages`, `hindi`, `english`, `glossary`, `plan`), `tools/` (`serve.mjs`, `check-pages.mjs`, `check-trouble.mjs`, `check-videos.mjs`).
 
 ## 5. The look
 
@@ -122,10 +125,10 @@ A maths notebook, not a company's landing page: graph paper and ink in the light
 | input | blue `#225fbb` / `#4a86be` | letter x, hollow ring, thin line |
 | parameter | orange `#cb730f` / `#c89404` | letters w, b, diamond handle |
 | output | teal `#049387` / `#1ab6a0` | letter y, filled square, thick line |
-| slope | violet `#9d58f7` / `#a67afc` | word ढाल, step with arrowhead, dashed line |
-| error, loss | red `#c31530` / `#dc565d` | word त्रुटि, I-beam bar, dotted line |
+| slope | violet `#9d58f7` / `#a67afc` | word ढाल (slope), step with arrowhead, dashed line |
+| error, loss | red `#c31530` / `#dc565d` | word त्रुटि (error), I-beam bar, dotted line |
 
-The five colours passed a colour-blindness check in both themes; do not change a value. Labels sit inside the picture. Only "right" has a status colour (green chip «✓ सही»); a wrong answer is never red.
+The five colours passed a colour-blindness check in both themes; do not change a value. Labels sit inside the picture. Only "right" has a status colour (green chip «✓ सही», "✓ Right"); a wrong answer is never red.
 
 **Type** (fonts stored in the repository): Mukta for text and labels, Baloo 2 for headings, Kalam for short handwritten notes, KaTeX for formulas.
 
@@ -137,7 +140,8 @@ The five colours passed a colour-blindness check in both themes; do not change a
 
 - Plain HTML, CSS and JavaScript modules. No framework, no build step, no server, no login, no tracking, no cookies. Nothing comes from another site except a YouTube player after a tap. GitHub Pages hosts it.
 - One folder per lesson. Shared things are written once in `assets/`. Only relative links and paths.
-- Maths functions live apart from drawing code and are tested with `node --test` against known answers. **Every number on a page comes from code, never typed by hand**: numbers in Hindi text go through `data-n`, and a test fails on any other digit.
+- Maths functions live apart from drawing code and are tested with `node --test` against known answers. **Every number on a page comes from code, never typed by hand**: numbers in the text go through `data-n`, and a test fails on any other digit.
+- **Every text has its partner in the other language**, inside the same element. A test fails when one is missing or shows other numbers.
 - KaTeX 0.19.1 and the fonts are stored in the repository.
 - Dragging works by finger, mouse and arrow keys. Progress is saved in the browser only.
 - The code is written for a learner to open and follow: short functions, plain names, a comment above each function.
@@ -145,7 +149,7 @@ The five colours passed a colour-blindness check in both themes; do not change a
 
 **Video rules** (`plan/0-shared.md`, section 10)
 
-- Each box shows title, maker, language, length, the part to watch and what to look for. A player loads only after a tap, from `www.youtube-nocookie.com`.
+- Each box shows title, maker, language, length, the part to watch and what to look for. A reader of English sees the English video first, a reader of Hindi the Hindi one, and captions are asked for in the reader's language. A player loads only after a tap, from `www.youtube-nocookie.com`.
 - Two main videos per lesson (one Hindi where a good one exists, one animated), together under 20 minutes. All others are extras. Playlist boxes close part 2 (on 2.7) and part 3 (on 3.7).
 - Before an id is used, it is checked through YouTube's oEmbed address (`node tools/check-videos.mjs`). If it does not answer with the stored title, the builder finds another video and tells the owner. On 2026-12-23 all 112 ids and the 3 playlists answered with the right title and maker; videos disappear, so each stage checks its own again.
 
@@ -157,7 +161,7 @@ One stage per building session. Each stage ends with the site published and a st
 
 1. Run `git fetch origin`. If a stage is ticked on some branch that is not merged into the default branch, stop and give the owner its merge link (`plan/0-shared.md`, section 15).
 2. Read this file, then the files named for the stage in the table.
-3. Work on one box of the stage's list in section 8 at a time: write the tests from the lesson's known answers, build, run the lesson checklist (`plan/0-shared.md`, section 16), commit, push, tick the box.
+3. Work on one box of the stage's list in section 8 at a time: write the tests from the lesson's known answers, build in both languages (the plan holds the Hindi text, the English half is written now, by the rules at the end of part F of `plan/glossary.md`), run the lesson checklist (`plan/0-shared.md`, section 16), commit, push, tick the box.
 4. When every box of the stage is ticked, go through "done when" below, tick the stage, commit, push and publish.
 5. Send the final message in simple Hindi: the link, three things to try, everything that could not be checked. Then stop.
 
@@ -182,15 +186,15 @@ From stage 2 on, also read again `plan/0-shared.md` (sections 1, 3, 7 to 10, 16)
 
 - `node --test` passes, with every known answer of each new lesson in its test file.
 - `node tools/check-trouble.mjs` passes: what seldom happens must still work.
-- `node tools/check-pages.mjs` passes for every built page at 360 px and 1280 px, light and dark: no console error, no sideways scroll, every control works by mouse, touch and keys. The builder has looked at the screenshots.
+- `node tools/check-pages.mjs` passes for every built page at 360 px and 1280 px, light and dark, in Hindi and in English: no console error, no sideways scroll, every control works by mouse, touch and keys. The builder has looked at the screenshots.
 - `node tools/check-videos.mjs` passes for the stage's ids and each new player was started once; or the final message says plainly that this could not be checked.
-- Every new page meets "A lesson is done when" (`plan/0-shared.md`, section 16) and its Hindi was read once from top to bottom as a beginner would.
+- Every new page meets "A lesson is done when" (`plan/0-shared.md`, section 16) and was read once from top to bottom in each language, as a beginner would.
 - Pages of earlier stages were opened again and still pass.
 - The stage is ticked, committed, pushed and published, and the final message is sent.
 
 **Done when: each stage's own list**
 
-1. **Stage 1.** The sample page shows every shared piece in both themes. Home page: on a 360 × 640 screen the title, both sentences, the live numbers, the whole picture and the step button fit on the first screen; from w = 0, b = 0 the error reads 210.5; one press gives w 0.9, b 2.8, error 133.055; press 19 is the first with error at most 1.05; each of the seven doors lights its part of the picture; the map shows 36 lessons, 35 of them as «शीघ्र आ रहा है». Lesson 2.1 has all nine pieces and the page notices its three tasks. GitHub Pages is on and the site opens at its address, or the owner has the exact clicks. **The owner's approval of this stage fixes the look**: later stages do not change colours, type, layout or shared pieces without asking.
+1. **Stage 1.** The sample page shows every shared piece in both themes. Home page: on a 360 × 640 screen the title, both sentences, the live numbers, the whole picture and the step button fit on the first screen; from w = 0, b = 0 the error reads 210.5; one press gives w 0.9, b 2.8, error 133.055; press 19 is the first with error at most 1.05; each of the seven doors lights its part of the picture; the map shows 36 lessons, 35 of them as «शीघ्र आ रहा है». One press on the language button changes every text of the page, keeps what the reader has done, and holds on the next page. Lesson 2.1 has all nine pieces and the page notices its three tasks. GitHub Pages is on and the site opens at its address, or the owner has the exact clicks. **The owner's approval of this stage fixes the look**: later stages do not change colours, type, layout or shared pieces without asking.
 2. **Stage 2.** «आरंभ से पहले» and lessons 1.1 to 1.6 are built. The reminder card of 2.1 links to 1.2. The door «रेखा» opens part 1.
 3. **Stage 3.** Lessons 7.1 to 7.3 are built; each names its outside source, and the numbers the spec marks for comparison agree with it. The short road 1.1 → 1.3 → 7.1 → 7.2 → 7.3 can be walked with every link alive.
 4. **Stage 4.** Lessons 2.2 to 2.7 are built; 2.7 ends with the *Essence of calculus* playlist box; the home page's line «मशीन यह कदम कैसे चुनती है?» links to 2.5.
@@ -199,7 +203,7 @@ From stage 2 on, also read again `plan/0-shared.md` (sections 1, 3, 7 to 10, 16)
 7. **Stage 7.** Lessons 5.1 to 5.4 are built; 5.1 says that the site divides by n.
 8. **Stage 8.** Lessons 6.1 to 6.3 and 8.1 are built; «एक और प्रश्न» works on 6.1; the links from 7.3 to 8.1 are alive.
 9. **Stage 9.** Lessons 8.2 and 8.3, «अपनी जाँच» and «आगे क्या» are built. Training in 8.2 repeats the seeded table of `plan/0-shared.md`, section 6.3. No lesson shows «शीघ्र आ रहा है» any more.
-10. **Stage 10: whole-site check.** Every item of "The whole-site check" (`plan/0-shared.md`, section 16) is done and reported: links, videos, numbers, the four goals, Hindi, keyboard and slow connection, licences, privacy.
+10. **Stage 10: whole-site check.** Every item of "The whole-site check" (`plan/0-shared.md`, section 16) is done and reported: links, videos, numbers, the four goals, Hindi and English, keyboard and slow connection, licences, privacy.
 
 ## 8. Progress
 
@@ -226,6 +230,7 @@ Stage 1
 - [x] 1c Lesson 2.1
 - [x] 1d Home page: machine, doors, map
 - [x] 1e «शब्दावली और प्रतीक», `404.html`, `README.md`, publishing
+- [x] 1f Two languages: every text in Hindi and in English, with the button at the top of every page
 
 Stage 2
 - [ ] «आरंभ से पहले»
@@ -307,3 +312,8 @@ The builder adds one line here for each place where the plan was wrong and what 
 - Stage 1, `plan/0-shared.md` 3: the line «प्रयोग नहीं चल रहा?» came after 5 seconds even while a slow line was still loading. Now it waits until everything has loaded.
 - Stage 1, `plan/2-calculus.md` 2.1: the first hint said «नीचे h के बटन», but on a laptop the buttons stand beside the text. It says «चित्र के नीचे» now.
 - Stage 1, `plan/0-shared.md` 14: `tools/check-trouble.mjs` was added: it tries what seldom happens (no storage, a lost file, very large text, a slow line, keys).
+- Stage 1, `plan/0-shared.md` 3.3 (new): the owner asked for the site in Hindi and in English, and the reader chooses. The plan was made for Hindi alone, so every part of it that speaks of text now speaks of both. The Hindi sentences did not change.
+- Stage 1, `plan/0-shared.md` 10: `language: 'अंग्रेज़ी'` in a video row became `spoken: 'en'`, because the box says it in two languages. A reader of English gets the English video first and captions in English.
+- Stage 1, `plan/0-shared.md` 14: an `index.html` may have 90 KB instead of 60, because it holds two languages. Packed for the journey lesson 2.1 has 11 KB (7 KB with Hindi alone), less than one of the fonts.
+- Stage 1, `plan/0-shared.md` 8: the formula of 2.1 did not fit a phone with English words. `\two{average}{slope}` sets two words one below the other.
+- Stage 1, `plan/glossary.md` C: nothing compared the words on the buttons with the word list. The list has an English column now, and `tests/glossary.test.js` compares both languages.

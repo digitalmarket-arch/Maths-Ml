@@ -1,8 +1,11 @@
-// assets/data/glossary.js must say exactly what plan/glossary.md says.
+// assets/data/glossary.js and assets/js/ui/words.js must say exactly what plan/glossary.md says.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { FORMULAS, SYMBOLS, TERMS } from '../assets/data/glossary.js';
+import {
+  PIECES, WORDS, aboutMinutes, lessonsDone, repeatQuiz, stepCount, stoppedAt, taskDone, taskName,
+} from '../assets/js/ui/words.js';
 import { planTable } from './plan-tables.js';
 
 const text = readFileSync(new URL('../plan/glossary.md', import.meta.url), 'utf8');
@@ -46,4 +49,14 @@ test('the word one hears in English stands somewhere in the plan', () => {
 
 test('no term is listed twice', () => {
   assert.equal(new Set(TERMS.map((t) => t.key)).size, TERMS.length);
+});
+
+// A cell of part C may hold several names, «पाठ; अगला पाठ», in the same order in both languages.
+test('the words of the interface are those of part C, in both languages', () => {
+  const names = (cell) => cell.split(';').map((name) => name.replace(/\([^)]*\)/g, '').replace(/^\s*[✓↻?]\s/, '').trim());
+  const inPlan = planTable(text, 'C').flatMap((row) => names(row[1]).map((hi, i) => `${hi} | ${names(row[3] ?? '')[i]}`));
+  const sentences = [stepCount(3, 8), taskName(1, 3), taskDone(1), lessonsDone(12, 36), stoppedAt('2.1', 'sutra'),
+    repeatQuiz('1.2'), aboutMinutes(720)];
+  const ours = [...Object.values(WORDS), ...Object.values(PIECES), ...sentences].map(({ hi, en }) => `${hi} | ${en}`);
+  assert.deepEqual(ours.filter((pair) => !inPlan.includes(pair)), []);
 });

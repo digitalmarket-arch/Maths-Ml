@@ -1,6 +1,6 @@
 # गणित मार्ग
 
-A website in simple Hindi that teaches the maths behind AI. Every lesson has an experiment: move something, see what changes, then read the formula.
+A website in plain Hindi and plain English that teaches the maths behind AI. The reader chooses the language with a button at the top of every page. Every lesson has an experiment: move something, see what changes, then read the formula.
 
 It is a set of plain web pages. Nothing has to be built, and no program has to be installed to publish it.
 
@@ -21,14 +21,14 @@ To stop it, press Ctrl + C in the terminal. A double click on `index.html` is no
 node --test
 ```
 
-This recalculates every number that a page shows and compares it with known answers. It also compares the Hindi with the word list in `plan/glossary.md`. All is well when the end says `fail 0`.
+This recalculates every number that a page shows and compares it with known answers. It also checks that every text stands there in both languages, and compares the words with the list in `plan/glossary.md`. All is well when the end says `fail 0`.
 
-Two more checks need more than Node.js:
+Three more checks need more than Node.js:
 
 | Command | What it does | What it needs |
 |---|---|---|
-| `node tools/check-pages.mjs` | Opens every page as a phone and as a laptop, presses and drags everything, and saves pictures in `shots/`. Look at the pictures yourself: the program cannot see whether a page looks right. | A browser that a program can steer. Install it once with `npm install --no-save playwright` and `npx playwright install chromium`. |
-| `node tools/check-trouble.mjs` | Tries what seldom happens and must still work: no storage, a lost file, very large text, a slow line, keys instead of a finger. |
+| `node tools/check-pages.mjs` | Opens every page as a phone and as a laptop, in Hindi and in English, presses and drags everything, and saves pictures in `shots/`. Look at the pictures yourself: the program cannot see whether a page looks right. | A browser that a program can steer. Install it once with `npm install --no-save playwright` and `npx playwright install chromium`. |
+| `node tools/check-trouble.mjs` | Tries what seldom happens and must still work: no storage, a lost file, very large text, a slow line, keys instead of a finger. | The same browser |
 | `node tools/check-videos.mjs` | Asks YouTube whether every video still exists under its title. | The internet |
 
 ## Publish the site
@@ -52,7 +52,7 @@ The address of the site appears on the same page. The first time it can take 10 
 | `tools/`, `tests/` | the programs named above |
 | `PLAN.md`, `plan/` | what is built, what comes next, and every rule of the site |
 
-To change a text, open the `index.html` of that lesson. To change a number, open its `lesson.js`. The tests then name the place in the page that still shows the old number.
+To change a text, open the `index.html` of that lesson. Every text stands there twice: Hindi in `<span class="hi">`, English in `<span class="en">`. Change both, so that they say the same. To change a number, open its `lesson.js`. The tests then name the place in the page that still shows the old number.
 
 ## Licences
 
