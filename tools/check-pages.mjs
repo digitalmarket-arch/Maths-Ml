@@ -1,0 +1,420 @@
+// Opens every page in a real browser and tries everything on it:  node tools/check-pages.mjs
+// Only some pages, or only some screens:                           node tools/check-pages.mjs 2-1 kit phone-light
+//
+// It needs a browser driver (Playwright) on the machine. It is a checking tool, not a part of the site.
+// It cannot see whether a page looks right: afterwards look at the pictures in shots/ yourself.
+import { mkdir } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { WORDS } from '../assets/js/ui/words.js';
+import { writeGiven } from '../assets/js/ui/practice.js';
+import { ROOT, allPages, codeOf } from '../tests/pages.js';
+import { BASE, startServer } from './serve.mjs';
+
+const SHOTS = fileURLToPath(new URL('shots/', ROOT));
+const AT_ONCE = 4; // so many pages are tried at the same time
+
+// Every page is opened in these four ways. The dark ones also ask for less motion.
+const WAYS = [
+  { name: 'phone-light', width: 360, height: 640, theme: 'light', phone: true },
+  { name: 'phone-dark', width: 360, height: 640, theme: 'dark', phone: true },
+  { name: 'laptop-light', width: 1280, height: 800, theme: 'light', phone: false },
+  { name: 'laptop-dark', width: 1280, height: 800, theme: 'dark', phone: false },
+];
+
+/* ---------- what the page looks like ---------- */
+
+// Nothing may be wider than the screen, even on the smallest one.
+async function checkWidth(page, way, fault) {
+  for (const width of way.phone ? [320, way.width] : [900, way.width]) {
+    await page.setViewportSize({ width, height: way.height });
+    await page.waitForTimeout(80);
+    const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (extra > 0) fault(`scrolls sideways by ${extra} px at ${width} px`);
+  }
+}
+
+// Everything to press is at least 44 by 44 pixels, and two controls of the experiment never touch.
+async function checkTargets(page, fault) {
+  const faults = await page.evaluate(() => {
+    const seen = (e) => e.checkVisibility({ visibilityProperty: true });
+    const name = (e) => e.textContent.trim().slice(0, 30) || e.getAttribute('aria-label') || e.className.baseVal || e.tagName;
+    const all = [...document.querySelectorAll('button, .button, .chip, summary, .handle .hit, .dock a, .field input, input[type=range]:not(.only-read)')].filter(seen);
+    const small = all.map((e) => [e, e.getBoundingClientRect()]).filter(([, b]) => b.width < 43.5 || b.height < 43.5)
+      .map(([e, b]) => `«${name(e)}» is only ${b.width.toFixed(0)} × ${b.height.toFixed(0)} px`);
+    const controls = [...document.querySelectorAll('.dock :is(button, .chip)')].filter(seen).map((e) => [name(e), e.getBoundingClientRect()]);
+    const close = controls.flatMap(([a, p], i) => controls.slice(i + 1)
+      .filter(([, q]) => q.left - p.right < 7.5 && p.left - q.right < 7.5 && q.top - p.bottom < 7.5 && p.top - q.bottom < 7.5)
+      .map(([b]) => `«${a}» and «${b}» stand too close together`));
+    return [...small, ...close];
+  });
+  faults.forEach(fault);
+}
+
+// Every number is filled in and every formula is drawn and fits into its box.
+async function checkTexts(page, fault) {
+  await page.evaluate(() => document.querySelector('[data-tex]')?.scrollIntoView());
+  await page.waitForFunction(() => [...document.querySelectorAll('[data-tex]')].every((e) => e.querySelector('.katex')), null, { timeout: 8000 })
+    .catch(() => fault('a formula was not drawn'));
+  const faults = await page.evaluate(() => [
+    ...[...document.querySelectorAll('[data-n], [data-live], [data-q], [data-time]')].filter((e) => !e.textContent.trim() || /undefined|NaN/.test(e.textContent))
+      .map((e) => `an empty number: ${JSON.stringify({ ...e.dataset })}`),
+    ...[...document.querySelectorAll('.katex-error')].map((e) => `a faulty formula: ${e.textContent}`),
+    ...[...document.querySelectorAll('.formula')].filter((e) => e.scrollWidth > e.clientWidth + 1)
+      .map((e) => `a formula is ${e.scrollWidth - e.clientWidth} px too wide: ${e.dataset.tex}`),
+  ]);
+  faults.forEach(fault);
+}
+
+/* ---------- the experiment ---------- */
+
+// Moves a finger over the screen, as a real touch: the browser may scroll the page with it.
+async function swipe(cdp, from, dx, dy) {
+  const touch = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+  await touch('touchStart', [from]);
+  for (let i = 1; i <= 8; i++) await touch('touchMove', [{ x: from.x + (dx * i) / 8, y: from.y + (dy * i) / 8 }]);
+  await touch('touchEnd', []);
+}
+
+// Tries one handle by mouse, by touch and by keys. Its value must change, and the page must stay where it is.
+async function checkHandle(page, cdp, handle, fault) {
+  const name = await handle.getAttribute('aria-label');
+  const read = () => handle.getAttribute('aria-valuetext');
+  const scrolled = () => page.evaluate(() => scrollY);
+
+  // A drag of 50 pixels, towards the side where the handle has more room.
+  async function way() {
+    const [now, min, max] = await handle.evaluate((e) => ['now', 'min', 'max'].map((k) => Number(e.getAttribute(`aria-value${k}`))));
+    const sign = max - now > now - min ? 1 : -1;
+    return (await handle.getAttribute('aria-orientation')) === 'vertical' ? [0, -50 * sign] : [50 * sign, 0];
+  }
+  async function middle() {
+    const box = await handle.locator('.hit').boundingBox();
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  }
+  async function attempt(kind, act) {
+    const [value, place] = [await read(), await scrolled()];
+    await act();
+    if ((await read()) === value) fault(`«${name}» does not move by ${kind}`);
+    if ((await scrolled()) !== place) fault(`the page scrolls when «${name}» is moved by ${kind}`);
+  }
+
+  await page.evaluate(() => document.querySelector('.dock').scrollIntoView({ block: 'start' }));
+  await page.waitForTimeout(100);
+  await attempt('mouse', async () => {
+    const [{ x, y }, [dx, dy]] = [await middle(), await way()];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx / 2, y + dy / 2);
+    await page.mouse.move(x + dx, y + dy);
+    await page.mouse.up();
+  });
+  if (cdp) await attempt('touch', async () => swipe(cdp, await middle(), ...await way()));
+  await handle.focus();
+  const upright = (await handle.getAttribute('aria-orientation')) === 'vertical';
+  await attempt('the key Home', () => page.keyboard.press('Home'));
+  await attempt('an arrow key', () => page.keyboard.press(upright ? 'ArrowUp' : 'ArrowRight'));
+  await attempt('Shift and an arrow key', () => page.keyboard.press(upright ? 'Shift+ArrowUp' : 'Shift+ArrowRight'));
+  await attempt('the key End', () => page.keyboard.press('End'));
+}
+
+// A finger on empty graph paper must still scroll the page.
+async function checkPaper(page, cdp, fault) {
+  const free = await page.evaluate(() => {
+    const dock = document.querySelector('.dock');
+    dock.scrollIntoView({ block: 'start' });
+    const box = document.querySelector('.stage').getBoundingClientRect();
+    for (const [a, b] of [[0.8, 0.8], [0.6, 0.85], [0.9, 0.5], [0.5, 0.9]]) {
+      const place = { x: box.left + a * box.width, y: box.top + b * box.height };
+      if (!document.elementFromPoint(place.x, place.y).closest('.handle')) return place;
+    }
+    return null;
+  });
+  const before = await page.evaluate(() => scrollY);
+  await swipe(cdp, free, 0, -120);
+  await page.waitForTimeout(300);
+  if ((await page.evaluate(() => scrollY)) - before < 60) fault('a finger on empty graph paper does not scroll the page');
+}
+
+// The live numbers above the picture, as one text.
+async function numbersOf(page) {
+  return (await page.locator('.dock [data-live]').allInnerTexts()).join(' | ');
+}
+
+// Presses every chip and button of the experiment, moves every slider, then goes back to the start.
+async function checkControls(page, fault) {
+  const chips = page.locator('.controls .chip');
+  for (let i = 0; i < await chips.count(); i++) {
+    await chips.nth(i).click();
+    if (!(await chips.nth(i).locator('input').isChecked())) fault(`chip ${i + 1} cannot be chosen`);
+  }
+  if (await chips.count() > 1) {
+    await page.keyboard.press('ArrowLeft');
+    if (await chips.last().locator('input').isChecked()) fault('the chips do not listen to the arrow keys');
+  }
+  const sliders = page.locator('.lab input[type=range]:not(.only-read)');
+  for (let i = 0; i < await sliders.count(); i++) {
+    const before = await sliders.nth(i).inputValue();
+    const atEnd = await sliders.nth(i).evaluate((e) => e.value === e.max);
+    await sliders.nth(i).focus();
+    await page.keyboard.press(atEnd ? 'ArrowLeft' : 'ArrowRight');
+    if ((await sliders.nth(i).inputValue()) === before) fault(`slider ${i + 1} does not listen to the arrow keys`);
+  }
+  for (const button of await page.locator('.controls .button').all()) {
+    const before = await numbersOf(page);
+    await button.click();
+    await page.waitForTimeout(700);
+    if ((await numbersOf(page)) === before) fault(`«${await button.innerText()}» changes nothing`);
+    if ((await button.innerText()).trim() === WORDS.pause) await button.click();
+  }
+  await page.locator('.dock').getByRole('button', { name: WORDS.reset }).click();
+}
+
+async function checkExperiment(page, cdp, fault) {
+  if (!(await page.locator('.stage svg').count())) return;
+  const start = await numbersOf(page);
+  for (const handle of await page.locator('.handle').all()) await checkHandle(page, cdp, handle, fault);
+  await checkControls(page, fault);
+  if ((await numbersOf(page)) !== start) fault(`«${WORDS.reset}» does not bring back the first numbers`);
+  if (cdp) await checkPaper(page, cdp, fault);
+}
+
+/* ---------- the pieces of the text ---------- */
+
+// Opens the hint of each task and lets the page show it. The page must notice that the task is done.
+async function checkTasks(page, fault) {
+  const rows = await page.locator('[data-task]').all();
+  for (const [i, row] of rows.entries()) {
+    const button = (name) => row.locator('.task-help').getByRole('button', { name, exact: true });
+    if (await row.evaluate((e) => !e.classList.contains('is-done')) && await button(WORDS.hint).count()) {
+      await button(WORDS.hint).click();
+      if (!(await row.locator('.hint-line').isVisible())) fault(`task ${i + 1}: the hint does not open`);
+      await button(WORDS.show).click();
+    }
+    await row.and(page.locator('.is-done')).waitFor({ timeout: 9000 }).catch(() => fault(`task ${i + 1} is not noticed`));
+    if (!(await row.locator('.done-line.is-open').count())) fault(`task ${i + 1} opens no line`);
+  }
+}
+
+// Walks through the step player, answers its questions, and walks back.
+async function checkSteps(page, fault) {
+  for (const player of await page.locator('.stepper').all()) {
+    await player.getByRole('button', { name: WORDS.start }).click();
+    const all = await player.locator('.step-texts > li').count();
+    for (let i = 1; i <= all; i++) {
+      const now = player.locator('.step-texts > li.is-now');
+      if (!(await player.locator('.step-count').innerText()).includes(`${i}/${all}`)) fault(`step ${i} does not open`);
+      if ((await now.innerText()).trim().length < 20) fault(`step ${i} shows no text`);
+      const field = now.locator('.field input');
+      if (await field.count()) {
+        await field.fill('1');
+        await page.keyboard.press('Enter');
+        if (!(await now.locator('.after-answer').isVisible())) fault(`step ${i} does not answer`);
+      }
+      await page.waitForTimeout(80);
+      if (i < all) await player.getByRole('button', { name: WORDS.nextStep }).click();
+    }
+    await player.getByRole('button', { name: WORDS.back }).click();
+  }
+}
+
+// Works the practice question: every named mistake gets its own reply, the right answer opens the solution.
+async function checkPractice(page, code, fault) {
+  if (!code.PRACTICE || !(await page.locator('.practice').count())) return;
+  const nextLine = page.locator('.example').getByRole('button', { name: WORDS.nextLine });
+  while (await nextLine.isVisible()) await nextLine.click();
+
+  const { parts } = code.PRACTICE.make(1);
+  for (const [name, part] of Object.entries(parts)) {
+    const box = page.locator(`[data-part="${name}"]`);
+    async function answer(value) {
+      if (part.options) await box.getByRole('button', { name: writeGiven(value), exact: true }).click();
+      else {
+        await box.locator('input').fill(String(value));
+        await page.keyboard.press('Enter');
+      }
+    }
+    for (const { value } of part.mistakes ?? []) {
+      await answer(value);
+      if (!(await box.locator('.reply .not-yet').isVisible())) fault(`practice ${name}: ${value} is not called a mistake`);
+      if ((await box.locator('.reply').innerText()).length < 25) fault(`practice ${name}: ${value} gets no explanation`);
+    }
+    await answer(part.answer);
+    if (!(await box.locator('.reply .right').isVisible())) fault(`practice ${name}: the right answer ${part.answer} is not accepted`);
+  }
+  if (!(await page.locator('.solution').isVisible())) fault('the solution does not open after the right answers');
+
+  const given = () => page.locator('.practice [data-q]').allInnerTexts();
+  const first = await given();
+  await page.locator('.practice').getByRole('button', { name: WORDS.oneMore }).click();
+  if (String(await given()) === String(first)) fault(`«${WORDS.oneMore}» brings no new question`);
+  if (await page.locator('.solution').isVisible()) fault('the solution of the new question is already open');
+  await page.locator('.practice').getByRole('button', { name: WORDS.hint }).click();
+  await page.locator('.practice').getByRole('button', { name: WORDS.showSolution }).click();
+  if (!(await page.locator('.solution').isVisible())) fault(`«${WORDS.showSolution}» does not open the solution`);
+}
+
+// Presses every option of every question, the right one last.
+async function checkQuiz(page, fault) {
+  for (const [i, question] of (await page.locator('[data-question]').all()).entries()) {
+    const wrong = await question.locator('.option:not([data-right])').all();
+    for (const option of [...wrong, question.locator('.option[data-right]')]) {
+      await option.click();
+      if ((await question.locator('.why:visible').count()) !== 1) fault(`question ${i + 1}: not exactly one explanation is open`);
+    }
+    if (!(await question.locator('.why:visible .right').count())) fault(`question ${i + 1}: the right option is not called right`);
+  }
+}
+
+// Opens a glossary word, a reminder and the guess buttons, and closes what can be closed.
+async function checkSmallPieces(page, fault) {
+  for (const card of await page.locator('details:not([open]) > summary').all()) await card.click();
+  const guess = page.locator('.guess-buttons button').first();
+  if (await guess.count() && await guess.isVisible()) {
+    await guess.click();
+    if (!(await page.locator('.guess-line').isVisible())) fault('the guess is not shown');
+  }
+  const word = page.locator('[data-term]:visible').first();
+  if (!(await word.count())) return;
+  await word.click();
+  const box = await page.locator('.term-box').boundingBox();
+  const width = page.viewportSize().width;
+  if (!box || box.x < 0 || box.x + box.width > width) fault('the glossary pop-up does not fit on the screen');
+  await page.keyboard.press('Escape');
+  if (await page.locator('.term-box').count()) fault('Escape does not close the glossary pop-up');
+}
+
+// Tries the buttons of the header.
+async function checkHead(page, way, fault) {
+  if (!(await page.locator('#site-head').count())) return;
+  const root = (key) => page.evaluate((k) => document.documentElement.dataset[k], key);
+  const theme = page.locator('#site-head .head-button').first();
+  await theme.click();
+  if ((await root('theme')) === way.theme) fault('the theme button does nothing');
+  await theme.click();
+  if (way.phone) await page.locator('.menu-button').click();
+  const calm = page.getByRole('button', { name: WORDS.lessMotion });
+  if (!(await calm.isVisible())) fault('the menu does not open');
+  if (await calm.isEnabled()) {
+    await calm.click();
+    if ((await root('motion')) !== 'less') fault('the switch for less motion does nothing');
+    await calm.click();
+  }
+  if (way.phone) await page.locator('.menu-button').click();
+}
+
+// Taps every video box. Before the tap nothing is asked from another site.
+async function checkVideos(page, asked, fault) {
+  if (asked.length) fault(`asks another site before any tap: ${asked}`);
+  for (const box of await page.locator('.video[data-video]').all()) {
+    await box.scrollIntoViewIfNeeded();
+    await box.locator('.video-start').click();
+    const player = box.locator('iframe');
+    const src = (await player.count()) ? await player.getAttribute('src') : '';
+    if (!src.startsWith('https://www.youtube-nocookie.com/embed/')) fault(`video ${await box.getAttribute('data-video')} opens no player`);
+    const size = await player.boundingBox();
+    if (size.width < 200 || size.height < 200) fault(`a player is only ${size.width} × ${size.height} px`);
+  }
+}
+
+// Every link inside the site leads to a page and, with a #, to a place on it.
+async function checkLinks(page, fault) {
+  const links = await page.evaluate(() => [...new Set([...document.links].map((a) => a.href))].filter((h) => h.startsWith(location.origin)));
+  const place = await page.context().newPage();
+  for (const link of links) {
+    const answer = await place.goto(link, { waitUntil: 'load' });
+    if (answer && answer.status() !== 200) fault(`${link} answers ${answer.status()}`);
+    const id = decodeURIComponent(new URL(link).hash.slice(1));
+    if (id && !(await place.locator(`[id="${id}"]`).count())) fault(`${link}: there is no such place`);
+  }
+  await place.close();
+}
+
+/* ---------- one page, one way ---------- */
+
+async function tryPage(browser, origin, page, way) {
+  const faults = [];
+  const fault = (text) => faults.push(text);
+  const context = await browser.newContext({
+    viewport: { width: way.width, height: way.height }, hasTouch: way.phone, isMobile: way.phone,
+    colorScheme: way.theme, reducedMotion: way.theme === 'dark' ? 'reduce' : 'no-preference',
+  });
+  // The players themselves are not tried here: an empty page stands in for YouTube.
+  await context.route('https://www.youtube-nocookie.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<title>player</title>' }));
+  const tab = await context.newPage();
+  const asked = [];
+  tab.on('request', (r) => { if (!r.url().startsWith(origin) && !/^(data|blob):/.test(r.url())) asked.push(r.url()); });
+  tab.on('response', (r) => { if (r.status() >= 400 && page.path !== '404.html') fault(`${r.url()} answers ${r.status()}`); });
+  tab.on('pageerror', (e) => fault(`error: ${e.message}`));
+  tab.on('console', (m) => { if (['error', 'warning'].includes(m.type())) fault(`console: ${m.text()}`); });
+
+  const address = `${origin}${BASE}${page.path}`;
+  const shot = (name, full) => tab.screenshot({ path: `${SHOTS}${page.path.replace(/\/?index\.html$/, '').replaceAll('/', '-') || 'home'}-${way.name}-${name}.png`, fullPage: full });
+  const code = await codeOf(page);
+  try {
+    await tab.goto(address, { waitUntil: 'networkidle' });
+    await tab.evaluate(() => document.fonts.ready);
+    await shot('1-first', false);
+    await checkWidth(tab, way, fault);
+    await checkTargets(tab, fault);
+    await checkTexts(tab, fault);
+    await checkHead(tab, way, fault);
+    await checkExperiment(tab, way.phone ? await context.newCDPSession(tab) : null, fault);
+    await checkSmallPieces(tab, fault);
+    await checkTasks(tab, fault);
+    await checkSteps(tab, fault);
+    await checkPractice(tab, code, fault);
+    await checkQuiz(tab, fault);
+    await checkTargets(tab, fault);
+    await checkWidth(tab, way, fault);
+    await tab.evaluate(() => scrollTo(0, 0));
+    await shot('2-tried', true);
+    await checkVideos(tab, asked, fault);
+    if (way.name === 'phone-light') await checkLinks(tab, fault);
+    if (page.path.startsWith('lessons/')) {
+      await tab.reload({ waitUntil: 'networkidle' });
+      const kept = await tab.locator('.task.is-done').count();
+      if (kept !== 3) fault(`after a reload only ${kept} tasks are ticked`);
+      if ((await tab.locator('#site-head .ticks .is-done').count()) !== 3) fault('after a reload the three ticks of the lesson are not all there');
+    }
+  } catch (error) {
+    fault(`stopped: ${error.message.split('\n').slice(0, 4).join(' | ')}`);
+    await shot('9-stopped', false).catch(() => {});
+  }
+  await context.close();
+  return [...new Set(faults)];
+}
+
+/* ---------- all pages ---------- */
+
+let chromium;
+try {
+  ({ chromium } = createRequire(import.meta.url)('playwright'));
+} catch {
+  console.log('NOT CHECKED: no browser on this machine');
+  process.exit(3);
+}
+
+const words = process.argv.slice(2);
+const isWay = (word) => WAYS.some((way) => way.name.includes(word));
+const ways = WAYS.filter((way) => !words.some(isWay) || words.some((word) => way.name.includes(word)));
+const pages = allPages().filter((page) => words.every(isWay) || words.some((word) => !isWay(word) && page.path.includes(word)));
+await mkdir(SHOTS, { recursive: true });
+const server = await startServer(0);
+const origin = `http://localhost:${server.address().port}`;
+const browser = await chromium.launch();
+const jobs = pages.flatMap((page) => ways.map((way) => ({ page, way })));
+let bad = 0;
+
+async function work() {
+  for (let job = jobs.shift(); job; job = jobs.shift()) {
+    const faults = await tryPage(browser, origin, job.page, job.way);
+    if (faults.length) bad += 1;
+    console.log(`${faults.length ? 'FAULT' : 'ok   '} ${job.page.path} ${job.way.name}${faults.map((text) => `\n      ${text}`).join('')}`);
+  }
+}
+await Promise.all(Array.from({ length: AT_ONCE }, work));
+await browser.close();
+server.close();
+console.log(bad ? `${bad} tries found faults` : `all fine; now look at the pictures in ${SHOTS}`);
+process.exitCode = bad ? 1 : 0;

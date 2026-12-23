@@ -220,7 +220,7 @@ The builder ticks a lesson when it is done, and a stage when all its boxes and i
 **Lessons and pages** (in building order)
 
 Stage 1
-- [ ] 1a Look, page shell, the whole maths library with its known-answer tests (`assets/js/maths/`, `plan/0-shared.md` section 6), tools and tests (`site.css`, `page.js`, `serve.mjs`, `check-pages.mjs`, the three test files)
+- [x] 1a Look, page shell, the whole maths library with its known-answer tests (`assets/js/maths/`, `plan/0-shared.md` section 6), tools and tests (`site.css`, `page.js`, `serve.mjs`, `check-pages.mjs`, the three test files)
 - [ ] 1b Shared pieces and «नमूना पृष्ठ» (`pages/kit/`)
 - [ ] 1c Lesson 2.1
 - [ ] 1d Home page: machine, doors, map
@@ -283,4 +283,6 @@ Stage 9
 
 ## 9. Plan corrections
 
-The builder adds one line here for each place where the plan was wrong and what was done: stage, file, what, why. (Empty at the start.)
+The builder adds one line here for each place where the plan was wrong and what was done: stage, file, what, why.
+
+- Stage 1, `plan/0-shared.md` 6.3: `softmax([2, 1, 0], 2)` starts with 0.5065, not 0.5064 (the value is 0.50648…; a rounding slip).

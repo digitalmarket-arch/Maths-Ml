@@ -1,0 +1,150 @@
+// The task list of an experiment. The page notices each task from the state of the picture,
+// so the reader never has to press "I did it". The experiment itself is never locked.
+import { announce, make, makeButton } from './html.js';
+import { lessMotion, ticker } from './motion.js';
+import { load, mark } from './progress.js';
+import { icon } from './svg.js';
+import { WORDS, taskDone, taskName } from './words.js';
+
+const PLAY_PAUSE = 900; // milliseconds between two states when «दिखाइए» shows a task
+
+// Watches the tasks and knows nothing about the page. Each task is { done: (state, d, memo) => true or false }.
+// Each task has its own memo, an object in which it may remember something, such as a prediction.
+// inOrder: a task is watched only when all tasks before it are finished.
+export function watchTasks(tasks, { finished = [], inOrder = true } = {}) {
+  const done = tasks.map((_, i) => Boolean(finished[i]));
+  const memos = tasks.map(() => ({}));
+
+  // Gives the number of the task that this state finishes, or -1.
+  function check(state, d) {
+    for (let i = 0; i < tasks.length; i++) {
+      if (done[i]) continue;
+      if (tasks[i].done(state, d, memos[i])) {
+        done[i] = true;
+        return i;
+      }
+      if (inOrder) return -1;
+    }
+    return -1;
+  }
+  return { check, memos, finished: done };
+}
+
+// Brings the rows <li data-task> inside `element` to life.
+//   tasks, witness   from lesson.js; witness[i] lists the states that finish task i
+//   apply            puts one of these states into the experiment
+//   lessonId         where the ticks are saved (left out: they are not saved)
+//   onDone           hears the number of each task that was just finished
+export function initTasks(element, { tasks, witness = [], apply, lessonId = null, inOrder = true, onDone = () => {} }) {
+  const rows = [...element.querySelectorAll('[data-task]')];
+  const saved = lessonId ? load().lessons[lessonId]?.lab : [];
+  const watch = watchTasks(tasks, { finished: saved, inOrder });
+  let last = null; // the last state that was looked at
+
+  /* ---------- how a row looks ---------- */
+
+  const signs = rows.map((row) => {
+    const sign = make('span', 'task-mark');
+    row.classList.add('task');
+    row.prepend(sign);
+    return sign;
+  });
+
+  function refresh() {
+    const current = watch.finished.indexOf(false);
+    rows.forEach((row, i) => {
+      const done = watch.finished[i];
+      const now = !done && (i === current || !inOrder);
+      row.classList.toggle('is-done', done);
+      row.classList.toggle('is-now', now);
+      const state = done ? `, ${WORDS.complete}` : '';
+      signs[i].replaceChildren(make('span', 'only-read', taskName(i + 1, rows.length) + state), done ? icon('tick') : picture(i + 1));
+      const help = row.querySelector('.task-help');
+      if (help) help.hidden = !now;
+    });
+  }
+
+  // The number in the ring, for the eyes only.
+  function picture(number) {
+    const shown = make('span', '', String(number));
+    shown.setAttribute('aria-hidden', 'true');
+    return shown;
+  }
+
+  // Opens the line of a finished task. A row may have several, one for each prediction.
+  function openLine(i, key) {
+    const lines = [...rows[i].querySelectorAll('.done-line')];
+    let line = lines.find((l) => !('when' in l.dataset) || l.dataset.when === String(key));
+    if (!line) { // after a reload the page no longer knows the prediction
+      line = make('p', 'done-line', taskDone(i + 1));
+      rows[i].append(line);
+    }
+    line.classList.add('is-open');
+    return line;
+  }
+
+  /* ---------- noticing ---------- */
+
+  function check(state, d) {
+    last = [state, d];
+    const i = watch.check(state, d);
+    if (i === -1) return;
+    announce(openLine(i, tasks[i].say?.(state, d, watch.memos[i])).textContent);
+    if (lessonId) mark(lessonId, 'lab', i);
+    refresh();
+    onDone(i);
+  }
+
+  /* ---------- predictions, hints, showing ---------- */
+
+  function predict(i, value) {
+    watch.memos[i].predicted = value;
+    if (last) check(...last); // the picture may already be in the right state
+  }
+
+  // Plays the states that finish task i. A touch of the reader stops the show.
+  function play(i) {
+    const moves = [...witness[i]];
+    function next() {
+      const move = moves.shift();
+      if (!move) return false;
+      if (move.remember) {
+        if (watch.memos[i].predicted === undefined) {
+          rows[i].querySelector(`[data-predict] input[value="${move.remember.predicted}"]`).checked = true;
+          predict(i, move.remember.predicted);
+        }
+      } else apply(move);
+      return moves.length > 0;
+    }
+    if (lessMotion()) {
+      while (next());
+      return;
+    }
+    if (!next()) return;
+    const show = ticker(PLAY_PAUSE, next);
+    document.addEventListener('pointerdown', show.stop, { once: true });
+  }
+
+  rows.forEach((row, i) => {
+    for (const input of row.querySelectorAll('[data-predict] input')) {
+      input.addEventListener('change', () => predict(i, input.value));
+    }
+    const hint = row.querySelector('.hint-line');
+    if (hint) {
+      const show = makeButton('button', WORDS.show, () => play(i), 'play');
+      show.hidden = true;
+      const ask = makeButton('button', WORDS.hint, () => {
+        const open = hint.classList.toggle('is-open');
+        ask.setAttribute('aria-expanded', String(open));
+        if (open) announce(hint.textContent);
+        show.hidden = false;
+      });
+      ask.setAttribute('aria-expanded', 'false');
+      hint.before(make('div', 'row task-help', ask, show));
+    }
+    if (watch.finished[i]) openLine(i);
+  });
+  refresh();
+
+  return { check, isDone: (i) => watch.finished[i] };
+}
