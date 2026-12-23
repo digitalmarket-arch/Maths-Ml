@@ -1,0 +1,289 @@
+# गणित मार्ग: plan for a Hindi site that teaches the maths behind AI
+
+> **DRAFT. This plan is not finished: some lesson files in `plan/` are still being written. Builder: stop and tell the owner.** (This line is removed when the plan is complete.)
+
+This file is the whole plan in short. The detail is in `plan/0-shared.md` (rules, look, shared code, home page, tests, publishing), `plan/glossary.md` (every word of the site) and `plan/1-…` to `plan/8-…` (every lesson in full).
+
+## 1. सारांश (स्वामी के लिए)
+
+**क्या बनेगा।** «गणित मार्ग»: हिंदी की एक वेबसाइट, जो AI के पीछे का गणित सिखाती है: 8 भाग, 36 पाठ। हर पाठ में एक ही विचार है। उसका केंद्र एक प्रयोग है, जिसे पाठक उँगली से चलाता है; सूत्र उसके बाद आता है। मुख्य पृष्ठ पर एक छोटी मशीन सामने बैठकर सीखती है। साइट सादी HTML, CSS और JavaScript से बनेगी और GitHub Pages पर निःशुल्क चलेगी। निर्माण 10 चरणों में होगा; हर चरण के बाद काम आपकी स्वीकृति के लिए रुकेगा।
+
+**क्या बदला, और क्यों।**
+
+1. **36 पाठ (34 नहीं)।** नया पाठ 1.6 (संख्या e और ln): आगे के तीन पाठों को यह चाहिए था, और यह कहीं सिखाया नहीं गया था। नया पाठ 8.3: पाठ 8.2 का नेटवर्क कम बिट में, जिससे आपका मुख्य लक्ष्य आँखों के सामने दिखे।
+2. **तीन मार्ग।** मुख्य मार्ग में 28 पाठ हैं। 8 पाठ «पगडंडी» हैं: वे पूरे बनेंगे, पर बाद में भी पढ़े जा सकते हैं। «सीधा मार्ग» पाँच पाठों में स्मृति की गणना तक पहुँचाता है। कारण: सप्ताह में 5 घंटे से कम समय।
+3. **10 चरण (6 नहीं), और भाग 7 तीसरे चरण में।** छोटे चरण जाँचने में सरल हैं, और मुख्य लक्ष्य पहले बनता है।
+4. **मुख्य पृष्ठ की मशीन** खर्च को «औसत खर्च से कितना अधिक या कम» के रूप में लेती है। सीधे रुपयों में वही कदम त्रुटि को बढ़ा देता है (कोड से जाँचा गया)। यही बात पाठ 2.5 का प्रयोग बनती है।
+5. **बेज़ प्रमेय** पहले 10,000 लोगों की गिनती से, फिर सूत्र से।
+6. **भाग 7 में दो गणनाएँ: कागज़ की और असली फ़ाइल की।** 7 अरब प्राचल × 4 बिट = 3.5 GB, यह कागज़ पर ठीक है। असली 4-बिट फ़ाइल हर भार पर लगभग 4.5 से 4.9 बिट लेती है। इसलिए 2 GB में लगभग 3.3 से 3.6 अरब प्राचल आते हैं, 4 अरब नहीं।
+7. **वीडियो।** आपकी 64 ID में से 59 रखीं, 5 हटाईं, और 30 नए मुख्य वीडियो जोड़े। कुछ वीडियो पाठ से मेल नहीं खाते थे, कुछ 50 मिनट से लंबे थे। 4 पाठों के लिए अच्छा हिंदी वीडियो नहीं मिला; वहाँ पृष्ठ यही कहता है।
+8. **हाथ का अभ्यास बढ़ाया।** «एक और प्रश्न» बटन नई संख्याएँ देता है। अंत में «अपनी जाँच» पृष्ठ है, और आरंभ में «आरंभ से पहले» पृष्ठ (स्कूल की 7 बातें)।
+9. **शब्द।** संस्कृत-मूल के शब्दों का आपका नियम लागू है। रोज़ के कुछ शब्द फिर भी रखे हैं (सही, गलत, कम, तेज़, कदम, खर्च, औसत), क्योंकि उनके संस्कृत रूप परीक्षा की भाषा लगते हैं; आप कहें तो वे बदल जाएँगे। एक वस्तु का एक ही नाम है: ढाल = slope, प्रवणता = gradient। पूरी सूची `plan/glossary.md` में है।
+
+**क्या माना गया।** साइट का नाम «गणित मार्ग» है। प्रसरण में n से भाग होता है। 1 GB = 10⁹ बाइट। साइट रिपॉज़िटरी की मुख्य शाखा (default branch) से छपेगी। बनाने वाला सत्र उसे स्वयं नहीं छाप सकता, इसलिए वह हर चरण के अंत में एक लिंक और तीन क्लिक बताएगा।
+
+**क्या जाँचा नहीं जा सका।** YouTube नहीं खुला: कोई वीडियो चलाकर नहीं देखा गया। देखने के समय वीडियो के लिखित पाठ (transcript) से लिए गए हैं, और बनाने वाला हर ID जाँचेगा। CSTT और NCERT की वेबसाइट नहीं खुलीं: शब्द NCERT की हिंदी पुस्तकों और CSTT की पुरानी शब्दावलियों से हैं। सूत्र बोलने के ढंग («डी वाई बाई डी एक्स») प्रचलन से हैं; किसी हिंदी-माध्यम के गणित शिक्षक से एक बार पुष्टि करा लीजिए।
+
+## 2. Learner, goals, way of teaching, language
+
+**The reader.** An adult in India who speaks Hindi, is at ease with percentages and money, has forgotten algebra and has never written code; under 5 hours a week. Others like this may use the site later. Examples come from everyday business numbers in India (₹, advertising spend, leads, shop sales). The site never says who owns it.
+
+**Goals.** After the course the reader can:
+
+1. read a formula aloud in Hindi and say what each symbol means;
+2. explain how a model learns: error, slope, small step, repeat;
+3. work out by hand a dot product, a matrix times a vector, a softmax, and one training step of one neuron;
+4. work out how much memory a model needs, and what is lost when its numbers are made smaller.
+
+The reader also trains a small network in the browser (8.2) and shrinks it (8.3). Python, data work and projects are not taught here: the site links to the owner's other course, AI Marg (`https://github.com/digitalmarket-arch/AI-ML`), for those.
+
+**Way of teaching.** Top-down: see it work, move it by hand, name it, and only then the formula. Every lesson has the same nine pieces in the same order: प्रश्न, प्रयोग, क्या हुआ, सूत्र, हाथ से, AI में कहाँ, वीडियो, जाँच, एक पंक्ति में.
+
+- One idea per lesson; 30 to 45 minutes with its two main videos.
+- The test of a lesson: hide all its text, and the experiment alone still gives the idea.
+- The reader guesses first; the verdict comes later. The page notices each of the three tasks from the state of the experiment. A wrong answer gets an explanation of that mistake; nothing praises, scolds, scores or locks.
+- A lesson that needs an earlier idea gives a two-line reminder and a link. A simplified picture says so in one line. Invented numbers carry the label «काल्पनिक संख्याएँ». Pages in parts 7 and 8 name an outside source to check against.
+
+**Language** (full rules and the one glossary: `plan/glossary.md`).
+
+- All page text is Hindi in Devanagari: short plain sentences (none over 18 words), आप with -इए verbs, digits 0 to 9, Indian grouping (1,00,000).
+- Sanskrit-based words are chosen over Urdu-origin ones (प्रश्न, उत्तर, उदाहरण, परिणाम); the short list of kept everyday words is in the glossary, part A. A rare word is explained at first use.
+- A technical term is given in both languages the first time in each lesson: «अवकलज (derivative)». Only names from the glossary; a thing never has two names.
+- The closing piece gives a Sanskrit note only where the glossary (part H) has a checked line. No claim about ancient India anywhere.
+
+## 3. The lessons
+
+36 lessons. **main** = main road (28), **side** = side path «पगडंडी» (8, built in full, may be read later), ★ = short road to the memory lessons. The title on the page is the plain phrase, a colon, then the term. Folders are `lessons/<folder>/`.
+
+| No. | Title on the page | English | Folder | Road | Stage |
+|---|---|---|---|---|---|
+| **भाग 1** | **नींव** | foundations | | | |
+| 1.1 | संख्या डालिए, उत्तर निकलता है: फलन | function | `1-1-function` | main ★ | 2 |
+| 1.2 | सीधी रेखा कितनी खड़ी है: ढाल | line and slope | `1-2-line-and-slope` | main | 2 |
+| 1.3 | बार-बार दुगुना: घातांक | exponents | `1-3-exponents` | main ★ | 2 |
+| 1.4 | कितनी बार दुगुना किया: लघुगणक | logarithm | `1-4-logarithm` | main | 2 |
+| 1.5 | सबको जोड़ने का छोटा चिह्न: Σ | sum sign | `1-5-sum-sign` | main | 2 |
+| 1.6 | लगातार बढ़त की संख्या: e | the number e, natural log | `1-6-number-e` | main | 2 |
+| **भाग 2** | **कलन** | calculus | | | |
+| 2.1 | इसी क्षण की चाल: अवकलज | derivative | `2-1-derivative` | main | 1 |
+| 2.2 | ढाल निकालने के छोटे नियम | derivative rules | `2-2-derivative-rules` | main | 4 |
+| 2.3 | कड़ी से कड़ी: शृंखला नियम | chain rule | `2-3-chain-rule` | main | 4 |
+| 2.4 | दो दिशाओं की ढाल: प्रवणता | partial derivative, gradient | `2-4-gradient` | main | 4 |
+| 2.5 | ढलान पर नीचे उतरना: प्रवणता अवरोहण | gradient descent | `2-5-gradient-descent` | main | 4 |
+| 2.6 | त्रुटि को पीछे की ओर बाँटना: पश्चप्रसार | backpropagation | `2-6-backpropagation` | main | 4 |
+| 2.7 | छोटे टुकड़ों को जोड़ना: समाकल | integral (idea only) | `2-7-integral` | side | 4 |
+| **भाग 3** | **रैखिक बीजगणित** | linear algebra | | | |
+| 3.1 | संख्याओं की सूची, एक तीर: सदिश | vector | `3-1-vector` | main | 5 |
+| 3.2 | जोड़ी-जोड़ी गुणा, फिर सबका योग: अदिश गुणनफल | dot product, similarity | `3-2-dot-product` | main | 5 |
+| 3.3 | संख्याओं की तालिका जो तीर घुमाती है: आव्यूह | matrix as a transformation | `3-3-matrix` | main | 5 |
+| 3.4 | दो तालिकाओं का गुणा: आव्यूह गुणन | matrix multiplication | `3-4-matrix-multiplication` | main | 5 |
+| 3.5 | एक परत में कितनी संख्याएँ: प्राचल | neural layer, parameters | `3-5-layer-and-parameters` | main | 5 |
+| 3.6 | जो तीर अपनी दिशा नहीं बदलते: आइगेन सदिश | eigenvectors | `3-6-eigenvectors` | side | 6 |
+| 3.7 | कम संख्याओं में लगभग वही तालिका: निम्न-कोटि सन्निकटन | low-rank approximation | `3-7-low-rank` | side | 6 |
+| **भाग 4** | **प्रायिकता** | probability | | | |
+| 4.1 | कितनी बार में कितनी बार: प्रायिकता | probability | `4-1-probability` | main | 6 |
+| 4.2 | जब यह पता हो, तब कितनी प्रायिकता: बेज़ प्रमेय | conditional probability, Bayes | `4-2-bayes` | side | 6 |
+| 4.3 | बहुत बार में औसतन जो मिले: प्रत्याशित मान | distribution, expected value | `4-3-expected-value` | main | 6 |
+| **भाग 5** | **सांख्यिकी** | statistics | | | |
+| 5.1 | बीच का मान और फैलाव का नाप | mean, variance, standard deviation | `5-1-mean-and-spread` | main | 7 |
+| 5.2 | घंटी जैसा वक्र: प्रसामान्य बंटन | normal distribution | `5-2-normal-distribution` | side | 7 |
+| 5.3 | बिंदुओं के बीच से सबसे अच्छी रेखा: समाश्रयण | correlation, regression | `5-3-correlation-regression` | side | 7 |
+| 5.4 | अंतर सच है या संयोग: A/B जाँच | samples, A/B test | `5-4-ab-test` | side | 7 |
+| **भाग 6** | **सूचना और हानि** | information and loss | | | |
+| 6.1 | स्कोर से प्रायिकता: सॉफ़्टमैक्स | softmax | `6-1-softmax` | main | 8 |
+| 6.2 | औसत आश्चर्य: एन्ट्रॉपी | entropy | `6-2-entropy` | side | 8 |
+| 6.3 | कितनी भूल हुई, एक संख्या में: हानि फलन | loss function | `6-3-loss` | main | 8 |
+| **भाग 7** | **संख्या और स्मृति** | numbers and memory | | | |
+| 7.1 | कंप्यूटर में संख्याएँ: बिट और चल बिंदु | numbers in a computer | `7-1-numbers-in-computer` | main ★ | 3 |
+| 7.2 | संख्या को पास के खाने में बिठाना: क्वांटीकरण | quantization | `7-2-quantization` | main ★ | 3 |
+| 7.3 | मॉडल कितनी स्मृति लेगा: स्मृति की गणना | working out memory | `7-3-memory` | main ★ | 3 |
+| **भाग 8** | **संगम** | putting it together | | | |
+| 8.1 | किस शब्द पर कितना ध्यान: अवधान | attention by hand | `8-1-attention` | main | 8 |
+| 8.2 | 17 संख्याएँ जो सीखती हैं: छोटा नेटवर्क | a small network that learns | `8-2-tiny-network` | main | 9 |
+| 8.3 | वही नेटवर्क, कम बिट में | the same network in fewer bits | `8-3-shrink-the-network` | main | 9 |
+
+Other pages: home (`index.html`), «आरंभ से पहले» (`pages/start/`), «शब्दावली और प्रतीक» (`pages/glossary/`), «स्रोत» (`pages/sources/`), «अपनी जाँच» (`pages/check/`), «आगे क्या» (`pages/next/`), «नमूना पृष्ठ» (`pages/kit/`), `404.html`. After 8.3 the road goes on to Python on AI Marg, then to *Neural Networks: Zero to Hero* (which needs Python first).
+
+## 4. Folders, files, shared pieces
+
+Full tree and every signature: `plan/0-shared.md`, sections 2 and 5 to 7.
+
+- `index.html`, `404.html`, `.nojekyll`, `package.json` (`"type": "module"`, no dependencies), `README.md`.
+- `assets/css/site.css` (one style file) · `assets/fonts/` · `assets/vendor/katex/` · `assets/data/` (`lessons.js`, `glossary.js`, `videos.js`, `sources.js`).
+- `assets/js/maths/`: pure, tested functions (`numbers`, `random`, `functions`, `calculus`, `linalg`, `probability`, `statistics`, `information`, `bits`, `network`, `learn`, `tinynet`), each with its `*.test.js`.
+- `assets/js/ui/`: the shared pieces, written once: page shell, graph paper (`stage`), draggable point (`drag`), slider, chips, step-by-step player (`stepper`), task list, formula box, number field, hand practice, quiz, video box, reminder card, glossary pop-up, model map, progress, lesson map, interface words, motion.
+- `lessons/<folder>/`: `index.html` (all Hindi text), `lesson.js` (pure: numbers, start state, tasks), `lab.js` (drawing and input), `lesson.test.js`.
+- `pages/…`, `tests/` (`site`, `hindi`, `plan`), `tools/` (`serve.mjs`, `check-pages.mjs`, `check-videos.mjs`).
+
+## 5. The look
+
+A maths notebook, not a company's landing page: graph paper and ink in the light theme, slate and chalk in the dark one. Data is drawn in pen, the model in colour pencil. The experiment is the star of every page; nothing decorates. Full tokens and rules: `plan/0-shared.md`, sections 3 and 4.
+
+| Idea | Colour (light / dark marks) | Second cue, always present |
+|---|---|---|
+| input | blue `#225fbb` / `#4a86be` | letter x, hollow ring, thin line |
+| parameter | orange `#cb730f` / `#c89404` | letters w, b, diamond handle |
+| output | teal `#049387` / `#1ab6a0` | letter y, filled square, thick line |
+| slope | violet `#9d58f7` / `#a67afc` | word ढाल, step with arrowhead, dashed line |
+| error, loss | red `#c31530` / `#dc565d` | word त्रुटि, I-beam bar, dotted line |
+
+The five colours passed a colour-blindness check in both themes; do not change a value. Labels sit inside the picture. Only "right" has a status colour (green chip «✓ सही»); a wrong answer is never red.
+
+**Type** (fonts stored in the repository, open licence): Mukta 400 for text at 18 px with line height 1.7; Mukta 600 for labels and buttons; Baloo 2 700 for headings; Kalam for short handwritten notes; KaTeX for formulas.
+
+**Lesson page.** Phone first (360 px wide): title, reminder cards, the question; then the experiment, with its live numbers above the picture and its controls under it, in thumb reach. The picture stays docked at the top of the screen while the tasks, the steps and the formula scroll under it. Laptop (from 900 px): picture docked on the left, tasks, steps and formula on the right. The other pieces follow in one readable column. Every target is at least 44 px. Nothing moves unless the reader acts; every animation can be paused, and stays still when the system asks for less motion.
+
+## 6. Build rules and video rules
+
+**Build rules**
+
+- Plain HTML, CSS and JavaScript modules. No framework, no build step, no server, no login, no tracking, no cookies. Nothing comes from another site except a YouTube player after a tap. GitHub Pages hosts it.
+- One folder per lesson. Shared things are written once in `assets/`. Only relative links and paths.
+- Maths functions live apart from drawing code and are tested with `node --test` against known answers. **Every number on a page comes from code, never typed by hand**: numbers in Hindi text go through `data-n`, and a test fails on any other digit.
+- KaTeX 0.19.1 and the fonts are stored in the repository.
+- Dragging works by finger, mouse and arrow keys. Progress is saved in the browser only.
+- The code is written for a learner to open and follow: short functions, plain names, a comment above each function.
+- Pages are tested through `http://localhost:8000/ganit-marg/` (`node tools/serve.mjs`), never by double-clicking a file.
+
+**Video rules** (`plan/0-shared.md`, section 10)
+
+- Player address: `https://www.youtube-nocookie.com/embed/<ID>` with `referrerpolicy="strict-origin-when-cross-origin"`. A player loads only after a tap; it is 16:9, at least 200 × 200 px, with nothing covering it.
+- Each box shows title, maker, language, length, the part to watch, one line on what to look for, and the link «YouTube पर खोलिए».
+- Two main videos per lesson (one Hindi where a good one exists, one animated), together under 20 minutes. All others are extras. Playlist boxes close part 2 (on 2.7) and part 3 (on 3.7).
+- Before an id is used, it is checked through YouTube's oEmbed address (`node tools/check-videos.mjs`). If it does not answer with the stored title, the builder finds another video and tells the owner. **No id has been checked this way yet:** planning could not reach YouTube.
+
+## 7. Stages
+
+One stage per building session. Each stage ends with the site published and a stop for the owner's approval.
+
+**How a stage runs**
+
+1. Run `git fetch origin`. If a stage is ticked on some branch that is not merged into the default branch, stop and give the owner its merge link (`plan/0-shared.md`, section 15).
+2. Read this file, then the files named for the stage in the table.
+3. Work on one box of the stage's list in section 8 at a time: write the tests from the lesson's known answers, build, run the lesson checklist (`plan/0-shared.md`, section 16), commit, push, tick the box.
+4. When every box of the stage is ticked, go through "done when" below, tick the stage, commit, push and publish.
+5. Send the final message in simple Hindi: the link, three things to try, everything that could not be checked. Then stop.
+
+**If the plan is wrong:** follow `plan/0-shared.md`, section 1, and add a line under "Plan corrections" (section 9). The lesson list, the Hindi wording beyond typing slips, the names of terms, the approved look and the choice of videos belong to the owner: propose a change, do not make it.
+
+| Stage | Builds | Read before building |
+|---|---|---|
+| 1 | Shared pieces, home page, lesson 2.1, sample page, glossary page, 404 | `plan/0-shared.md` (all), `plan/glossary.md` (parts A, C to F and H in full; in B the rows the pages use), `plan/2-calculus.md` (head and 2.1) |
+| 2 | «आरंभ से पहले», lessons 1.1 to 1.6 | `plan/1-foundations.md` |
+| 3 | Lessons 7.1 to 7.3, sources page | `plan/7-numbers-and-memory.md` |
+| 4 | Lessons 2.2 to 2.7 | `plan/2-calculus.md` |
+| 5 | Lessons 3.1 to 3.5 | `plan/3-linear-algebra.md` |
+| 6 | Lessons 3.6, 3.7, 4.1 to 4.3 | `plan/3-linear-algebra.md`, `plan/4-probability.md` |
+| 7 | Lessons 5.1 to 5.4 | `plan/5-statistics.md` |
+| 8 | Lessons 6.1 to 6.3, 8.1 | `plan/6-information-and-loss.md`, `plan/8-putting-it-together.md` (8.1) |
+| 9 | Lessons 8.2, 8.3, «अपनी जाँच», «आगे क्या» | `plan/8-putting-it-together.md` |
+| 10 | Whole-site check | this file, `plan/0-shared.md` (sections 14 to 16) |
+
+From stage 2 on, also read again `plan/0-shared.md` (sections 1, 3, 7 to 10, 16) and, in `plan/glossary.md`, parts C to F and the rows of the stage's lessons in parts B and H.
+
+**Done when: every stage**
+
+- `node --test` passes, with every known answer of each new lesson in its test file.
+- `node tools/check-pages.mjs` passes for every built page at 360 px and 1280 px, light and dark: no console error, no sideways scroll, every control works by mouse, touch and keys. The builder has looked at the screenshots.
+- `node tools/check-videos.mjs` passes for the stage's ids and each new player was started once; or the final message says plainly that this could not be checked.
+- Every new page meets "A lesson is done when" (`plan/0-shared.md`, section 16) and its Hindi was read once from top to bottom as a beginner would.
+- Pages of earlier stages were opened again and still pass.
+- The stage is ticked, committed, pushed and published, and the final message is sent.
+
+**Done when: each stage's own list**
+
+1. **Stage 1.** The sample page shows every shared piece in both themes. Home page: on a 360 × 640 screen the title, both sentences, the live numbers, the whole picture and the step button fit on the first screen; from w = 0, b = 0 the error reads 210.5; one press gives w 0.9, b 2.8, error 133.055; press 19 is the first with error at most 1.05; each of the seven doors lights its part of the picture; the map shows 36 lessons, 35 of them as «शीघ्र आ रहा है». Lesson 2.1 has all nine pieces and the page notices its three tasks. GitHub Pages is on and the site opens at its address, or the owner has the exact clicks. **The owner's approval of this stage fixes the look**: later stages do not change colours, type, layout or shared pieces without asking.
+2. **Stage 2.** «आरंभ से पहले» and lessons 1.1 to 1.6 are built. The reminder card of 2.1 links to 1.2. The door «रेखा» opens part 1.
+3. **Stage 3.** Lessons 7.1 to 7.3 are built; each names its outside source, and the numbers the spec marks for comparison agree with it. The short road 1.1 → 1.3 → 7.1 → 7.2 → 7.3 can be walked with every link alive.
+4. **Stage 4.** Lessons 2.2 to 2.7 are built; 2.7 ends with the *Essence of calculus* playlist box; the home page's line «मशीन यह कदम कैसे चुनती है?» links to 2.5.
+5. **Stage 5.** Lessons 3.1 to 3.5 are built; «एक और प्रश्न» on 3.2 and 3.3 gives new questions whose answers the tests check.
+6. **Stage 6.** Lessons 3.6, 3.7 and 4.1 to 4.3 are built; 3.7 ends with the *Essence of linear algebra* playlist box.
+7. **Stage 7.** Lessons 5.1 to 5.4 are built; 5.1 says that the site divides by n.
+8. **Stage 8.** Lessons 6.1 to 6.3 and 8.1 are built; «एक और प्रश्न» works on 6.1; the links from 7.3 to 8.1 are alive.
+9. **Stage 9.** Lessons 8.2 and 8.3, «अपनी जाँच» and «आगे क्या» are built. Training in 8.2 repeats the seeded table of `plan/0-shared.md`, section 6.3. No lesson shows «शीघ्र आ रहा है» any more.
+10. **Stage 10: whole-site check.** Every item of "The whole-site check" (`plan/0-shared.md`, section 16) is done and reported: links, videos, numbers, the four goals, Hindi, keyboard and slow connection, licences, privacy.
+
+## 8. Progress
+
+The builder ticks a lesson when it is done, and a stage when all its boxes and its "done when" list are done.
+
+**Stages**
+
+- [ ] Stage 1: shared pieces, home page, lesson 2.1
+- [ ] Stage 2: «आरंभ से पहले», part 1
+- [ ] Stage 3: part 7
+- [ ] Stage 4: rest of part 2
+- [ ] Stage 5: part 3, lessons 3.1 to 3.5
+- [ ] Stage 6: lessons 3.6, 3.7 and part 4
+- [ ] Stage 7: part 5
+- [ ] Stage 8: part 6 and lesson 8.1
+- [ ] Stage 9: lessons 8.2, 8.3, «अपनी जाँच», «आगे क्या»
+- [ ] Stage 10: whole-site check
+
+**Lessons and pages** (in building order)
+
+Stage 1
+- [ ] 1a Look, page shell, tools and tests (`site.css`, `page.js`, `serve.mjs`, `check-pages.mjs`, the three test files)
+- [ ] 1b Shared pieces and «नमूना पृष्ठ» (`pages/kit/`)
+- [ ] 1c Lesson 2.1
+- [ ] 1d Home page: machine, doors, map
+- [ ] 1e «शब्दावली और प्रतीक», `404.html`, `README.md`, publishing
+
+Stage 2
+- [ ] «आरंभ से पहले»
+- [ ] 1.1
+- [ ] 1.2
+- [ ] 1.3
+- [ ] 1.4
+- [ ] 1.5
+- [ ] 1.6
+
+Stage 3
+- [ ] 7.1
+- [ ] 7.2
+- [ ] 7.3
+- [ ] «स्रोत»
+
+Stage 4
+- [ ] 2.2
+- [ ] 2.3
+- [ ] 2.4
+- [ ] 2.5
+- [ ] 2.6
+- [ ] 2.7
+
+Stage 5
+- [ ] 3.1
+- [ ] 3.2
+- [ ] 3.3
+- [ ] 3.4
+- [ ] 3.5
+
+Stage 6
+- [ ] 3.6
+- [ ] 3.7
+- [ ] 4.1
+- [ ] 4.2
+- [ ] 4.3
+
+Stage 7
+- [ ] 5.1
+- [ ] 5.2
+- [ ] 5.3
+- [ ] 5.4
+
+Stage 8
+- [ ] 6.1
+- [ ] 6.2
+- [ ] 6.3
+- [ ] 8.1
+
+Stage 9
+- [ ] 8.2
+- [ ] 8.3
+- [ ] «अपनी जाँच»
+- [ ] «आगे क्या»
+
+## 9. Plan corrections
+
+The builder adds one line here for each place where the plan was wrong and what was done: stage, file, what, why. (Empty at the start.)
