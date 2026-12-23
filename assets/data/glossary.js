@@ -120,7 +120,7 @@ export const TERMS = [
     gloss: { hi: 'उस बिंदु पर वक्र की ढाल', en: 'the slope of the curve at that point' },
     note: {
       hi: 'अवकलज = अवकल (अव + कल्, गिनना) + ज (से जन्मा) - "अवकलन से मिला फलन" (आधुनिक शब्द)',
-      en: 'अवकलज (avakalaj) = अवकल (अव + कल्, to count) + ज (born from) - "the function that comes from differentiation" (a modern word)',
+      en: 'अवकलज (avakalaj) = अवकल (अव + कल्, to count) + ज (born from) - "the function that comes from avakalan", the act of finding slopes (a modern word)',
     },
   },
   {

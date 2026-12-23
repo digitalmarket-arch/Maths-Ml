@@ -1,8 +1,10 @@
 // Word and punctuation rules (plan/glossary.md, part F) over all English text of the site.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { writeGiven } from '../assets/js/ui/practice.js';
 import { englishProblems, longEnglish } from './english-rules.js';
-import { allTexts } from './pages.js';
+import { findAll, tidy, textOf } from './html.js';
+import { allPages, allTexts, codeOf } from './pages.js';
 
 const TEXTS = allTexts('en');
 
@@ -14,6 +16,21 @@ test('the English follows the rules', () => {
 
 test('English sentences longer than 18 words (a warning, not a fault)', (t) => {
   for (const { where, text } of TEXTS) for (const line of longEnglish(text)) t.diagnostic(`${where}: ${line}`);
+});
+
+// Hindi says «1 सेकंड» and «3 सेकंड», English says "1 second" but "3 seconds". So a number of the practice that may
+// become 1 stands without its unit: "at t = 3".
+test('no «1 seconds» in a practice question', async () => {
+  for (const page of allPages()) {
+    const { PRACTICE } = await codeOf(page);
+    if (!PRACTICE) continue;
+    const rounds = [1, 2, 3, 4, 5, 6].map((seed) => PRACTICE.make(seed).given);
+    for (const place of findAll(page.en, (e) => 'data-q' in e.attrs)) {
+      if (!rounds.some((given) => writeGiven(given[place.attrs['data-q']]) === '1')) continue;
+      const next = place.parent.children[place.parent.children.indexOf(place) + 1];
+      assert.ok(typeof next !== 'string' || !/^ (?!is\b|has\b)\w+s\b/.test(next), `${page.path}: ${tidy(textOf(place.parent)).slice(0, 90)}`);
+    }
+  }
 });
 
 test('the checker of the English notices each kind of fault', () => {

@@ -109,7 +109,7 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 |compound-interest|compound interest|चक्रवृद्धि ब्याज|ब्याज पर भी ब्याज लगना|सूद-दर-सूद||N10|H|1.6|
 |rate|rate|दर (स्त्री.)|हर इकाई पर कितना|रेट||N10|H|3.3|how much for each unit||
 |calculus|calculus|कलन|परिवर्तन को नापने का गणित|कैलकुलस|कलन = कल् (गिनना) + अन - "गिनने की क्रिया" (शब्द पुराना, यह अर्थ नया)|N11|H|2.1|the maths of measuring change|कलन (kalan) = कल् (to count) + अन - "the act of counting" (an old word with a new meaning)|
-|derivative|derivative|अवकलज|उस बिंदु पर वक्र की ढाल|व्युत्पन्न, अवकलन (= the act), डेरिवेटिव|अवकलज = अवकल (अव + कल्, गिनना) + ज (से जन्मा) - "अवकलन से मिला फलन" (आधुनिक शब्द)|N11|H|2.1|the slope of the curve at that point|अवकलज (avakalaj) = अवकल (अव + कल्, to count) + ज (born from) - "the function that comes from differentiation" (a modern word)|
+|derivative|derivative|अवकलज|उस बिंदु पर वक्र की ढाल|व्युत्पन्न, अवकलन (= the act), डेरिवेटिव|अवकलज = अवकल (अव + कल्, गिनना) + ज (से जन्मा) - "अवकलन से मिला फलन" (आधुनिक शब्द)|N11|H|2.1|the slope of the curve at that point|अवकलज (avakalaj) = अवकल (अव + कल्, to count) + ज (born from) - "the function that comes from avakalan", the act of finding slopes (a modern word)|
 |curve|curve|वक्र|मुड़ी हुई रेखा|कर्व||N11|H|2.1|a line that bends||
 |tangent|tangent|स्पर्श रेखा|वक्र को एक बिंदु पर छूती रेखा|स्पर्शी, टैन्जेंट|स्पर्श रेखा = स्पर्श (स्पृश्, छूना) + रेखा (लकीर) - "छूकर निकलती रेखा"|N11|H|2.1|the line that touches the curve at one point|स्पर्श रेखा (sparsh rekha) = स्पर्श (स्पृश्, to touch) + रेखा (line) - "the line that passes by touching"|
 |secant|secant|छेदक रेखा|वक्र को दो बिंदुओं पर काटती रेखा|जीवा, सीकेंट||N10|H|2.1|the line that cuts the curve at two points||
