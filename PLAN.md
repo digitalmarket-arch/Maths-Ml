@@ -20,7 +20,7 @@ This file is the whole plan in short. The detail is in `plan/0-shared.md` (rules
 
 **क्या माना गया।** साइट का नाम «गणित मार्ग» है। 1 GB = 10⁹ बाइट है। साइट रिपॉज़िटरी की मुख्य शाखा (default branch) से छपेगी। बनाने वाला सत्र उसे प्रायः स्वयं नहीं छाप सकता, इसलिए वह हर चरण के अंत में एक लिंक और तीन क्लिक बताएगा।
 
-**क्या जाँचा नहीं जा सका।** YouTube नहीं खुला, इसलिए कोई वीडियो चलाकर नहीं देखा गया। समय वीडियो के लिखित पाठ (transcript) से लिए हैं, और बनाने वाला हर ID जाँचेगा। शब्द NCERT की हिंदी पुस्तकों और CSTT की पुरानी शब्दावलियों से हैं, क्योंकि उनकी वेबसाइट नहीं खुलीं। सूत्र बोलने के ढंग प्रचलन से हैं: किसी हिंदी-माध्यम के गणित शिक्षक से एक बार पुष्टि करा लीजिए।
+**क्या जाँचा नहीं जा सका।** सभी 112 वीडियो और 3 प्लेलिस्ट के पते YouTube से मिला लिए गए हैं: नाम और बनाने वाला ठीक निकले। पर कोई वीडियो चलाकर नहीं देखा गया। देखने के समय लिखित पाठ (transcript) या अध्यायों से हैं, और 25 मुख्य वीडियो केवल शीर्षक देखकर चुने गए हैं। बनाने वाला उन्हें चलाकर देखेगा। शब्द NCERT की हिंदी पुस्तकों और CSTT की पुरानी शब्दावलियों से हैं, क्योंकि उनकी वेबसाइट नहीं खुलीं। सूत्र बोलने के ढंग प्रचलन से हैं: किसी हिंदी-माध्यम के गणित शिक्षक से एक बार पुष्टि करा लीजिए।
 
 ## 2. Learner, goals, way of teaching, language
 
@@ -147,7 +147,7 @@ The five colours passed a colour-blindness check in both themes; do not change a
 
 - Each box shows title, maker, language, length, the part to watch and what to look for. A player loads only after a tap, from `www.youtube-nocookie.com`.
 - Two main videos per lesson (one Hindi where a good one exists, one animated), together under 20 minutes. All others are extras. Playlist boxes close part 2 (on 2.7) and part 3 (on 3.7).
-- Before an id is used, it is checked through YouTube's oEmbed address (`node tools/check-videos.mjs`). If it does not answer with the stored title, the builder finds another video and tells the owner. **No id has been checked this way yet:** planning could not reach YouTube.
+- Before an id is used, it is checked through YouTube's oEmbed address (`node tools/check-videos.mjs`). If it does not answer with the stored title, the builder finds another video and tells the owner. On 2026-12-23 all 112 ids and the 3 playlists answered with the right title and maker; videos disappear, so each stage checks its own again.
 
 ## 7. Stages
 

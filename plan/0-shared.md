@@ -578,7 +578,7 @@ The full word rules are in `plan/glossary.md` (part F). The rules a builder trip
   language: 'अंग्रेज़ी', hindiAudio: true,                   // hindiAudio: the maker offers a Hindi audio track
   seconds: 1010, from: 0, to: 620,                          // from/to in seconds; omit both to play the whole video
   lookFor: '…one Hindi sentence: what to look for…',
-  checked: '2026-12-23', how: 'transcript' }                // how: 'transcript' | 'chapters' | 'metadata' ; after the oEmbed check add oembed: 'YYYY-MM-DD'
+  checked: '2026-12-23', how: 'transcript' }                // how: 'transcript' | 'chapters' | 'metadata' ; oembed: '2026-12-23' (all passed that day); put the new date after each check
 ```
 
 **The box.** `<div class="video" data-video="9vKqVkMQHKk"></div>` becomes:
@@ -604,7 +604,7 @@ The full word rules are in `plan/glossary.md` (part F). The rules a builder trip
 - **Two mains per lesson** (one Hindi where a good one exists, one animated). Their watch windows together stay near 12 to 15 minutes and never pass 20. Everything else is under a folded «अतिरिक्त वीडियो». Where no good Hindi video exists, the box says so: «इस पाठ के लिए अच्छा हिंदी वीडियो नहीं मिला। नीचे का वीडियो अंग्रेज़ी में है; चित्र देखकर भी बात समझ आती है।»
 - Under the videos, once per page: «पाठ वीडियो के बिना भी पूरा है। वीडियो वही बात दूसरे ढंग से दिखाते हैं।»
 - **Checking an id (do this for every id of the stage).** Open `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json`. It must answer with the title stored in `videos.js`. `node tools/check-videos.mjs` does this for all rows (or for one stage: `--stage 3`). It first asks about one id. If that request cannot leave the machine, it prints `NOT CHECKED: this machine cannot reach youtube.com`, lists the ids and ends with exit code 3. Otherwise, for each id: an answer with another title or maker prints `WRONG` (exit code 1); any other failure prints `NOT USABLE` with the status (exit code 1); no retries. On success it writes the date into the row's `oembed` field. If an id fails, find another video that fits the lesson's "what to look for" line, tell the owner in the stage report, and never leave a dead box. Then press play on each player of the stage at `http://localhost:8000` and see that it starts at the stated time. If the building environment cannot reach YouTube, say so plainly in the stage report: the owner then runs the tool on their own computer.
-- **State of the checks in this plan.** No video was played while planning (YouTube was not reachable). Titles, makers and lengths came from a metadata tool on 2026-12-23; the watch windows came from transcripts or chapter lists where the lesson file says so, and are marked "to confirm" where they did not. Stage work confirms them.
+- **State of the checks in this plan.** On 2026-12-23 every id of the lesson files and the three playlists answered the oEmbed address with exactly the title and maker written here, which also means that embedding is allowed. No video was played: YouTube does not show its watch pages to a cloud machine. "Known from" in the lesson files says how the watch window was found: "transcript read", "chapter titles", or "title only" (25 main videos; almost all of them are watched whole). For "title only", start the player once in the stage and see that it fits; if this cannot be done on the machine, say so in the final message.
 
 ---
 

@@ -36,11 +36,11 @@ Buttons: «‘कल’ से ही», «‘वर्षा’ से», «‘
 
 ### 3. Experiment
 
-**Picture.** The sentence «कल वर्षा होगी» in large letters. From ‘कल’ a band runs to each of the three words, itself included; the band is as thick as its share, and the share stands beside it. Below, a small grid: each word's key as a fixed arrow with the word at its tip, and the query of ‘कल’ as an arrow with a handle. At the bottom one bar of full width, cut into the three shares.
+**Picture.** The sentence «कल वर्षा होगी» in large letters. From the chosen word a band runs to each of the three words, itself included; the band is as thick as its share, and the share stands beside it. Below, a small grid: each word's key as a fixed arrow with the word at its tip, and the query of the chosen word as an arrow with a handle. At the bottom one bar of full width, cut into the three shares.
 
-**Controls.** (1) The tip of the query arrow q, whole steps from −4 to 4. (2) Button «‘वर्षा’ और ‘होगी’ का स्थान बदलिए». (3) «पहले जैसा». View chip «मिला हुआ सदिश»: shows the three value arrows shortened by their shares and joined end to end.
+**Controls.** (1) Tap a word of the sentence: it becomes the word that looks, and q goes to its own place: कल (1, 0), वर्षा (0, 1), होगी (1, 1). (2) The tip of the arrow q, whole steps from −4 to 4. (3) Button «‘वर्षा’ और ‘होगी’ का स्थान बदलिए». Also «पहले जैसा». View chip «मिला हुआ सदिश»: shows the three value arrows shortened by their shares and joined end to end.
 
-`START = { q: [1, 0], order: ['कल', 'वर्षा', 'होगी'], mix: false }`. `derive`: `r = look(q, order)`, `share(word)` = the weight of that word.
+`START = { word: 'कल', q: [1, 0], order: ['कल', 'वर्षा', 'होगी'], mix: false }`. `derive`: `r = look(q, order)`, `share(w)` = the weight of the word w.
 
 **Read-outs:** «कल: 40.1%», «वर्षा: 19.8%», «होगी: 40.1%». Label: «काल्पनिक संख्याएँ, केवल दो घटक».
 
@@ -62,8 +62,7 @@ Hints: 1 «पहले चुनिए, फिर बटन दबाकर प
    > सॉफ़्टमैक्स ने इन्हें भागों में बदला: {a1=0.401}, {a2=0.198} और {a3=0.401} मिले। इन्हें **अवधान भार** (attention weight) कहते हैं।
 4. `{q:[1,0], mix:true}`; lights the joined arrows.
    > अब हर v को उसके भाग से गुणा करके जोड़ते हैं। परिणाम ({m1=0.80}, {m2=0.60}) है। ‘कल’ का नया सदिश अपने आसपास के शब्दों को जानता है। यही **अवधान** (attention) है।
-The steps that use an earlier idea end with a small link: सदिश → 3.1, अदिश गुणनफल → 3.2, सॉफ़्टमैक्स → 6.1.
-
+   > अब ‘होगी’ छुइए। उसकी q (1, 1) है, और वह सबसे अधिक भाग स्वयं को देता है: {o3=0.503}.
 5. `{q:[4,0]}`; lights the thin band.
    > √d से भाग देने का कारण भी यहीं है। घटक सैकड़ों हों, तो गुणनफल बड़े हो जाते हैं। तब सारा भाग एक ही शब्द को मिलने लगता है।
 6. The guess. All end with: > ‘होगी’ बताता है कि दिन आने वाला है। मॉडल को भी वह शब्द देखना पड़ता है, और अवधान यही करता है।
@@ -72,6 +71,7 @@ The steps that use an earlier idea end with a small link: सदिश → 3.1, 
    - rain: > आपने ‘वर्षा’ चुना था। वह दोनों वाक्यों में एक जैसा है, इसलिए अंतर नहीं बता सकता।
    - none: > अर्थ प्रायः दूसरे शब्दों से खुलता है।
 
+Steps 1, 2 and 3 end with a small link to the lesson they use: सदिश → 3.1, अदिश गुणनफल → 3.2, सॉफ़्टमैक्स → 6.1.
 Text hidden: bands between words grow and shrink as one arrow turns towards or away from the others.
 Honesty line: > यहाँ संख्याएँ हाथ से चुनी गई हैं। वास्तविक मॉडल में q, k और v सीखे हुए आव्यूहों से बनते हैं। GPT जैसे मॉडल केवल पहले आए शब्द देखते हैं: वहाँ ‘होगी’, ‘कल’ को देख सकता है, उलटा नहीं।
 
@@ -174,6 +174,7 @@ const LLAMA = { layers: 16, kvHeads: 8, headSize: 64 };
 | a3 | `look([1, 0]).weights[2]` | 0.4011120927 | 0.401 |
 | m1 | `look([1, 0]).mixed[0]` | 0.8022241854 | 0.80 |
 | m2 | `look([1, 0]).mixed[1]` | 0.5988879073 | 0.60 |
+| o3 | `look([1, 1]).weights[2]` | 0.5034898435 | 0.503 |
 | w2 | `100 * look([-1, 1]).weights[1]` | 57.59753452 | 58 |
 | l2 | `100 * look([4, 0]).weights[1]` | 2.870457074 | 2.9 |
 | l1 | `100 * look([1, 0]).weights[1]` | 19.77758146 | 20 |
@@ -226,7 +227,7 @@ Buttons: «नहीं, नियम लिखकर देना होगा�
 
 `START = { seed: 65, steps: 0, wire: null }`; the second chip sets `seed: 2`. `derive`: `net = trained(seed, steps)` (keep the last net and take one step from it, do not start again), `right`, `loss`, `slopes`. The run stops by itself at 600 steps.
 
-**Read-outs:** «कदम: 0», «सही: 26 / 60», «हानि: 0.73».
+**Read-outs:** «कदम: 0», «सही: 26 / 60», «हानि: 0.73», and once under the network «17 प्राचल, 68 बाइट».
 
 | # | Task text | Done when | Witness | Line shown when done |
 |---|---|---|---|---|
@@ -484,8 +485,8 @@ Honesty line: > इस नेटवर्क में केवल 17 संख
 **Practice.**
 > इसी नेटवर्क की 17 संख्याएँ 6 बिट में रखें, तो कितने बाइट लगेंगे (पैमाना छोड़कर)?
 
-Right: {p=12.8} (accept 12.8 and 13). Mistakes: {pa=102} → «ये बिट हैं। 8 से भाग देना शेष है।» · {pb=22.7} → «गुणा बिट से और भाग 8 से होता है, उलटा नहीं।» · else → «17 × 6 निकालिए, फिर 8 से भाग दीजिए।»
-Solution: > 17 × 6 = 102 बिट, और 102 ÷ 8 = 12.8 बाइट होते हैं।
+Right: {p=12.75} (accept 12.8 and 13). Mistakes: {pa=102} → «ये बिट हैं। 8 से भाग देना शेष है।» · {pb=22.7} → «गुणा बिट से और भाग 8 से होता है, उलटा नहीं।» · else → «17 × 6 निकालिए, फिर 8 से भाग दीजिए।»
+Solution: > 17 × 6 = 102 बिट, और 102 ÷ 8 = 12.75 बाइट होते हैं।
 
 ### 6. Where in AI
 
@@ -565,7 +566,7 @@ const STEP = TOP / levels(4);
 | qv | `flatten(NET)[3] / STEP` | 5.115848673 | 5.1 |
 | q | `roundHalfAway(flatten(NET)[3] / STEP)` | same | 5 |
 | back | `roundHalfAway(flatten(NET)[3] / STEP) * STEP` | 3.537241807 | 3.54 |
-| p | `17 * 6 / 8` | 12.75 | 12.8 |
+| p | `17 * 6 / 8` | same | 12.75 |
 | pa | `17 * 6` | same | 102 |
 | pb | `17 * 8 / 6` | 22.66666667 | 22.7 |
 

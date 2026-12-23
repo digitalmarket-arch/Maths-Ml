@@ -182,7 +182,7 @@ These are true (each is a test):
 - `asFloat16(0.5) === 0.5 && 0.1 + 0.2 !== 0.3`
 - `asFloat16(2049) !== 2049 && asFloat32(16777217) !== 16777217`
 
-Given: the switch rows, 0.1, 0.3, 0.5. Stored float32 value of 0.3: {f32=0.30000001192092896}. The page shows at most 12 digits and an ellipsis; the magnifier's window is ten ticks wide. No task is done at `START`.
+Given: the switch rows, 0.1, 0.3, 0.5. Stored float32 value of 0.3: {f32=0.30000001192092896}. Read-outs show at most 12 decimals and then «…» (the sentences under «क्या हुआ» show all digits); the magnifier's window is ten ticks wide. No task is done at `START`.
 
 ### 10. Closing
 
@@ -377,7 +377,7 @@ These are true (each is a test):
 - `gapWith(GIANT, 4, false) > 0.1 && gapWith(GIANT, 4, true) < 0.03 && gapWith(WEIGHTS, 4, false) < 0.03`
 - `WEIGHTS.every((w, i) => Math.abs(w - quantizeList(WEIGHTS, 4).values[i]) <= quantizeList(WEIGHTS, 4).step / 2 + 1e-12)`
 
-Given: seed 72 for the 256 weights (rounded to three decimals), the giant at place 40, groups of 32, scales of 16 bits. With 2 bits and no giant the gap is {g2=0.1621}. No task is done at `START`.
+Given: seed 72 for the 256 weights (rounded to three decimals; 256, so that they fill eight groups of 32), the giant at place 40, groups of 32, scales of 16 bits. With 2 bits and no giant the gap is {g2=0.1621}. No task is done at `START`.
 
 ### 10. Closing
 
@@ -409,9 +409,9 @@ Buttons: «हाँ, 7 GB लगेंगे», «नहीं, 14 GB लगे
 
 ### 3. Experiment
 
-**Picture.** View 1, «मॉडल के भार»: a box for the free memory, drawn to scale, and a block for the model that slides into it or sticks out; the part that sticks out is hatched. Above it the sum in words: «7 अरब × 16 बिट ÷ 8 = 14 GB». View 2, «बातचीत की स्मृति»: for one small model (Llama 3.2, 1 अरब class, 4.5 bits) two blocks side by side: the weights, always the same, and the conversation's memory, which grows with the tokens.
+**Picture.** View 1, «मॉडल के भार»: an axis from 0 to 16 GB that never changes, with lines at 1, 2, 8 and 16 GB. A box shows the free memory, and a block for the model slides into it or sticks out; the part that sticks out is hatched. Above it the sum in words: «7 अरब × 16 बिट ÷ 8 = 14 GB». View 2, «बातचीत की स्मृति»: for one small model (Llama 3.2, 1 अरब class, 4.5 bits) two blocks side by side: the weights, always the same, and the conversation's memory, which grows with the tokens. Its axis runs from 0 to 2 GB.
 
-**Controls.** View 1: (1) chips «प्राचल»: 1, 2, 3, 4, 7, 13, 70 अरब; (2) chips «बिट»: 16, 8, 4.5, 4; (3) chips «उपलब्ध स्मृति»: 2, 4, 8, 16 GB. View 2: chips «टोकन»: 1,024, 4,096, 8,192, 32,768, 1,31,072. Also the view chips, «पहले जैसा». When a block is more than four times the box, it ends in an arrow with its size written.
+**Controls.** View 1: (1) chips «प्राचल»: 1, 2, 3, 4, 7, 13, 70 अरब; (2) chips «बिट»: 32, 16, 8, 4.5, 4; (3) chips «उपलब्ध स्मृति»: 1, 2, 8, 16 GB. View 2: chips «टोकन»: 1,024, 4,096, 8,192, 32,768, 1,31,072. Also the view chips, «पहले जैसा». A block longer than its axis ends in an arrow with its size written.
 
 `START = { view: 'model', size: 7, bits: 16, free: 16, tokens: 1024 }`. `derive`: `need = inGB(size, bits)`, `fits = need <= free`, `chat = chatGB(tokens)`, `weights = bytesForWeights(LLAMA.parameters, 4.5) / GB`.
 
@@ -457,7 +457,7 @@ Honesty line: > फ़ोन की पूरी स्मृति मॉडल
 | Symbol | Meaning shown on the page |
 |---|---|
 | प्राचल | सीखी हुई संख्याओं की गिनती, जैसे 7 अरब |
-| बिट | हर संख्या के बिट: 16, 8, 4.5 या 4 |
+| बिट | हर संख्या के बिट: 32, 16, 8, 4.5 या 4 |
 | 8 | 1 बाइट में 8 बिट |
 
 Live: `\dfrac{\val{size}{7} \times \val{bits}{16}}{8} = \out{\val{need}{14}}\ \text{GB}` (अरब प्राचल सीधे GB देते हैं)
@@ -483,7 +483,8 @@ Solution: > 8 बिट में हर प्राचल 1 बाइट ल�
 
 Station `memory`.
 > मॉडल चलने के लिए काम वाली स्मृति (RAM) में आना चाहिए। वह मेज़ जैसी है: जिस पर काम हो रहा है, वही ऊपर। भंडार (storage) अलमारी है: वहाँ फ़ाइल रखी रहती है, पर वहाँ काम नहीं होता।
-> 2 GB की मेज़ पर 4 बिट में {big=400} करोड़ प्राचल आते हैं। 4.5 बिट में लगभग {bigr=356} करोड़ आते हैं।
+> 2 GB की मेज़ पर 4 बिट में {big=400} करोड़ प्राचल आते हैं। 4.5 बिट में लगभग {bigr=356} करोड़ आते हैं, और 1 GB में लगभग {bigh=178} करोड़।
+> बातचीत की स्मृति बड़े मॉडल में और बड़ी होती है। Llama 2 के 7 अरब वाले मॉडल में 4,096 टोकन पर {kvg=2.15} GB लगते हैं।
 
 «स्वयं मिलाइए»: > `huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF` पर फ़ाइलों के आकार देखिए। इस मॉडल में लगभग 154 करोड़ प्राचल हैं। 16 बिट की फ़ाइल लगभग {qwen=3.09} GB होनी चाहिए। Q4_K_M की फ़ाइल 0.99 GB है, अर्थात् लगभग {qbits=5.1} बिट प्रति भार।
 
@@ -537,6 +538,9 @@ const chatGB = tokens => kvCacheBytes({ ...LLAMA, tokens }) / GB;
 
 | Key | Call | Value | Shown as |
 |---|---|---|---|
+| g32 | `inGB(7, 32)` | same | 28 |
+| kvg | `kvCacheBytes({ layers: 32, kvHeads: 32, headSize: 128, tokens: 4096 }) / GB` | 2.147483648 | 2.15 |
+| bigh | `largestModel(1 * GB, 4.5) / 1e7` | 177.7777777 | 178 |
 | g16 | `inGB(7, 16)` | same | 14 |
 | g8 | `inGB(7, 8)` | same | 7 |
 | g4 | `inGB(7, 4)` | same | 3.5 |
@@ -564,10 +568,11 @@ const chatGB = tokens => kvCacheBytes({ ...LLAMA, tokens }) / GB;
 
 These are true (each is a test):
 
+- `kvCacheBytes({ layers: 32, kvHeads: 32, headSize: 128, tokens: 4096 }) === 2147483648`
 - `inGB(4, 4) <= 2 && inGB(7, 4) > 2 && inGB(4, 4.5) > 2 && inGB(3, 4.5) < 2`
 - `chatGB(32768) > bytesForWeights(LLAMA.parameters, 4.5) / GB && chatGB(8192) < bytesForWeights(LLAMA.parameters, 4.5) / GB`
 
-Given: the seven sizes, the bits, the free memory, `LLAMA` (16 blocks, 8 key and value heads of 64, 2 bytes each), 1,543.7 million parameters and 0.986 GB for the outside check. At 4.5 bits 3 अरब needs {threer=1.69} GB. No task is done at `START`: `free` starts at 16.
+Given: the seven sizes, the bits, the free memory, `LLAMA` (16 blocks, 8 key and value heads of 64, 2 bytes each), 1,543.7 million parameters and 0.986 GB for the outside check. At 32 bits 7 अरब needs {g32=28} GB; at 4.5 bits 3 अरब needs {threer=1.69} GB. No task is done at `START`: `free` starts at 16.
 
 ### 10. Closing
 
