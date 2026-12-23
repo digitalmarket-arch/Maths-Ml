@@ -189,8 +189,8 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 |hidden-layer|hidden layer|छिपी परत|इनपुट और आउटपुट के बीच की परत|प्रच्छन्न परत||coined|L|3.5|
 |eigenvector|eigenvector|आइगेन सदिश|वह तीर जिसकी दिशा नहीं बदलती|ऐगन, ईगन; अभिलक्षणिक सदिश (say once)||CSTT|M|3.6|
 |eigenvalue|eigenvalue|आइगेन मान|आइगेन सदिश कितने गुना खिंचा|अभिलक्षणिक मान||CSTT|M|3.6|
-|rank|rank|कोटि (स्त्री.)|आव्यूह कितनी सरल परतों से बनता है|जाति, रैंक; कोटि for “order” or “quality”|कोटि = संस्कृत में "सिरा, चोटी; श्रेणी" - यहाँ "श्रेणी, स्तर" (शब्द पुराना, यह अर्थ नया)|CSTT|M|3.7|
-|low-rank|low rank|निम्न-कोटि|थोड़ी-सी सरल परतों से बना|निम्न-जाति, कम-रैंक, निम्न कोटि का (= poor quality)|निम्न = संस्कृत में “नीचा, गहरा”|coined (brief)|L|3.7|
+|rank|rank|कोटि (स्त्री.)|आव्यूह कितने सरल टुकड़ों से बनता है|जाति, रैंक; कोटि for “order” or “quality”|कोटि = संस्कृत में "सिरा, चोटी; श्रेणी" - यहाँ "श्रेणी, स्तर" (शब्द पुराना, यह अर्थ नया)|CSTT|M|3.7|
+|low-rank|low rank|निम्न-कोटि|थोड़े-से सरल टुकड़ों से बना|निम्न-जाति, कम-रैंक, निम्न कोटि का (= poor quality)|निम्न = संस्कृत में “नीचा, गहरा”|coined (brief)|L|3.7|
 |approximation|approximation|सन्निकटन|पूरा ठीक नहीं, पर बहुत पास|पूर्णांकन (= rounding), एप्रॉक्सिमेशन|सन्निकटन = सम् (भली-भाँति) + निकट (पास) + अन - "ठीक मान के पास पहुँचना" (आधुनिक शब्द)|N12|H|3.7|
 |compression|compression|संपीडन|वही बात कम संख्याओं में रखना|संपीड़न, कम्प्रेशन||CSTT|M|3.7|
 |probability|probability|प्रायिकता (स्त्री.)|कोई बात होने की संभावना, 0 से 1|संभावना (as a term), संभाव्यता, प्रोबेबिलिटी|प्रायिकता = प्रायः (अधिकतर, संभवतः) से प्रायिक + ता - "किसी बात के होने की संभावना" (आधुनिक शब्द)|N11|H|4.1|
@@ -273,6 +273,7 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 |kv-cache|KV cache|KV कैश|पिछले टोकनों की रखी हुई कुंजियाँ और मान|||coined|L|7.3|
 |attention|attention|अवधान|किस शब्द पर कितना ध्यान देना है|ध्यान (as the term); अटेंशन (brackets only)|अवधान = अव + धा (रखना) + अन - "मन को एक स्थान पर रखना; ध्यान"|N-oth|M|8.1|
 |query|query|क्वेरी (q)|जो ढूँढ़ रहे हैं, उसका सदिश|पूछताछ, प्रश्न||Eng-Dev|M|8.1|
+|key-vector|key (in attention)|कुंजी (k)|शब्द अपने बारे में क्या बताता है, उसका सदिश|की, चाबी||coined|L|8.1|
 |value-vector|value (in attention)|मान-सदिश (v)|मिलान होने पर जो लिया जाता है|वैल्यू; bare मान here||coined|L|8.1|
 |head|head|हेड|अवधान की एक स्वतंत्र इकाई|शीर्ष, सिर||Eng-Dev|L|8.1|
 |attention-weight|attention weight|अवधान भार|हर शब्द को मिला भाग; योग 1|||coined|L|8.1|
@@ -415,6 +416,10 @@ Kept from the brief although the sources say otherwise (each gets its plain mean
 |false|गलत; झूठा (alarm)|असत्य, मिथ्या||
 |guess|अनुमान|अंदाज़ा, अटकल||
 |mistake|भूल|गलती, चूक; त्रुटि (= the measured error)||
+|real, actual|वास्तविक|असली, असल||
+|year|वर्ष|साल||
+|the rest, remaining|शेष|बाकी, बचा-खुचा||
+|fixed, decided|निश्चित (संख्या, राशि)|तय||
 
 ## D. Symbols
 

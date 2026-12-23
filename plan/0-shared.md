@@ -290,6 +290,7 @@ Each piece is one file with one job. The example call shows the shape; the build
 | `quiz.js` | Three questions; each option is a button; pressing it shows that option's own explanation and a status chip. Any number of tries. | `initQuiz(section, { lessonId: '2-1' })` (the text and the right option are in the HTML: `data-right` on the right button) |
 | `video.js` | The video box (section 10). | `initVideos()` finds every `<div class="video" data-video="ID">` |
 | `remind.js` | Reminder cards: question first, tap to show two lines and a link. | `initReminders()` |
+| `ruleslip.js` | «नियमों की पर्ची»: the card of slope rules that lesson 2.2 introduces, folded in later lessons (component name `ruleSlip`). Built with 2.2. | `initRuleSlip(el, { open: true })` |
 | `term.js` | A glossary pop-up for `<span data-term="derivative">`: Hindi name, English, English in Devanagari, plain meaning, link to the glossary page. | `initTerms()` |
 | `modelmap.js` | The model map: two rows of stations with one lit. Running: `पाठ → टोकन → सदिश → [अवधान + छोटा नेटवर्क] × कई परतें → स्कोर → सॉफ़्टमैक्स → अगला टोकन`. Training: `हानि → ढालें पीछे की ओर → छोटा कदम → दोहराइए`. Each station links to its lesson. | `drawModelMap(el, { lit: 'slopes' })`; station ids: `text, tokens, vectors, attention, network, scores, softmax, next, loss, slopes, step, memory` |
 | `progress.js` | Reads and writes progress (section 11). | `mark('2-1', 'lab', 0)`; `summary()`; `toCode()`; `fromCode(text)` |
@@ -368,7 +369,7 @@ Pure functions: numbers in, numbers out, no page access, no hidden state. Each f
 **`probability.js`**
 - `bayes(prior, hitRate, falseAlarmRate)` → prior × hit ÷ (prior × hit + (1 − prior) × false alarm).
 - `bayesCounts(total, prior, hitRate, falseAlarmRate)` → whole people: `{ ill, healthy, illPositive, illNegative, healthyPositive, healthyNegative, positives, answer }`, each count rounded with `Math.round`.
-- `normalize(weights)`, `expectedValue(values, probs)`, `binomial(n, k)`, `binomialProbability(n, k, p)`.
+- `normalize(weights)`, `expectedValue(values, probs)`, `binomial(n, k)`, `binomialProbability(n, k, p)` (for n up to 1,000; lesson 5.4 has its own version through logarithms for larger n).
 
 **`statistics.js`**
 - `sum`, `mean`, `median`, `variance(xs, divideBy = 'n')` (`'n'` or `'n-1'`), `standardDeviation(xs, divideBy = 'n')`, `standardize(xs)`.
@@ -404,6 +405,7 @@ Pure functions: numbers in, numbers out, no page access, no hidden state. Each f
 - `lineError(points, w, b)` mean of (w·x + b − y)² over points `[x, y]`.
 - `lineSlopes(points, w, b)` → `{ w: mean of 2(w·x + b − y)·x, b: mean of 2(w·x + b − y) }`.
 - `lineStep(points, w, b, rate)` → `{ w: w − rate × slopes.w, b: b − rate × slopes.b }` (both slopes are taken before either number changes).
+- `HOME_RAW`: the home page's points with x = spend in thousand ₹. `HOME`: the same points with x = spend − 4, the average spend. Lessons use these two names; the numbers are in section 12.
 
 **`tinynet.js`** (lessons 8.2 and 8.3; exact rules in 6.2)
 - `bandData(seed, inside = 30, outside = 30, rIn = 0.45, rOut = 0.70)` → points `{ x: [x1, x2], colour: 1 | 0 }`.
@@ -507,8 +509,10 @@ export const TASKS = [                             // three, in order
 ];
 export const WITNESS = [ [state, state, …], […], […] ];   // for each task, states that complete it when fed in order
 export function N() { … }                          // every number the text shows: { key: 'formatted text' }, built from GIVEN with assets/js/maths
-export const PRACTICE = { make(seed) { … } };      // optional: { given, answer, places, lines, mistakes: [{ value, key }] }
+export const PRACTICE = { make(seed) { … } };      // optional: { given, answer, places, lines, mistakes: [{ value, key }] }; `first` (used in 2.6) holds the question shown before any new one
 ```
+
+In the lesson files, bare names in "Done when" (`bits === 4 && right === 60`) are fields of `state`, of what `derive` returns, or of `memo` where that is written.
 
 **`lab.js`** has one flow and nothing else: `state` → `derive(state)` → `draw` → update read-outs and formula values → `tasks.check(state, d)`. Every control calls one `set(patch)` function that changes the state and runs this flow once.
 

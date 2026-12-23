@@ -11,7 +11,7 @@ This file is the whole plan in short. The detail is in `plan/0-shared.md` (rules
 **क्या बदला, और क्यों।**
 
 1. **36 पाठ (34 नहीं)।** नया पाठ 1.6 (संख्या e और ln): आगे के तीन पाठों को यह चाहिए था, और यह कहीं सिखाया नहीं गया था। नया पाठ 8.3: पाठ 8.2 का नेटवर्क कम बिट में, जिससे आपका मुख्य लक्ष्य आँखों के सामने दिखे।
-2. **तीन मार्ग।** मुख्य मार्ग में 28 पाठ हैं। 8 पाठ «पगडंडी» हैं: वे पूरे बनेंगे, पर बाद में भी पढ़े जा सकते हैं। «सीधा मार्ग» पाँच पाठों में स्मृति की गणना तक पहुँचाता है। कारण: सप्ताह में 5 घंटे से कम समय।
+2. **तीन मार्ग।** मुख्य मार्ग में 28 पाठ हैं। 8 पाठ «पगडंडी» हैं: वे पूरे बनेंगे, पर बाद में भी पढ़े जा सकते हैं। «सीधा मार्ग» पाँच पाठों में स्मृति की गणना तक पहुँचाता है। कारण: थोड़े समय में भी मुख्य लक्ष्य मिल जाए।
 3. **10 चरण (6 नहीं), और भाग 7 तीसरे चरण में।** छोटे चरण जाँचने में सरल हैं, और मुख्य लक्ष्य पहले बनता है।
 4. **मुख्य पृष्ठ की मशीन** खर्च को «औसत खर्च से कितना अधिक या कम» के रूप में लेती है। सीधे रुपयों में वही कदम त्रुटि को बढ़ा देता है (कोड से जाँचा गया)। यही बात पाठ 2.5 का प्रयोग बनती है।
 5. **बेज़ प्रमेय** पहले 10,000 लोगों की गिनती से, फिर सूत्र से।
@@ -26,7 +26,7 @@ This file is the whole plan in short. The detail is in `plan/0-shared.md` (rules
 
 ## 2. Learner, goals, way of teaching, language
 
-**The reader.** An adult in India who speaks Hindi, is at ease with percentages and money, has forgotten algebra and has never written code; under 5 hours a week. Others like this may use the site later. Examples come from everyday business numbers in India (₹, advertising spend, leads, shop sales). The site never says who owns it.
+**The reader.** An adult in India who reads Hindi, is at ease with percentages and money, has forgotten school algebra, has never written code and has only a few hours a week. Examples come from everyday business numbers in India (₹, advertising spend, leads, shop sales). The site never says who owns it.
 
 **Goals.** After the course the reader can:
 
@@ -223,7 +223,7 @@ The builder ticks a lesson when it is done, and a stage when all its boxes and i
 **Lessons and pages** (in building order)
 
 Stage 1
-- [ ] 1a Look, page shell, tools and tests (`site.css`, `page.js`, `serve.mjs`, `check-pages.mjs`, the three test files)
+- [ ] 1a Look, page shell, the whole maths library with its known-answer tests (`assets/js/maths/`, `plan/0-shared.md` section 6), tools and tests (`site.css`, `page.js`, `serve.mjs`, `check-pages.mjs`, the three test files)
 - [ ] 1b Shared pieces and «नमूना पृष्ठ» (`pages/kit/`)
 - [ ] 1c Lesson 2.1
 - [ ] 1d Home page: machine, doors, map
