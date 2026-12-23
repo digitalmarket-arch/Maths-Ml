@@ -1,28 +1,26 @@
 # गणित मार्ग: plan for a Hindi site that teaches the maths behind AI
 
-> **DRAFT. This plan is not finished: some lesson files in `plan/` are still being written. Builder: stop and tell the owner.** (This line is removed when the plan is complete.)
-
 This file is the whole plan in short. The detail is in `plan/0-shared.md` (rules, look, shared code, home page, tests, publishing), `plan/glossary.md` (every word of the site) and `plan/1-…` to `plan/8-…` (every lesson in full).
 
 ## 1. सारांश (स्वामी के लिए)
 
-**क्या बनेगा।** «गणित मार्ग»: हिंदी की एक वेबसाइट, जो AI के पीछे का गणित सिखाती है: 8 भाग, 36 पाठ। हर पाठ में एक ही विचार है। उसका केंद्र एक प्रयोग है, जिसे पाठक उँगली से चलाता है; सूत्र उसके बाद आता है। मुख्य पृष्ठ पर एक छोटी मशीन सामने बैठकर सीखती है। साइट सादी HTML, CSS और JavaScript से बनेगी और GitHub Pages पर निःशुल्क चलेगी। निर्माण 10 चरणों में होगा; हर चरण के बाद काम आपकी स्वीकृति के लिए रुकेगा।
+**क्या बनेगा।** «गणित मार्ग»: हिंदी की एक वेबसाइट, जो AI के पीछे का गणित सिखाती है। इसमें 8 भाग और 36 पाठ हैं। हर पाठ में एक विचार और एक प्रयोग है, जिसे पाठक उँगली से चलाता है। सूत्र उसके बाद आता है। साइट GitHub Pages पर निःशुल्क चलेगी। निर्माण 10 चरणों में होगा, और हर चरण के बाद काम आपकी स्वीकृति के लिए रुकेगा।
 
 **क्या बदला, और क्यों।**
 
-1. **36 पाठ (34 नहीं)।** नया पाठ 1.6 (संख्या e और ln): आगे के तीन पाठों को यह चाहिए था, और यह कहीं सिखाया नहीं गया था। नया पाठ 8.3: पाठ 8.2 का नेटवर्क कम बिट में, जिससे आपका मुख्य लक्ष्य आँखों के सामने दिखे।
-2. **तीन मार्ग।** मुख्य मार्ग में 28 पाठ हैं। 8 पाठ «पगडंडी» हैं: वे पूरे बनेंगे, पर बाद में भी पढ़े जा सकते हैं। «सीधा मार्ग» पाँच पाठों में स्मृति की गणना तक पहुँचाता है। कारण: थोड़े समय में भी मुख्य लक्ष्य मिल जाए।
+1. **36 पाठ (34 नहीं)।** 1.6 (संख्या e और ln) जोड़ा, क्योंकि आगे के तीन पाठों को यह चाहिए। 8.3 जोड़ा: 8.2 का नेटवर्क कम बिट में, जिससे कम बिट का प्रभाव आँखों से दिखे।
+2. **तीन मार्ग।** मुख्य मार्ग में 28 पाठ हैं। 8 पाठ «पगडंडी» हैं: वे पूरे बनेंगे, पर बाद में भी पढ़े जा सकते हैं। «सीधा मार्ग» पाँच पाठों में स्मृति की गणना तक ले जाता है।
 3. **10 चरण (6 नहीं), और भाग 7 तीसरे चरण में।** छोटे चरण जाँचने में सरल हैं, और मुख्य लक्ष्य पहले बनता है।
-4. **मुख्य पृष्ठ की मशीन** खर्च को «औसत खर्च से कितना अधिक या कम» के रूप में लेती है। सीधे रुपयों में वही कदम त्रुटि को बढ़ा देता है (कोड से जाँचा गया)। यही बात पाठ 2.5 का प्रयोग बनती है।
+4. **मुख्य पृष्ठ की मशीन** खर्च को «औसत से कितना अधिक या कम» के रूप में लेती है। सीधे रुपयों में वही कदम त्रुटि को बढ़ा देता है (कोड से जाँचा गया)।
 5. **बेज़ प्रमेय** पहले 10,000 लोगों की गिनती से, फिर सूत्र से।
-6. **भाग 7 में दो गणनाएँ: कागज़ की और वास्तविक फ़ाइल की।** 7 अरब प्राचल × 4 बिट = 3.5 GB, यह कागज़ पर ठीक है। वास्तविक 4-बिट फ़ाइल हर भार पर लगभग 4.5 से 4.9 बिट लेती है। इसलिए 2 GB में लगभग 3.3 से 3.6 अरब प्राचल आते हैं, 4 अरब नहीं।
-7. **वीडियो।** आपकी 64 ID में से 59 रखीं, 5 हटाईं, और 30 नए मुख्य वीडियो जोड़े। कुछ वीडियो पाठ से मेल नहीं खाते थे, कुछ 50 मिनट से लंबे थे। 4 पाठों के लिए अच्छा हिंदी वीडियो नहीं मिला; वहाँ पृष्ठ यही कहता है।
-8. **हाथ का अभ्यास बढ़ाया।** «एक और प्रश्न» बटन नई संख्याएँ देता है। अंत में «अपनी जाँच» पृष्ठ है, और आरंभ में «आरंभ से पहले» पृष्ठ (स्कूल की 7 बातें)।
-9. **शब्द।** संस्कृत-मूल के शब्दों का आपका नियम लागू है। रोज़ के कुछ शब्द फिर भी रखे हैं (सही, गलत, कम, तेज़, कदम, खर्च, औसत), क्योंकि उनके संस्कृत रूप परीक्षा की भाषा लगते हैं; आप कहें तो वे बदल जाएँगे। एक वस्तु का एक ही नाम है: ढाल = slope, प्रवणता = gradient। पूरी सूची `plan/glossary.md` में है।
+6. **स्मृति की दो गणनाएँ: कागज़ की और वास्तविक फ़ाइल की।** वास्तविक 4-बिट फ़ाइल हर भार पर लगभग 4.5 से 4.9 बिट लेती है। इसलिए 2 GB में 4 अरब नहीं, लगभग 3.3 से 3.6 अरब प्राचल आते हैं।
+7. **वीडियो।** आपकी 64 ID में से 59 रखीं, 5 हटाईं, और 30 नए मुख्य वीडियो जोड़े। 4 पाठों के लिए अच्छा हिंदी वीडियो नहीं मिला, और वहाँ पृष्ठ यही कहता है।
+8. **अभ्यास बढ़ाया।** आरंभ में «आरंभ से पहले» (स्कूल की 7 बातें), अंत में «अपनी जाँच», और पाँच पाठों में «एक और प्रश्न»।
+9. **शब्द।** संस्कृत-मूल के शब्द चुने हैं। रोज़ के कुछ शब्द फिर भी रखे हैं (सही, गलत, कम, तेज़, कदम, खर्च, औसत), क्योंकि उनके संस्कृत रूप कठिन लगते हैं। आप कहें तो वे बदल जाएँगे।
 
-**क्या माना गया।** साइट का नाम «गणित मार्ग» है। प्रसरण में n से भाग होता है। 1 GB = 10⁹ बाइट। साइट रिपॉज़िटरी की मुख्य शाखा (default branch) से छपेगी। बनाने वाला सत्र उसे स्वयं नहीं छाप सकता, इसलिए वह हर चरण के अंत में एक लिंक और तीन क्लिक बताएगा।
+**क्या माना गया।** साइट का नाम «गणित मार्ग» है। 1 GB = 10⁹ बाइट है। साइट रिपॉज़िटरी की मुख्य शाखा (default branch) से छपेगी। बनाने वाला सत्र उसे प्रायः स्वयं नहीं छाप सकता, इसलिए वह हर चरण के अंत में एक लिंक और तीन क्लिक बताएगा।
 
-**क्या जाँचा नहीं जा सका।** YouTube नहीं खुला: कोई वीडियो चलाकर नहीं देखा गया। देखने के समय वीडियो के लिखित पाठ (transcript) से लिए गए हैं, और बनाने वाला हर ID जाँचेगा। CSTT और NCERT की वेबसाइट नहीं खुलीं: शब्द NCERT की हिंदी पुस्तकों और CSTT की पुरानी शब्दावलियों से हैं। सूत्र बोलने के ढंग («डी वाई बाई डी एक्स») प्रचलन से हैं; किसी हिंदी-माध्यम के गणित शिक्षक से एक बार पुष्टि करा लीजिए।
+**क्या जाँचा नहीं जा सका।** YouTube नहीं खुला, इसलिए कोई वीडियो चलाकर नहीं देखा गया। समय वीडियो के लिखित पाठ (transcript) से लिए हैं, और बनाने वाला हर ID जाँचेगा। शब्द NCERT की हिंदी पुस्तकों और CSTT की पुरानी शब्दावलियों से हैं, क्योंकि उनकी वेबसाइट नहीं खुलीं। सूत्र बोलने के ढंग प्रचलन से हैं: किसी हिंदी-माध्यम के गणित शिक्षक से एक बार पुष्टि करा लीजिए।
 
 ## 2. Learner, goals, way of teaching, language
 
@@ -129,7 +127,7 @@ A maths notebook, not a company's landing page: graph paper and ink in the light
 
 The five colours passed a colour-blindness check in both themes; do not change a value. Labels sit inside the picture. Only "right" has a status colour (green chip «✓ सही»); a wrong answer is never red.
 
-**Type** (fonts stored in the repository, open licence): Mukta 400 for text at 18 px with line height 1.7; Mukta 600 for labels and buttons; Baloo 2 700 for headings; Kalam for short handwritten notes; KaTeX for formulas.
+**Type** (fonts stored in the repository): Mukta for text and labels, Baloo 2 for headings, Kalam for short handwritten notes, KaTeX for formulas.
 
 **Lesson page.** Phone first (360 px wide): title, reminder cards, the question; then the experiment, with its live numbers above the picture and its controls under it, in thumb reach. The picture stays docked at the top of the screen while the tasks, the steps and the formula scroll under it. Laptop (from 900 px): picture docked on the left, tasks, steps and formula on the right. The other pieces follow in one readable column. Every target is at least 44 px. Nothing moves unless the reader acts; every animation can be paused, and stays still when the system asks for less motion.
 
@@ -147,8 +145,7 @@ The five colours passed a colour-blindness check in both themes; do not change a
 
 **Video rules** (`plan/0-shared.md`, section 10)
 
-- Player address: `https://www.youtube-nocookie.com/embed/<ID>` with `referrerpolicy="strict-origin-when-cross-origin"`. A player loads only after a tap; it is 16:9, at least 200 × 200 px, with nothing covering it.
-- Each box shows title, maker, language, length, the part to watch, one line on what to look for, and the link «YouTube पर खोलिए».
+- Each box shows title, maker, language, length, the part to watch and what to look for. A player loads only after a tap, from `www.youtube-nocookie.com`.
 - Two main videos per lesson (one Hindi where a good one exists, one animated), together under 20 minutes. All others are extras. Playlist boxes close part 2 (on 2.7) and part 3 (on 3.7).
 - Before an id is used, it is checked through YouTube's oEmbed address (`node tools/check-videos.mjs`). If it does not answer with the stored title, the builder finds another video and tells the owner. **No id has been checked this way yet:** planning could not reach YouTube.
 
